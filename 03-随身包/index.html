@@ -1,0 +1,3037 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
+<title>C 语言招新考试 · 随身复习包</title><style>
+:root{--bg:#12141a;--card:#1b1e26;--line:#2a2f3b;--fg:#e6e8ee;--dim:#98a0b3;--accent:#ffd479;--blue:#8ec7ff;--red:#ff8f8f;--green:#8fe6a0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 12px 70px}
+header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,#12141a 72%,rgba(18,20,26,.9));padding:10px 0 6px;border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0 0 2px}.sub{color:var(--dim);font-size:12px;margin:0 0 7px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{font-size:12px;padding:4px 9px;border-radius:999px;background:#232833;color:var(--blue);text-decoration:none}
+h2{font-size:16px;margin:24px 0 8px;padding-left:9px;border-left:4px solid var(--accent);color:var(--accent)}
+h3{font-size:14.5px;margin:15px 0 5px;color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+pre{background:#0c0e13;border:1px solid #232833;border-radius:8px;padding:9px 10px;overflow-x:auto;font:13px/1.62 ui-monospace,Consolas,"Courier New",monospace;color:#d6e6ff;margin:6px 0}
+code{background:#0c0e13;color:var(--accent);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+pre code{background:none;color:inherit;padding:0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:7px 0;overflow:hidden}
+summary{padding:9px 12px;cursor:pointer;font-weight:600;font-size:14.5px;color:#ffdf9a;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"\25B8 ";color:var(--dim)}details[open]>summary:before{content:"\25BE "}
+.body{padding:2px 12px 11px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#232833;color:var(--blue)}
+.warn{color:var(--red)}.ok{color:var(--green)}.dim{color:var(--dim)}
+ul,ol{padding-left:20px;margin:6px 0}li{margin:3px 0}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+footer{color:var(--dim);font-size:12px;margin-top:26px;text-align:center}
+</style></head><body>
+<header><h1>C 语言招新考试 · 随身复习包</h1>
+<p class="sub">离线可用 · 点标题展开答案 · 可「添加到主屏幕」</p>
+<nav><a href="#s0">我的进度·结构体</a><a href="#s1">考前日程</a><a href="#s2">真题盲点清零计划</a><a href="#s3">速查·模板</a><a href="#s4">复习提纲</a><a href="#s5">知识点+错题本</a><a href="#s6">计算机基础(完整版)</a><a href="#s7">计算机基础(9月旧版)</a><a href="#s8">数组清单</a><a href="#s9">数组例子</a><a href="#s10">真题复习卷(题)</a><a href="#s11">真题复习卷(答案)</a><a href="#s12">真题原文 21/22/24</a><a href="#s13">学习计划</a><a href="#s14">早期课程 8.19</a><a href="#s15">早期课程 8.22</a><a href="#s16">学习接力书</a></nav></header>
+<h2 id="s0">我的进度·结构体</h2>
+<h2>我的真实进度（精确版 · 2026-10-07 核对历史对话）</h2>
+<blockquote><b>数据来源</b>：我把 8/18 至今所有 C 学习对话逐条翻了一遍（主会话 329 轮 + 5 个零散刷题会话）。 本包里其它文档带"截至 X 月"字样的进度标记都是<b>当时的存档</b>，一律以本节为准。</blockquote>
+<h3>精确时间线（按真实日期）</h3>
+<table><tr><th>日期</th><th>学了什么</th></tr><tr><td><b>8.18</b></td><td>第一课：程序骨架、变量（int/double/char）、printf/scanf、环境配置</td></tr><tr><td><b>8.19</b></td><td>if / else、关系运算符、<code>%</code> 取余（判奇偶）</td></tr><tr><td><b>8.21</b></td><td>逻辑运算符 <code>&amp;&amp;</code> `\</td><td>\</td><td><code> </code>!`、闰年判断</td></tr><tr><td><b>8.22</b></td><td>switch 补课 + <b>while 循环</b>（数数、1+2+…+100）</td></tr><tr><td><b>8.22 → 9.1</b></td><td>🚀 <b>狂刷期约 45+ 道题</b></td></tr><tr><td><b>8.26</b>（另开一节）</td><td>OJ 三连：从今天开始入坑C语言、三角形面积、时分秒时间间隔</td></tr><tr><td><b>9.2</b></td><td>数列求和；<b>计算机基础专题</b>（进制 / 存储单位 / 语言层次 / 地址 / 操作系统）</td></tr><tr><td><b>9.3</b></td><td><b>for 循环</b>（与 while 互换、求和）</td></tr><tr><td><b>9.4</b></td><td><b>break / continue</b>、嵌套循环、九九乘法表</td></tr><tr><td><b>9.6</b></td><td><b>数组</b>：一维/二维、三种初始化、下标、遍历、sizeof、冒泡排序</td></tr><tr><td><b>9.7</b></td><td><b>指针第一课</b>：地址 <code>&amp;</code>、指针变量、<code>*</code> 解引用</td></tr><tr><td><b>9.8</b></td><td><b>指针与数组</b>（<code>p+3</code>、指针数组 vs 数组指针）、swap 传址版</td></tr><tr><td><b>9.9</b></td><td><b>函数</b>：三部件、返回值、void、形参实参、值传递 vs 传址 + 计算机基础 20 题加餐</td></tr><tr><td><b>9.10</b></td><td><b>结构体</b>：为什么需要、定义语法、用模板造变量、点号访问、结构体数组、结构体指针与箭头 ← <b>系统课停在这里</b></td></tr><tr><td>9.21</td><td>零散刷题：分解质因数（试除法）、智能小车</td></tr><tr><td>9.23</td><td>零散：点评一道 C++ 题（P2216 单调队列）</td></tr></table>
+<h4>狂刷期（8.22→9.1）那 45 道题里包含</h4>
+<p>四则运算计算器 · 三位数拆位（个/十/百）· 闰年 · 三角形与直角三角形 · 象限判断 · 成绩等级 · 折扣阶梯 · 水仙花数 · 1~n 求和 · n 个数求最值 · 不及格率 · 阶乘与阶乘和 · 偶平方+奇立方 · 等差数列求和 · <code>math.h</code>（sqrt/fabs/log）· <code>#define</code> 宏 · 格式列宽 <code>%-9d</code> <code>%8.4f</code> · 浮点除零判断</p>
+<h3>现状判断（一句话）</h3>
+<blockquote><b>系统课程的最新进度 = 结构体</b>（9/10 那一课把定义、点号、结构体数组、箭头都讲了，<b>只差练习题</b>）。 9/10 之后到今天，<b>没有再上系统课</b>，只有 3 次零散刷题。 所以你现在的位置是：<b>结构体收尾</b>（结构体 + 数组 + 指针 + 函数混用），然后回头补强<b>读程序题</b>。</blockquote>
+<h3>对照招新卷的覆盖度</h3>
+<table><tr><th>考点</th><th>状态</th><th>哪天学的</th></tr><tr><td>进制 / 单位 / 机器语言 / 地址 / OS</td><td>✅ 能全对</td><td>9.2 ~ 9.9</td></tr><tr><td>数组创建与初始化（真题 1）</td><td>✅</td><td>9.6</td></tr><tr><td>内置类型（真题 2）</td><td>✅</td><td>—</td></tr><tr><td>指针概念（真题 3 / 5 / 6 / 8）</td><td>✅ 学过，<b>读程序题还要练</b></td><td>9.7 ~ 9.8</td></tr><tr><td>实参形参（真题 4）</td><td>✅</td><td>9.9</td></tr><tr><td>预处理 <code>#</code> / 全局局部（判断 9、10）</td><td>🟡 半熟</td><td>—</td></tr><tr><td>结构体</td><td>🟠 刚开课（考试只考"是不是内置类型"）</td><td>9.10</td></tr><tr><td><b>读程序题（3 道大题，最值钱）</b></td><td>🟡 <b>唯一真短板</b></td><td>—</td></tr></table>
+<h2>结构体 struct（当前这一课）</h2>
+<h3>为什么需要它？—— 数组的局限</h3>
+<p><b>数组只能装"同一种类型"</b>，但描述"一个学生"要打包<b>不同类型</b>：</p>
+<pre>学生 = 姓名(char[]) + 年龄(int) + 成绩(double)   → 数组做不到，结构体可以</pre>
+<h3>① 定义：先画模板</h3>
+<pre>struct Student {          /* struct + 名字 = 一种新的"自定义类型" */
+    char   name[20];      /* 成员 1：姓名 */
+    int    age;           /* 成员 2：年龄 */
+    double score;         /* 成员 3：成绩 */
+};                        /* ★ 结尾必须有分号！少一个就编译不过 */</pre>
+<blockquote>注意：这只是"画了张表格模板"，<b>还没有真正造出变量</b>，也不占内存。</blockquote>
+<h3>② 使用：用模板造变量</h3>
+<pre>struct Student s1;        /* ★ 用的时候要带 struct（C 语言的规矩） */
+s1.age = 18;              /* 点号：进入盒子拿成员 */
+s1.score = 95.5;
+strcpy(s1.name, "小明");  /* ★ 字符数组不能直接 = 赋值，要用 strcpy */</pre>
+<p><b>三个必须记住的点</b>：</p>
+<table><tr><th>规则</th><th>说明</th></tr><tr><td>用的时候要带 <code>struct</code></td><td><code>Student s1;</code> 错，<code>struct Student s1;</code> 对</td></tr><tr><td>字符数组成员用 <code>strcpy</code></td><td><code>s1.name = "小明"</code> 错！要 <code>#include &lt;string.h&gt;</code></td></tr><tr><td>结尾分号</td><td>定义结构体的 <code>}</code> 后面<b>必须有分号</b></td></tr></table>
+<h3>③ 一步初始化</h3>
+<pre>struct Student s2 = {"小红", 19, 88.5};   /* 按成员顺序给值 */
+struct Student s3 = {0};                  /* 想全清零可以这样 */</pre>
+<h3>④ 结构体数组（一组学生）</h3>
+<pre>struct Student cls[3] = {
+    {"小明", 18, 95.5},
+    {"小红", 19, 88.0},
+    {"小刚", 20, 77.5}
+};
+
+for (int i = 0; i &lt; 3; i++)
+    printf("%s %d %.1f\n", cls[i].name, cls[i].age, cls[i].score);</pre>
+<p><b>两层访问</b>：<code>cls[i]</code> 先取出第 i 个学生，再用 <code>.name</code> 拿成员——和二维数组 <code>a[i][j]</code> 一个道理。</p>
+<h3>⑤ 结构体指针与箭头 <code>-&gt;</code></h3>
+<pre>struct Student s1 = {"小明", 18, 95.5};
+struct Student *p = &amp;s1;      /* p 指向 s1 */
+
+printf("%d\n", (*p).age);    /* 先解引用，再点成员 */
+printf("%d\n", p-&gt;age);      /* 箭头：完全等价，更常用 */
+p-&gt;age = 20;                  /* 隔着指针改原体 */</pre>
+<table><tr><th>写法</th><th>含义</th></tr><tr><td><code>s1.age</code></td><td>变量直接点</td></tr><tr><td><code>(*p).age</code></td><td>指针先解引用再点（括号不能省！<code>*p.age</code> 是错的）</td></tr><tr><td><code>p-&gt;age</code></td><td>箭头，等价于上面那个，<b>考场上优先写这个</b></td></tr></table>
+<h3>⑥ 当函数参数：值传递 vs 传地址</h3>
+<pre>void printStu(struct Student s) {   /* 值传递：复制一整个结构体 */
+    printf("%s %d %.1f\n", s.name, s.age, s.score);
+}
+
+void addScore(struct Student *p) {  /* 传地址：能改到原体 */
+    p-&gt;score = p-&gt;score + 5;
+}
+
+/* 调用 */
+printStu(s1);      /* 传副本，函数里改了也不影响 s1 */
+addScore(&amp;s1);     /* 传地址，s1.score 真的 +5 */</pre>
+<blockquote>和指针那一课同一个道理：<b>值传递改不了实参，要改必须传地址</b>。</blockquote>
+<h3>⑦ 输入：哪个要 <code>&amp;</code>，哪个不要</h3>
+<pre>struct Student s;
+scanf("%s", s.name);      /* ★ 字符数组本身就是地址，不写 &amp; */
+scanf("%d", &amp;s.age);      /* ★ 普通成员要写 &amp; */
+scanf("%lf", &amp;s.score);   /* ★ double 用 %lf */</pre>
+<h3>⑧ 常见错误（这几个都是经典坑）</h3>
+<table><tr><th>错误写法</th><th>正确写法</th><th>为什么</th></tr><tr><td><code>Student s1;</code></td><td><code>struct Student s1;</code></td><td>用的时候要带 struct</td></tr><tr><td><code>s1.name = "小明";</code></td><td><code>strcpy(s1.name, "小明");</code></td><td>字符数组不能整体赋值</td></tr><tr><td><code>scanf("%s", &amp;s1.name);</code></td><td><code>scanf("%s", s1.name);</code></td><td>数组名已是地址</td></tr><tr><td><code>*p.age</code></td><td><code>(*p).age</code> 或 <code>p-&gt;age</code></td><td>优先级：<code>.</code> 比 <code>*</code> 高</td></tr><tr><td><code>}</code> 后面忘分号</td><td><code>};</code></td><td>定义结构体的收尾必须有分号</td></tr><tr><td><code>s1 == s2</code></td><td>逐成员比较</td><td>结构体不能用 == 整体比</td></tr><tr><td>结构体太大直接传参</td><td>传指针 <code>&amp;s</code></td><td>传副本要拷一整份，慢</td></tr></table>
+<p><b>一个好消息</b>：<b>同类型的结构体可以整体赋值</b>：<code>s2 = s1;</code> ✅ 这是合法的（等于把每个成员都拷过去）。</p>
+<h3>⑨ 真题关联</h3>
+<p>考试里 struct 出现过，考法是：<b>"下面哪个不是 C 语言的内置数据类型？"</b></p>
+<ul><li>内置（编译器自带）：<code>char</code> <code>int</code> <code>double</code> <code>short</code> <code>long</code> <code>float</code></li><li><b>自定义（用户自己造的）：<code>struct</code> <code>enum</code> <code>union</code></b></li></ul>
+<p>→ 答案就是 <b>struct Stu</b>。</p>
+<h3>⑩ 练习（做完再看答案）</h3>
+<p><b>题 1</b>：定义"图书"结构体（书名 <code>char title[30]</code> + 价格 <code>double price</code>），</p>
+<p>造一个 3 本书的结构体数组，循环打印每本书的"书名 价格"，并<b>找出最贵的那本</b>。</p>
+<p><b>题 2</b>：定义一个"学生"结构体（姓名、年龄、成绩），写一个函数</p>
+<p>（用<b>指针</b>做参数）把所有学生的成绩 <b>+5</b> 分。</p>
+<details><summary>点这里看答案（先自己写）</summary>
+<p><b>题 1 答案</b>（结构体数组 + 擂台法）</p>
+<pre>#include &lt;stdio.h&gt;
+
+struct Book {
+    char   title[30];
+    double price;
+};
+
+int main() {
+    struct Book books[3] = {
+        {"C 语言程序设计", 45.5},
+        {"算法导论", 128.0},
+        {"编译原理", 89.9}
+    };
+
+    for (int i = 0; i &lt; 3; i++)
+        printf("%s %.1f\n", books[i].title, books[i].price);
+
+    int maxI = 0;                        /* 擂台法：先假设第 0 本最贵 */
+    for (int i = 1; i &lt; 3; i++)
+        if (books[i].price &gt; books[maxI].price) maxI = i;
+
+    printf("最贵: %s %.1f\n", books[maxI].title, books[maxI].price);
+    return 0;
+}</pre>
+<p><b>要点</b>：(1) 结构体数组用 <code>books[i].price</code> 两层访问；(2) 擂台法的擂主从第 0 个开始，比的是 <code>price</code> 成员；(3) 记的是<b>下标</b> <code>maxI</code>，最后才能同时输出书名和价格。</p>
+<p><b>题 2 答案</b>（结构体指针做参数）</p>
+<pre>#include &lt;stdio.h&gt;
+
+struct Student {
+    char   name[20];
+    int    age;
+    double score;
+};
+
+void addFive(struct Student *p) {    /* 收地址 */
+    p-&gt;score = p-&gt;score + 5;         /* 箭头：改的是原体 */
+}
+
+int main() {
+    struct Student cls[2] = { {"小明", 18, 90}, {"小红", 19, 85} };
+
+    for (int i = 0; i &lt; 2; i++)
+        addFive(&amp;cls[i]);            /* ★ 传地址，不是传值 */
+
+    for (int i = 0; i &lt; 2; i++)
+        printf("%s %.1f\n", cls[i].name, cls[i].score);
+    return 0;
+}</pre>
+<p><b>要点</b>：(1) 参数写 <code>struct Student *p</code>，调用要写 <code>&amp;cls[i]</code>；(2) 函数里用 <code>p-&gt;score</code>；(3) 如果把参数写成 <code>struct Student s</code>（值传递），<b>加了也是白加</b>——改的是副本。这条和指针那一课的 <code>swap</code> 是同一条规律。</p>
+</details>
+<h3>练习记录（自 10/9 起）</h3>
+<table><tr><th>日期</th><th>内容</th><th>结果</th></tr><tr><td>10/9（五）</td><td>指针复习（7 节通读 + 5 道自测）</td><td>✅ 完成</td></tr><tr><td>10/9（五）</td><td><b>读程序专项①：指针 10 道</b>（真题 5/6/8 型）</td><td>✅ <b>10/10 全对</b> 🎉</td></tr></table>
+<p>| 10/9（五） | 读程序专项②：自增与循环 10 道 | 📦 已备好，待做 |</p>
+<blockquote>接下来：<b>专项②</b>（已备好）→ 结构体收尾 → 计算机基础 → 真题实战。</blockquote>
+<hr>
+
+<h2 id="s1">考前日程</h2>
+<h2>考前日程（10.22 考试 · 只剩 8 天）</h2>
+<blockquote><b>今天 10/14（周三）</b>。完整学习日：<b>10/15 ~ 10/21，共 7 天</b>；10/22 考试。 ⚠️ 时间紧，所以<b>按分值优先级排</b>，超纲内容直接放弃。</blockquote>
+<h3>逐日安排</h3>
+<table><tr><th>日期</th><th>星期</th><th>主题</th><th>目标</th></tr><tr><td><b>10/14</b></td><td>三（今晚）</td><td><b>位运算</b>（24 级占 12 分，三年都考）</td><td><code>&amp;</code>、`</td><td><code>、</code>^<code>、</code>&lt;&lt;<code>、</code>&gt;&gt;<code>、</code>1&lt;&lt;n`、判奇偶、求二进制 1 的个数</td></tr><tr><td><b>10/15</b></td><td>四</td><td><b>库函数</b></td><td>strlen vs sizeof、pow、tolower、memset、#include 两种写法</td></tr><tr><td><b>10/16</b></td><td>五</td><td><b>指针进阶</b></td><td>二级指针、指针数组、转义字符与 strlen</td></tr><tr><td><b>10/17</b></td><td>六</td><td><b>真题实战①</b></td><td>21 级 + 22 级限时做 + 对答案</td></tr><tr><td><b>10/18</b></td><td>日</td><td><b>真题实战② + 结构体收尾</b></td><td>24 级 + 结构体三种写法 + 成绩榜</td></tr><tr><td><b>10/19</b></td><td>一</td><td><b>计算机基础扩展 + 作用域函数</b></td><td>TCP/IP 四层、硬件、原码反码补码、全局局部遮蔽</td></tr><tr><td><b>10/20</b></td><td>二</td><td><b>模拟一</b></td><td>25 级全卷限时 60 min + 精讲</td></tr><tr><td><b>10/21</b></td><td>三</td><td><b>收口</b></td><td>错题本三刷、格式符表、5 条自检、早睡</td></tr><tr><td><b>10/22</b></td><td>四</td><td><b>考试</b></td><td>早上 10 分钟速览</td></tr></table>
+<h3>明确放弃（别再分心）</h3>
+<p>归并排序 · 二分查找 · 完全背包 · 组合数学 · 陡峭数组</p>
+<h3>每天 60 分钟模板</h3>
+<ol><li><b>10 min</b> 复习昨天错的</li><li><b>40 min</b> 当天主题</li><li><b>10 min</b> 补错题本 + 念 5 条自检</li></ol>
+<h3>考试当天早上（10 分钟）</h3>
+<ol><li>格式符：int→%d，long long→%lld，double 读→%lf 写→%f，小数→%.2f</li><li>多组输入三种壳：给 n / 读到 EOF / 哨兵（0 0 或 n=0）</li><li>锅的初值：加法回 0，乘法回 1</li><li>5 条自检：换行、格式符、判对变量、循环次数、锅回位</li><li>计算机基础：FF=255、1B=8bit、机器语言、地址、OS</li></ol>
+<blockquote>详细盲点清单见「真题盲点清零计划」那一节。</blockquote>
+<hr>
+
+<h2 id="s2">真题盲点清零计划</h2>
+<h2>我今年的靶子 · 盲点清零计划</h2>
+<blockquote><b>已确认：只考 C 语言，难度与 25 级相当。</b> 依据：21、22、24 级真题原文 + 25 级真题（全部读过）。</blockquote>
+<h3>一、你的靶子：25 级画像（今年最像它）</h3>
+<table><tr><th>部分</th><th>题量</th><th>分值</th><th>考什么</th></tr><tr><td>计算机基础</td><td>5 选择</td><td>5</td><td>进制转换、bit、机器语言、地址、操作系统</td></tr><tr><td>C 选择</td><td>8</td><td>8</td><td>数组创建、内置类型、指针概念、实参形参、<b>读程序 ×3</b>、指针数组</td></tr><tr><td>判断</td><td>2</td><td>2</td><td>预处理 <code>#</code>、全局/局部同名</td></tr><tr><td>填空</td><td>5</td><td>5</td><td>截图没拍到，<b>大概率是「写输出结果」</b></td></tr></table>
+<blockquote><b>结论：你的分几乎全在「概念 + 读程序」上</b>，比 24 级（140 分、含 Java 40 + 算法 30）轻得多。 所以 24 级的位运算 12 分、TCP/IP 10 分、Java 40 分——<b>多数不是你的靶子</b>。</blockquote>
+<h3>二、必修（25 级直接相关，必须拿下）</h3>
+<table><tr><th>#</th><th>项目</th><th>为什么必考</th><th>我的状态</th></tr><tr><td><b>1</b></td><td><b>概念选择清单</b>：数组创建、内置类型、指针概念、形参实参、指针数组、预处理 <code>#</code></td><td>25 级 C 选择 8 分的主体</td><td>🟡 都学过，缺<b>刷题固化</b></td></tr><tr><td><b>2</b></td><td><b>读程序</b>（指针运算、<code>++</code>、循环推演、数组）</td><td>25 级占了 3 道选择，填空大概率也是</td><td>✅ 专项①已 <b>10/10 全对</b></td></tr><tr><td><b>3</b></td><td><b>全局 / 局部同名遮蔽</b></td><td><b>判断题原题</b>（21、22 级都考过：全局 x=5 + 局部 x=3，函数里 x++ → 输出 3）</td><td>🟡 半熟</td></tr><tr><td><b>4</b></td><td><b>计算机基础 5 分</b></td><td>送分题，必须全对（进制/bit/机器语言/地址/OS）</td><td>✅ 9 月学过，扫一遍即可</td></tr><tr><td><b>5</b></td><td><b>sizeof / strlen / 常见库函数</b></td><td>25 级填空可能考；22、24 级都考过</td><td>🟡 半熟</td></tr></table>
+<h3>三、选做（25 级没考，但往年出现过，有余力再碰）</h3>
+<table><tr><th>项目</th><th>出现在</th><th>建议</th></tr><tr><td><b>位运算</b> <code>&amp;</code>、`</td><td><code>、</code>^<code>、</code>&lt;&lt;<code>、</code>&gt;&gt;`</td><td>21、22、24（<b>24 级 12 分</b>）</td><td>一天能学会，<b>性价比最高的兜底项</b></td></tr><tr><td>字符串转义 <code>\100</code>、<code>\0</code></td><td>22 级</td><td>30 分钟能懂</td></tr><tr><td>二级指针、<code>char **</code></td><td>21、22 级</td><td>20 分钟能懂</td></tr><tr><td><code>memset</code></td><td>24 级</td><td>一句话的事</td></tr><tr><td>结构体三种定义写法</td><td>24 级多选</td><td>你已会基础，补 typedef 即可</td></tr><tr><td>计算机组成细节 / 原码反码补码 / TCP-IP</td><td>21、22、24</td><td><b>优先级最低</b>（25 级没考）</td></tr></table>
+<h3>四、明确放弃（别再分心）</h3>
+<table><tr><th>项目</th><th>为什么放弃</th></tr><tr><td>Java</td><td><b>只考 C，不涉及</b></td></tr><tr><td>归并排序、二分查找、完全背包、陡峭数组、组合数学</td><td>22/24 级的高难算法题，25 级没有；投入产出比极低</td></tr></table>
+<h3>五、8 天清零计划（10/14 晚 ~ 10/22 考试）</h3>
+<blockquote>今天 <b>10/14（周三）</b>。完整学习日：<b>10/15 ~ 10/21 共 7 天</b>。 原则：<b>先把必修 5 项刷熟，再拿位运算兜底</b>。</blockquote>
+<table><tr><th>日期</th><th>星期</th><th>主题</th><th>目标</th></tr><tr><td><b>10/14</b></td><td>三（今晚）</td><td><b>必修① 概念选择专项</b></td><td>30 道概念选择（数组创建/内置类型/指针/形参实参/指针数组/预处理），刷到条件反射</td></tr><tr><td><b>10/15</b></td><td>四</td><td><b>必修③④ 作用域 + 计算机基础</b></td><td>全局局部遮蔽练 5 题；计算机基础 5 分（进制/bit/机器语言/地址/OS）过一遍</td></tr><tr><td><b>10/16</b></td><td>五</td><td><b>必修⑤ 库函数与 sizeof/strlen</b></td><td>sizeof vs strlen、数组名与指针的区别、常见库函数</td></tr><tr><td><b>10/17</b></td><td>六</td><td><b>选做① 位运算</b>（兜底）</td><td><code>&amp;</code> `</td><td><code> </code>^<code> </code>&lt;&lt;<code> </code>&gt;&gt;<code>、</code>1&lt;&lt;n`、判奇偶、求二进制 1 的个数</td></tr><tr><td><b>10/18</b></td><td>日</td><td><b>模拟一：25 级全卷限时 60 min</b></td><td>最接近真题的一次；做完逐题精讲</td></tr><tr><td><b>10/19</b></td><td>一</td><td><b>真题实战：21/22 级的概念题 + 读程序</b>（跳过算法大题）</td><td>扩大题型面，见新问法</td></tr><tr><td><b>10/20</b></td><td>二</td><td><b>模拟二 + 错题本二刷</b></td><td>第二遍手感</td></tr><tr><td><b>10/21</b></td><td>三</td><td><b>收口</b></td><td>错题本三刷、格式符表、5 条自检、早睡</td></tr><tr><td><b>10/22</b></td><td>四</td><td><b>考试</b></td><td>早上 10 分钟速览</td></tr></table>
+<h3>六、每天的 60 分钟模板</h3>
+<ol><li><b>10 min</b> 复习昨天错的（错题本）</li><li><b>40 min</b> 当天主题（我出题 + 讲）</li><li><b>10 min</b> 把新错补进错题本 + 念 5 条自检</li></ol>
+<h3>七、你的得分优先级（背下来）</h3>
+<blockquote><b>概念选择（8）≈ 读程序（3 + 填空 5）&gt; 计算机基础（5）&gt; 判断（2）</b> 也就是：<b>概念 + 读程序 = 你 80% 的分</b>。这两块你已经练起来了，接下来是「刷熟 + 不出格式错」。</blockquote>
+<hr>
+
+<h2 id="s3">速查·模板</h2>
+<h2>提交前 20 秒自检</h2>
+<ol><li><b>printf 末尾有 \n 吗？</b>（最高频错误，踩了 4 次）</li><li><b>格式符配得上变量吗？</b> int→%d，long long→%lld，double 读→%lf / 写→%f</li><li><b>判的是我要判的变量吗？</b>（曾把 x%2 写成 n%2）</li><li><b>循环转几次？</b> i&lt;=n 会多吃一次，吃掉下一组的 n</li><li><b>锅在循环里回位了吗？</b> 加法回 0，乘法回 1</li></ol>
+<h2>格式符速查表</h2>
+<table><tr><th>类型</th><th>读 scanf</th><th>写 printf</th><th>备注</th></tr><tr><td>int</td><td>%d</td><td>%d</td><td></td></tr><tr><td>long long</td><td>%lld</td><td>%lld</td><td>大数必用</td></tr><tr><td>double</td><td>%lf</td><td>%f / %.2f</td><td>读要带 l，写不带 l</td></tr><tr><td>char</td><td>%c</td><td>%c</td><td>scanf(" %c") 前面的空格跳空白</td></tr><tr><td>字符串</td><td>%s（不写 &amp;）</td><td>%s / %.4s</td><td>%.4s = 最多打 4 个字符</td></tr><tr><td>指针</td><td></td><td>%p</td><td>打地址</td></tr></table>
+<h2>多组输入三种壳（背下来）</h2>
+<pre>/* ① 先给组数 n */
+int n; scanf("%d", &amp;n);
+for (int i = 1; i &lt;= n; i++) { /* 每组干什么 */ }
+
+/* ② 读到文件尾（不知道几组）—— 读几个数就写 == 几 */
+while (scanf("%d %d", &amp;a, &amp;b) == 2) { printf("%d\n", a + b); }
+
+/* ③ 哨兵结束（0 0 或 n=0） */
+while (scanf("%d %d", &amp;a, &amp;b) == 2 &amp;&amp; (a != 0 || b != 0)) { ... }
+while (scanf("%d", &amp;n) == 1 &amp;&amp; n != 0) { ... }</pre>
+<h2>锅的初值（位置在每组第一行）</h2>
+<pre>long long sum = 0;      /* 加法锅回 0 */
+long long product = 1;  /* 乘法锅回 1（写 0 就全变 0） */</pre>
+<h2>常用代码模板</h2>
+<p>数位拆分（判"含 7"、求个十百位）：</p>
+<pre>int ge   = x % 10;          /* 个位 */
+int shi  = x / 10 % 10;     /* 十位 */
+int bai  = x / 100 % 10;    /* 百位 */
+int qian = x / 1000 % 10;   /* 千位 */
+/* 含 7 或 7 的倍数 */
+if (x % 7 == 0 || x % 10 == 7 || x / 10 % 10 == 7) printf("%d ", x);</pre>
+<p>擂台法求最大 / 最小：</p>
+<pre>int max = a[0];                      /* 从第 0 个开始当擂主 */
+for (int i = 1; i &lt; n; i++)
+    if (a[i] &gt; max) max = a[i];      /* 谁来挑战，赢了就换 */</pre>
+<p>交换三行式（swap）与冒泡排序：</p>
+<pre>int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;   /* 必须借临时变量 */
+
+for (int i = 0; i &lt; n - 1; i++)                /* 外层 n-1 轮 */
+    for (int j = 0; j &lt; n - 1 - i; j++)        /* 内层递减 */
+        if (a[j] &gt; a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }</pre>
+<p>三个字符排序（只比 3 次，最优）：</p>
+<pre>char s[8], t;
+scanf("%3s", s);
+if (s[0] &gt; s[1]) { t = s[0]; s[0] = s[1]; s[1] = t; }
+if (s[0] &gt; s[2]) { t = s[0]; s[0] = s[2]; s[2] = t; }   /* 此时 s[0] 最小 */
+if (s[1] &gt; s[2]) { t = s[1]; s[1] = s[2]; s[2] = t; }
+printf("%c %c %c\n", s[0], s[1], s[2]);</pre>
+<p>指针交换（传址才能改实参）：</p>
+<pre>void swap(int *p, int *q) { int t = *p; *p = *q; *q = t; }
+/* 调用：swap(&amp;x, &amp;y);  值传递改不了实参，必须传地址 */</pre>
+<p>字符串取后几位（手机短号 / 身份证生日）：</p>
+<pre>char s[20];
+scanf("%11s", s);
+printf("6%s\n", s + 6);                       /* 短号 = 6 + 后 5 位 */
+printf("%.4s-%.2s-%.2s\n", s + 6, s + 10, s + 12);   /* yyyy-mm-dd */</pre>
+<p>两点距离（要 include math.h）：</p>
+<pre>#include &lt;math.h&gt;
+double d = sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
+printf("%.2f\n", d);</pre>
+<p>空心菱形（上半 + 倒着的上半）：</p>
+<pre>for (int i = 1; i &lt;= n; i++) {
+    for (int j = 1; j &lt;= n - i; j++) printf(" ");     /* 前导空格 n-i */
+    printf("*");
+    if (i &gt; 1) { for (int j = 1; j &lt;= 2 * i - 3; j++) printf(" "); printf("*"); }
+    printf("\n");
+}
+/* 下半部分：i 从 n-1 递减到 1，空格用 n-i，其余照抄 */</pre>
+<hr>
+
+<h2 id="s4">复习提纲</h2>
+<blockquote>⚠️ 本文写于 2026-09-09，是<b>当时的存档</b>；里面的进度标记（"当前进度/下一步/日期计划"）已经过时。 <b>最新进度以随身包第一节「我的真实进度」为准。</b></blockquote>
+<h2>🔁 C 语言 + 计算机基础·复习提纲(截至当前)</h2>
+<blockquote>用法:考前通读 + 快问快答自测 | 配合:错题本(C语言知识点总结.md)</blockquote>
+<hr>
+<h3>一、基础(变量/输入输出)</h3>
+<table><tr><th>知识点</th><th>要点</th></tr><tr><td>类型</td><td>int(整数) double(小数) char(字符) long long(大数)</td></tr><tr><td>读 double</td><td><code>scanf("%lf", &amp;x)</code> ★必须 %lf</td></tr><tr><td>打小数</td><td><code>printf("%.2f", x)</code></td></tr><tr><td>打 long long</td><td><code>%lld</code></td></tr><tr><td>读字符</td><td><code>scanf(" %c", &amp;ch)</code>(前面空格跳空白)</td></tr><tr><td>读字符串</td><td><code>scanf("%s", s)</code>(不用 &amp;!)</td></tr><tr><td>格式宽度</td><td><code>%4d</code>右对齐 <code>%-4d</code>左对齐 <code>%8.4f</code>宽8位4小数</td></tr></table>
+<h3>二、运算符</h3>
+<ul><li>算术:<code>+ - * / %</code>(整数除法砍尾!要小数写 <code>.0</code> 或 <code>(double)</code>)</li><li>比较:<code>&gt; &lt; &gt;= &lt;= == !=</code>(结果 1/0)</li><li>逻辑:<code>&amp;&amp;</code> 并且 <code>||</code> 或者 <code>!</code> 非</li><li><b><code>==</code> 判断,<code>=</code> 赋值</b>;<code>7&lt;=n&lt;=17</code> 错!要 <code>n&gt;=7 &amp;&amp; n&lt;=17</code></li><li>字符运算:大写+32=小写;<code>s[i]-'0'</code> 字符转数字</li></ul>
+<h3>三、分支</h3>
+<pre>if (条件) { } else if (条件) { } else { }   // 从上往下,中一条就停
+switch (x) { case 1: ...; break; default: ...; }  // 每个case要break!</pre>
+<ul><li>switch 只能"等于";范围判断用 if</li></ul>
+<h3>四、循环</h3>
+<pre>while (条件) { ...; i++; }        // 忘 i++ = 死循环
+for (int i = 0; i &lt; n; i++) { }   // 三合一
+for (;;) { ...; if (...) break; } // 无限循环+手动刹车</pre>
+<ul><li><code>break</code> 跳出整个循环;<code>continue</code> 跳过本轮(注意别跳掉 i++!)</li><li>哨兵循环:读到负数/字符'@'/'\n' 结束</li><li>累加锅=0,乘法锅=1,计数器=0</li></ul>
+<h3>五、数组</h3>
+<pre>int a[10];                    // 大小必须常量!
+int a[] = {1,2,3};            // 自动大小
+int m[2][3];                  // 二维:行×列</pre>
+<ul><li>下标 <b>从 0 开始</b>;<code>a[5]</code>(大小5)越界!</li><li>遍历:<code>for (i = 0; i &lt; n; i++)</code></li><li>求最大/最小:擂台法(max/min 从 a[0] 起!)</li><li>冒泡:外层 n-1 轮,内层 n-1-i 对,swap 三行</li></ul>
+<h3>六、字符串</h3>
+<ul><li><code>char s[100]</code> + 末尾 <code>'\0'</code>(哨兵!)</li><li>"hello" 要 <b>6</b> 格(5字符+'\0')</li><li>遍历:<code>while (s[i] != '\0') i++;</code></li></ul>
+<h3>七、函数</h3>
+<pre>int add(int x, int y) { return x + y; }   // 有返回值
+void show(int n) { printf("%d", n); }     // 无返回值(void)</pre>
+<ul><li>三部件:返回值类型 / 名字 / 参数</li><li><code>return</code> 交作业;"是否"型返回 <b>1/0</b></li><li><b>值传递改不了实参</b>(形参是拷贝);传址(指针)能改!</li><li>数组当参数 = 传地址,能改原数组</li></ul>
+<h3>八、指针</h3>
+<pre>int a = 10;
+int *p = &amp;a;      // p 存 a 的地址
+*p = 99;          // 隔空改 a!
+int *q = arr;     // 数组名 = 首地址
+*(p + 2) == a[2]  // 同款</pre>
+<ul><li>指针 = 存地址的变量</li><li><code>int *arr[10]</code> 指针数组;<code>int (*arr)[10]</code> 数组指针(看 [] 先跟谁!)</li><li>swap 指针版:<code>void swap(int *p,int *q){int t=*p;*p=*q;*q=t;}</code></li></ul>
+<h3>九、计算机基础</h3>
+<ul><li>进制:位权展开(每位×进制^位);A~F=10~15;FF=255</li><li>单位:1B=8bit,1KB=1024B,1MB=1024KB</li><li>语言:机器语言唯一直接执行;高级语言要编译</li><li>硬件:CPU=中央处理器;RAM 断电丢,ROM 不丢;输入/输出设备</li><li>冯·诺依曼:存储程序</li><li>OS:管理软硬件资源</li></ul>
+<h3>十、错题本高频(复习重点!)</h3>
+<ol><li><code>==</code> 写成 <code>=</code> 2. <code>scanf</code> 漏 <code>&amp;</code> 3. <code>%d</code> 配 double 4. 下标越界</li><li>忘 <code>i++</code> 6. <code>continue</code> 跳过步进 7. 循环条件用错变量 8. 计数器没归零</li><li>打印位置(循环内外) 10. 整数除法丢小数 11. 打印 max 却写 n</li><li>逗号当"或"用 13. 数组大小用变量 14. <code>main</code> 当变量名</li></ol>
+<hr>
+
+<h2 id="s5">知识点+错题本</h2>
+<blockquote>⚠️ 本文写于 2026-08-25，是<b>当时的存档</b>；里面的进度标记（"当前进度/下一步/日期计划"）已经过时。 <b>最新进度以随身包第一节「我的真实进度」为准。</b></blockquote>
+<h2>📖 C 语言知识点总结(8.18 → 8.22 全部内容)</h2>
+<blockquote>写给你的"随身手册"。学乱的时候、忘的时候,随时打开这一份。 从上往下读,每一章都配了小例子,例子都是你学过的。</blockquote>
+<h3>✅ 当前进度(截至 8.22)</h3>
+<ul><li>✅ 骨架 / 变量 / 数据类型 / printf / scanf —— 已掌握</li><li>✅ 算术、关系、逻辑运算符(取余判断奇偶、闰年) —— 已掌握</li><li>✅ if / else if 多分支 —— 已通关</li><li>✅ switch 多选一 —— 已通关(week.c)</li><li>✅ while 循环(数数、1+2+...+100) —— 已通关</li><li>🚀 下一步:for 循环 → break/continue → 数组 → 函数 → 指针</li></ul>
+<hr>
+<h3>〇、先记住最重要的"心智模型" 🧠</h3>
+<p><b>程序 = 一份从上往下执行的指令清单。</b></p>
+<p>计算机是个"照做的笨宝宝":你写的每一句,它都会从上到下、一句一句照做,不会自己想主意。</p>
+<p><b>变量 = 一个贴了名字的盒子。</b></p>
+<pre>int age = 18;   →  「age」这个盒子里,装了一个数字「18」</pre>
+<ul><li>想存东西 → 找盒子(定义变量)</li><li>想改东西 → 重新装(赋值)</li><li>想看东西 → 打开盒子(用变量名)</li><li><b>语句 = 一句话,以分号 <code>;</code> 结尾</b> —— 分号就是 C 语言的"句号"</li></ul>
+<hr>
+<h3>一、程序的骨架(第 1 课)</h3>
+<pre>#include &lt;stdio.h&gt;      // ① 引入"打印工具":stdio.h 就是标准输入输出库
+int main() {            // ② 程序的入口,从 main 开始执行
+    printf("你好,世界!\n");   // ③ 打印一句话,\n = 换行
+    return 0;           // ④ 告诉系统"我正常结束啦"
+}</pre>
+<table><tr><th>部分</th><th>作用</th></tr><tr><td><code>#include &lt;stdio.h&gt;</code></td><td>把 printf / scanf 这些工具"借"进来</td></tr><tr><td><code>int main() { }</code></td><td>起点,所有代码写在大括号里</td></tr><tr><td><code>;</code></td><td>每一句的句号,漏了它编译器就报错</td></tr><tr><td>注释 <code>// 后面的话</code></td><td>写给人类看的,电脑不看</td></tr></table>
+<hr>
+<h3>二、变量与数据类型(第 2 课)</h3>
+<p><b>3 种最常用的盒子:</b></p>
+<table><tr><th>类型</th><th>装什么</th><th>例子</th><th>注意</th></tr><tr><td><code>int</code></td><td>整数</td><td><code>int age = 18;</code></td><td>不能装小数!</td></tr><tr><td><code>double</code></td><td>小数</td><td><code>double pi = 3.14;</code></td><td>打印用 <code>%f</code>,输入用 <code>%lf</code></td></tr><tr><td><code>char</code></td><td>一个字符</td><td><code>char c = 'A';</code></td><td><b>单引号</b>!一次只能装一个字符</td></tr></table>
+<p><b>声明 + 赋值:</b></p>
+<pre>int a;              // 先造一个空盒子
+a = 5;              // 再往里面装 5(赋值,一个等号 =)
+int b = 10;         // 一步到位:造盒子 + 装值
+
+int c, d;           // 一次造两个盒子(用逗号!)
+int e = 1, f = 2;   // 一次造两个并且都装好</pre>
+<p><b>⚠️ 你踩过的坑:</b></p>
+<ul><li><code>"18"</code> 带双引号 → 是<b>文字</b>,不是数字!<code>18</code> 不带引号才是数字</li><li><code>'18'</code> 单引号包两个字符 → 错,单引号一次只能包一个</li><li>声明要放在函数<b>开头</b>(你的编译器是老式的,严格一些)</li></ul>
+<hr>
+<h3>三、输入输出(第 2 课)</h3>
+<h4>printf —— 打印(往外说)</h4>
+<pre>printf("年龄是 %d\n", age);     // %d 是"占位符",会换成 age 的值
+printf("身高 %.2f\n", h);       // %.2f = 小数保留 2 位</pre>
+<table><tr><th>占位符</th><th>对应类型</th></tr><tr><td><code>%d</code></td><td>int 整数</td></tr><tr><td><code>%f</code></td><td>double 小数(默认 6 位)</td></tr><tr><td><code>%.2f</code></td><td>小数,保留 2 位</td></tr><tr><td><code>%c</code></td><td>char 字符</td></tr><tr><td><code>%lf</code></td><td>scanf 读 double 用</td></tr></table>
+<h4>scanf —— 从键盘收东西 ✍️</h4>
+<pre>int age;
+scanf("%d", &amp;age);              // ★ 必须加 &amp; !
+scanf("%d %d %d", &amp;a, &amp;b, &amp;c);  // 一次读三个,输入时用空格隔开</pre>
+<p><b>口诀(背下来!):</b></p>
+<blockquote><b>scanf 要地址,printf 要值</b></blockquote>
+<ul><li>scanf 要<b>往盒子里放东西</b>,必须知道盒子在哪 → 加 <code>&amp;</code></li><li>printf 只是<b>看看盒子里的值</b> → 不加 <code>&amp;</code></li><li>你之前就是在 printf 里加了 <code>&amp;</code>,结果打印出一串垃圾数字 😅</li></ul>
+<hr>
+<h3>四、运算符(第 2~3 课)</h3>
+<h4>1. 算术: <code>+ - * / %</code></h4>
+<p>整数除法会"砍尾巴":<code>7 / 2 = 3</code>(不是 3.5!两个整数相除,结果还是整数)</p>
+<p><b>取余 <code>%</code>(新朋友,超好用):</b></p>
+<ul><li><code>7 % 2 = 1</code>(7 除以 2 余 1)</li><li><code>8 % 2 = 0</code> → 余 0 就是<b>偶数</b>!判断奇偶就靠它</li></ul>
+<h4>2. 关系: <code>&gt; &lt; &gt;= &lt;= == !=</code></h4>
+<p>结果只有两种:<b>1(成立)或 0(不成立)</b></p>
+<pre>score &gt;= 60      // 大于等于
+score == 100     // 等于吗?(两个等号!)
+score != 60      // 不等于吗?</pre>
+<h4>3. ⚠️ 第一大坑:<code>==</code> vs <code>=</code></h4>
+<table><tr><th>写法</th><th>意思</th><th>例子</th></tr><tr><td><code>=</code></td><td>把右边<b>装进</b>左边(赋值)</td><td><code>c = a * b;</code></td></tr><tr><td><code>==</code></td><td>问"<b>相等吗?</b>"(判断)</td><td><code>if (c == 10)</code></td></tr></table>
+<h4>4. 逻辑: <code>&amp;&amp;</code>(并且) <code>||</code>(或者) <code>!</code>(不是)</h4>
+<table><tr><th>符号</th><th>意思</th><th>例子</th><th>何时成立</th></tr><tr><td><code>&amp;&amp;</code></td><td>并且</td><td><code>n &gt;= 7 &amp;&amp; n &lt;= 17</code></td><td><b>两个都真</b>才真</td></tr><tr><td>`\</td><td>\</td><td>`</td><td>或者</td><td>`x == 0 \</td><td>\</td><td>x == 100`</td><td><b>一个真</b>就真</td></tr><tr><td><code>!</code></td><td>不是</td><td><code>!(x &gt; 0)</code></td><td>取反</td></tr></table>
+<p><b>你踩过的最坑(全球经典):</b></p>
+<pre>if (7 &lt;= n &lt;= 17)    // ❌ 错!</pre>
+<p>C 语言<b>一次只能比较一个</b>。<code>7 &lt;= n &lt;= 17</code> 会先算 <code>7 &lt;= n</code> 得 1 或 0,再和 17 比,永远成立!</p>
+<pre>if (n &gt;= 7 &amp;&amp; n &lt;= 17)   // ✅ 对!拆成两个,用 &amp;&amp; 连</pre>
+<p><b>闰年(你的成名作):</b></p>
+<pre>if ((year % 4 == 0 &amp;&amp; year % 100 != 0) || year % 400 == 0)
+    // 既能被4整除 且 不能被100整除,或 能被400整除 → 闰年</pre>
+<blockquote>小知识:&amp;&amp; 左边是 0 就不看右边了;|| 左边是 1 就不看右边了——叫<b>短路</b>。</blockquote>
+<hr>
+<h3>五、if —— 让程序"做选择"(第 3 课,已完成 ✅)</h3>
+<h4>语法</h4>
+<pre>if (条件) {
+    // 成立走这里
+} else {
+    // 不成立走这里
+}</pre>
+<p>脑内图像:<b>岔路口</b>。条件成立走左边,不成立走右边,走完就结束。</p>
+<h4>else if —— 多条岔路(你已经会用!)</h4>
+<pre>if (n &gt;= 18) { ... }        // 第一条问这里
+else if (n &gt;= 7) { ... }    // 第一条没中,再问这条
+else { ... }                // 全都不中走这里</pre>
+<p><b>执行顺序:从上往下问,问中一条就停,后面的都不看了。</b></p>
+<h4>⚠️ 两个语法坑(背!)</h4>
+<ol><li><b><code>==</code> 两个等号</b>是判断,<code>=</code> 一个等号是赋值(第一大坑,没有之一)</li><li><b>if 括号后面千万别加分号 <code>;</code></b> —— 加了分号,if 就"空转"了,大括号里的代码跟它没关系,两个分支都会执行!</li></ol>
+<hr>
+<h3>六、switch —— 多选一的"菜单开关"(8.21 内容,现在重讲)</h3>
+<h4>一句话解释</h4>
+<p>if / else if 是"一条一条往下问";switch 是"<b>按号码直接跳</b>"——拿到一个值,直接跳到对应号码那一格。</p>
+<h4>完整例子(点餐)</h4>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int choice;
+    printf("1.宫保鸡丁 2.番茄炒蛋 3.白米饭\n");
+    printf("请点菜(输入1~3):");
+    scanf("%d", &amp;choice);
+
+    switch (choice) {          // 看 choice 是几
+        case 1:
+            printf("宫保鸡丁!🍗\n");
+            break;             // ★ 走到这跳出去
+        case 2:
+            printf("番茄炒蛋!🍅\n");
+            break;
+        case 3:
+            printf("白米饭!🍚\n");
+            break;
+        default:               // 都不是,走这(像 else)
+            printf("没有这个菜 &gt;_&lt;\n");
+    }
+    return 0;
+}</pre>
+<h4>和 if 对照着记</h4>
+<table><tr><th>if 写法</th><th>switch 写法</th></tr><tr><td><code>if (choice == 1) { ... }</code></td><td><code>case 1: ...</code></td></tr><tr><td><code>else</code></td><td><code>default:</code></td></tr><tr><td>条件随便写</td><td>只能是"等于某个值"的比较</td></tr><tr><td>不用 break</td><td><b>每个 case 结尾要 break</b></td></tr></table>
+<h4>⚠️ 大坑:忘写 break = "水往下流"</h4>
+<pre>case 1:
+    printf("一");   // 没有 break!
+case 2:
+    printf("二");</pre>
+<p>输入 1 → 打印"一二"。因为程序跳进 case 1 后<b>顺着往下穿</b>了,这就是 fall-through(下落)。所以:<b>每个 case 结尾都要 break</b>。</p>
+<blockquote>小细节:case 后面是<b>冒号</b> <code>:</code>;case 里的"值"必须是整数或字符(<code>case 'A':</code> 也可以)。</blockquote>
+<hr>
+<h3>七、while —— 让程序"重复做"(8.22 今天的主角)</h3>
+<h4>一句话解释</h4>
+<p>if 是"问一次,走一次";while 是"<b>一直问,条件成立就一直做</b>"。</p>
+<h4>最直观的例子:数数 1~10</h4>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int i = 1;              // ① 准备一个计数盒,装 1
+    while (i &lt;= 10) {       // ② 判断:盒子里不超过 10,就继续
+        printf("%d ", i);   // ③ 打印盒子里的数
+        i = i + 1;          // ④ ★ 让盒子里的数+1(这行是灵魂!)
+    }
+    printf("\n");
+    return 0;
+}</pre>
+<p><b>脑内动画(一句一句跟着走):</b></p>
+<pre>循环第1圈:  i=1, 1&lt;=10真 → 打印"1" → i变成2
+循环第2圈:  i=2, 2&lt;=10真 → 打印"2" → i变成3
+...
+循环第10圈: i=10, 10&lt;=10真 → 打印"10" → i变成11
+第11次检查: i=11, 11&lt;=10假 → 停!程序往下走</pre>
+<h4>⚠️ 死循环(新手第一事故)</h4>
+<p>如果删掉第④行 <code>i = i + 1;</code>:i 永远等于 1,<code>1 &lt;= 10</code> 永远成立 → 程序<b>无限刷屏</b>!</p>
+<p><b>救命办法:运行窗口按 <code>Ctrl + C</code> 强制结束。</b></p>
+<blockquote><b>记住:while 的循环体里,一定要有让条件"慢慢变假"的动作</b>(通常是让计数变量变大)。</blockquote>
+<h4>经典例题:1+2+...+100 求和</h4>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int i = 1;      // 计数盒
+    int sum = 0;    // ★ sum 是"累加锅",一开始要装 0!
+    while (i &lt;= 100) {
+        sum = sum + i;     // 把 i 丢进锅:sum = 0+1, 然后 1+2, 3+3, 6+4...
+        i = i + 1;
+    }
+    printf("1+2+...+100 = %d\n", sum);   // 结果 5050
+    return 0;
+}</pre>
+<p><b>两个盒子配合:i(计数)和 sum(累加)。每转一圈,i 长一岁,sum 把 i 收进来。</b></p>
+<p>如果 sum 忘了初始化成 0,锅一开始就是脏的(垃圾值),结果就错啦!</p>
+<h4>小知识:<code>i++</code> 是什么意思</h4>
+<p><code>i = i + 1</code> 写得太多了,程序员发明了简写 → <b><code>i++</code></b>("i,加一",自增)。</p>
+<p>所以 <code>while</code> 里最常见的结尾就是 <code>i++;</code></p>
+<hr>
+<h3>八、一页速查表 ⚡(背这个就够了)</h3>
+<pre>程序骨架:  #include &lt;stdio.h&gt;  int main() { ...  return 0; }
+
+变量:      int 整数 | double 小数 | char 字符(单引号)
+           int a = 5;   int b, c;   (声明放开头!)
+
+打印:      printf("值 = %d\n", a);   %.2f 保留2位小数
+读入:      scanf("%d", &amp;a);   ★必加&amp;
+           scanf("%d %d %d", &amp;a, &amp;b, &amp;c);
+
+运算符:    + - * / %(取余)
+           比较:  &gt; &lt; &gt;= &lt;= ==(两个等号!判断) !=
+           逻辑:  &amp;&amp;(并且) ||(或者) !(不是)
+           一句话: C语言一次只比一个, 7&lt;=n&lt;=17 是错的!
+
+选择:      if (条件) { } else { } / else if
+           注意: == 判断, = 赋值; if后不加分号
+
+多选一:    switch (值) { case 1: ... break; default: ... }
+           每个case结尾一定break!
+
+循环:      while (条件) { 重复做的事; 条件要变化; }
+           忘写变化 = 死循环 → Ctrl+C 救命
+           i++ 就是 i = i + 1</pre>
+<hr>
+<h3>九、你的错题本(全汇总)📒</h3>
+<table><tr><th>#</th><th>犯过的错</th><th>正确写法</th><th>为什么</th></tr><tr><td>1</td><td><code>int age = "18";</code></td><td><code>int age = 18;</code></td><td>双引号是"文字",不是数字</td></tr><tr><td>2</td><td><code>printf("%f", &amp;a)</code></td><td><code>printf("%f", a)</code></td><td>printf 要值,不要地址(scanf 才要 &amp;)</td></tr><tr><td>3</td><td><code>%2f</code></td><td><code>%.2f</code></td><td>小数点不能丢!</td></tr><tr><td>4</td><td>声明写在后面</td><td>放函数开头</td><td>老编译器要求严格</td></tr><tr><td>5</td><td><code>7 &lt;= n &lt;= 17</code></td><td><code>n &gt;= 7 &amp;&amp; n &lt;= 17</code></td><td>C 一次只能比较一个</td></tr><tr><td>6</td><td><code>c == a * b</code></td><td><code>c = a * b;</code></td><td>== 是判断,= 才是赋值</td></tr><tr><td>7</td><td><code>int a  int b  int c;</code></td><td><code>int a, b, c;</code></td><td>声明之间漏分号</td></tr><tr><td>8</td><td>忘了 <code>i = i + 1</code></td><td>循环里一定要写</td><td>否则死循环</td></tr><tr><td>9</td><td><code>swith(n){</code></td><td><code>switch(n){</code></td><td>switch 少了个 c</td></tr><tr><td>10</td><td><code>printf("周二"\n);</code></td><td><code>printf("周二\n");</code></td><td><code>\n</code> 要住在双引号里面</td></tr><tr><td>11</td><td><code>default printf(...)</code></td><td><code>default: printf(...)</code></td><td>default 也要冒号,和 case 一样</td></tr><tr><td>12</td><td><code>int a, b; int a = 1;</code></td><td><code>int a = 1, b = 1;</code></td><td>盒子一生只能声明一次!造过的只能装值</td></tr><tr><td>13</td><td><code>printf("c\n");</code></td><td><code>printf("c=%d\n", c);</code></td><td>引号里是文字!看盒子值要用 %d 占位符</td></tr><tr><td>14</td><td><code>sn=x*(an-a)/2</code></td><td><code>sn=n*(a+an)/2</code></td><td>等差求和是<b>首项+末项</b>,不是末项-首项</td></tr><tr><td>15</td><td><code>printf("%-9d"...)</code></td><td>已掌握 ✅</td><td>宽度+左对齐:%9d右对齐,%-9d左对齐(格式魔法)</td></tr><tr><td>16</td><td><code>(a+b+c)/3</code></td><td><code>(a+b+c)/3.0</code></td><td><b>整数除法砍尾巴</b>!要小数结果,除号两边至少一边写小数(加 <code>.0</code>)</td></tr></table>
+<blockquote>错一次 = 涨一次记性。这些坑<b>所有程序员都踩过</b>,你不到一周踩了 8 个,说明进步飞快 😎</blockquote>
+<hr>
+<h3>十、综合示范:用你会的全部知识写个程序 🎮</h3>
+<p>这是你学过的所有东西的"全家福"——猜数字游戏。<b>变量、scanf、printf、if、else if、while、break 全部都用上了</b>:</p>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int answer = 42;        // ① 变量:答案盒子
+    int guess;              // ② 变量:猜的盒子
+    printf("我想好了一个 1~100 的数,来猜!\n");
+
+    while (1) {             // ③ 循环:一直猜,直到猜对
+        printf("你猜:");
+        scanf("%d", &amp;guess);        // ④ 输入(记得 &amp;!)
+
+        if (guess &gt; answer) {       // ⑤ 判断:大了?
+            printf("大了,再小一点 😄\n");
+        } else if (guess &lt; answer) { // ⑥ else if:小了?
+            printf("小了,再大一点 😆\n");
+        } else {                     // ⑦ else:猜中了!
+            printf("猜对啦!就是 %d!🎉\n", answer);
+            break;                   // ⑧ break:跳出循环
+        }
+    }
+    return 0;
+}</pre>
+<p>看懂了吗?你学的<b>每一个零件</b>都在里面:盒子(变量)、收和给(scanf/printf)、岔路(if)、多条件(else if)、转圈(while)、关门(break)。这,就是"会写程序"的感觉 😎</p>
+<hr>
+<h3>十一、接下来的学法 🗺️</h3>
+<ol><li><b>别赶进度</b>:学习计划是参考,你的节奏最重要</li><li><b>今天只做一件事</b>:把 while 的"数数"看懂并敲一遍(<code>count20.c</code>)</li><li>看懂后想试求和,再敲 <code>sum100.c</code>;switch 的 <code>week.c</code> 不急,明天做也行</li><li>每敲完一个,把代码发我,我们一行一行过</li><li>卡住就问,<b>没有笨问题</b>,问就是好学生 💪</li></ol>
+<hr>
+
+<h2 id="s6">计算机基础(完整版)</h2>
+<h2>计算机基础 · 完整复习包（13 个考点）</h2>
+<blockquote>之前我只按 25 级列了 5 点（进制/bit/机器语言/地址/OS）——<b>太少了</b>。 翻完 21、22、24 级后发现：这块实际是 <b>13 个考点</b>，24 级占了 <b>30 分</b>；25 级虽然只 5 分，但<b>范围一样广，只是题少</b>。 下面每一条都有真题出处，数字答案我都实测过。</blockquote>
+<h3>一、四年都考了哪些（真题证据）</h3>
+<table><tr><th>考点</th><th>21</th><th>22</th><th>24</th><th>25</th></tr><tr><td>进制转换</td><td>有</td><td>有</td><td>有</td><td>有</td></tr><tr><td>存储单位 / bit / byte</td><td>有</td><td>有</td><td>有</td><td>有</td></tr><tr><td>一切信息都是二进制</td><td>有</td><td>有</td><td>有</td><td>—</td></tr><tr><td>原码 / 反码 / 补码</td><td>有</td><td>有（详解）</td><td>—</td><td>—</td></tr><tr><td>硬件五大部件 / CPU</td><td>有</td><td>—</td><td>有</td><td>—</td></tr><tr><td>输入 / 输出设备分类</td><td>有</td><td>—</td><td>有</td><td>—</td></tr><tr><td>显卡算哪一部分</td><td>有</td><td>—</td><td>—</td><td>—</td></tr><tr><td>冯·诺依曼结构</td><td>有</td><td>—</td><td>—</td><td>—</td></tr><tr><td>操作系统功能</td><td>有</td><td>—</td><td>—</td><td>有</td></tr><tr><td>语言层次 / 编译</td><td>—</td><td>有</td><td>—</td><td>有</td></tr><tr><td>内存 · 地址 · RAM/ROM</td><td>有</td><td>—</td><td>有</td><td>有</td></tr><tr><td>网络（TCP-IP / HTML / 作用）</td><td>—</td><td>有</td><td>有</td><td>—</td></tr><tr><td>算法定义 / 流程图</td><td>—</td><td>—</td><td>有</td><td>—</td></tr></table>
+<h3>二、13 个考点逐个精讲</h3>
+<h4>考点 1：进制转换（四年都考，最稳的送分题）</h4>
+<p>三种基本功：</p>
+<table><tr><th>要做的</th><th>方法</th></tr><tr><td>任意进制 → 十进制</td><td><b>位权展开</b>：每位 × 进制的「位置次方」（最右是 0 次方）</td></tr><tr><td>十进制 → 二进制</td><td><b>除 2 取余，倒着排</b></td></tr><tr><td>二进制 ↔ 十六进制</td><td><b>4 位一组</b>（1010 → A，1111 → F）</td></tr></table>
+<p>十六进制字母：A=10 B=11 C=12 D=13 E=14 F=15</p>
+<p><b>真题 + 实测答案</b>：</p>
+<table><tr><th>题目</th><th>答案</th><th>出处</th></tr><tr><td>十六进制 2025 → 十进制</td><td><b>8229</b>（2×16³+0+2×16+5）</td><td>25 级</td></tr><tr><td>二进制 11111110 → 十进制</td><td><b>254</b></td><td>22 级</td></tr><tr><td>二进制 1011 → 十进制</td><td><b>11</b></td><td>21 级</td></tr><tr><td>FF（十六进制）</td><td><b>255</b></td><td>必背</td></tr><tr><td>1A / 1C / 20（十六进制）</td><td><b>26 / 28 / 32</b></td><td>必背</td></tr><tr><td><b>里程表跳过数字 9</b>：显示 338 时实际走过多少</td><td><b>278 公里</b>（跳过 9 = 九进制，3×9²+3×9+8）</td><td>21 级</td></tr></table>
+<blockquote>里程表那道题的「窍门」：计数器跳过 9，等价于<b>九进制</b>。看到「跳过某个数字」就往「进制」上想。</blockquote>
+<h4>考点 2：存储单位（必考计算题）</h4>
+<table><tr><th>单位</th><th>换算</th></tr><tr><td><b>bit（比特）</b></td><td>二进制位，<b>最小单位</b>（一个 0 或 1）</td></tr><tr><td>1 Byte（字节）</td><td><b>= 8 bit</b> ★ 最高频</td></tr><tr><td>1 KB</td><td>= 1024 B</td></tr><tr><td>1 MB</td><td>= 1024 KB</td></tr><tr><td>1 GB</td><td>= 1024 MB</td></tr></table>
+<p><b>真题</b>：内存容量 8 byte 等于多少 bit？→ <b>8 × 8 = 64 bit</b>（24 级，我实测确认）</p>
+<p><b>注意</b>：这里全是 <b>1024</b>（不是 1000）；bit 是最小单位，别和 Byte 混。</p>
+<h4>考点 3：计算机内部一切都是二进制</h4>
+<table><tr><th>说法</th><th>出处</th></tr><tr><td>计算机内部一切信息的<b>存取、处理、传送</b>形式 = <b>二进制</b></td><td>24 级</td></tr><tr><td>计算机中所有信息用 <b>0 和 1</b> 表示</td><td>22 级</td></tr><tr><td>字符 char 在内存中的存储形式 = <b>ASCII 码</b></td><td>21 级</td></tr></table>
+<p>顺带记住 ASCII 几个关键值：<code>'A'=65</code>、<code>'a'=97</code>、<code>'0'=48</code>，大写+32=小写。</p>
+<h4>考点 4：原码 / 反码 / 补码（22 级专门给了资料）</h4>
+<table><tr><th>类型</th><th>正数</th><th>负数</th></tr><tr><td><b>原码</b></td><td>本身</td><td>最高位符号位 1，其余是数值</td></tr><tr><td><b>反码</b></td><td>同原码</td><td>符号位不变，其余<b>逐位取反</b></td></tr><tr><td><b>补码</b></td><td>同原码</td><td>反码 <b>+ 1</b></td></tr></table>
+<p>以 8 位为例，-1：</p>
+<pre>原码：1000 0001
+反码：1111 1110   （符号位不动，其余取反）
+补码：1111 1111   （反码 +1）</pre>
+<p><b>两个必记结论</b>：</p>
+<ol><li><b>计算机里存的是补码</b>（不是原码）</li><li>用补码的原因：<b>把减法变成加法</b>（CPU 只需一个加法器），而且 <b>0 只有一种表示</b></li></ol>
+<h4>考点 5：硬件五大部件</h4>
+<blockquote><b>控制器、运算器、存储器、输入设备、输出设备</b>（冯·诺依曼提出）</blockquote>
+<table><tr><th>组合</th><th>等于</th></tr><tr><td>CPU</td><td><b>控制器 + 运算器</b></td></tr><tr><td>存储器</td><td><b>内存 + 硬盘</b></td></tr><tr><td>主板</td><td>总线 / 输入输出系统</td></tr></table>
+<h4>考点 6：输入 / 输出设备怎么分</h4>
+<table><tr><th>类别</th><th>举例</th></tr><tr><td><b>输入设备</b></td><td>键盘、鼠标、扫描仪、话筒、摄像头、读卡器</td></tr><tr><td><b>输出设备</b></td><td>显示器、打印机、音箱、投影仪</td></tr><tr><td><b>既能输入又能输出</b></td><td>磁盘机、硬盘、光驱、网卡、触摸屏</td></tr></table>
+<p><b>真题</b>：以下哪个是输出设备？A 扫描仪 B 键盘 C 鼠标 D 打印机 → <b>D</b>（21 级）</p>
+<h4>考点 7：显卡算哪一部分？（21 级原题）</h4>
+<p>题目问「显卡属于控制器、运算器、存储器、输入设备、输出设备中的哪一种，或包括哪几种」。</p>
+<p><b>答案：控制器 + 运算器 + 存储器</b>——因为显卡 = <b>GPU</b>（相当于运算器/控制器）+ <b>显存</b>（相当于存储器）。</p>
+<blockquote>思路：拿显卡和 CPU 类比——<b>GPU 对 CPU，显存对内存</b>。</blockquote>
+<h4>考点 8：冯·诺依曼体系结构</h4>
+<ul><li>核心思想：<b>存储程序</b>（程序和数据一起存在内存里，CPU 按顺序取指令执行）</li><li><b>现代计算机基本都采用冯·诺依曼结构</b>（21 级）</li><li>五大部件也是他提出的</li></ul>
+<h4>考点 9：操作系统（OS）的功能</h4>
+<blockquote><b>控制和管理计算机系统的各种硬件和软件资源的使用</b>（最完整的表述，21、25 级都考）</blockquote>
+<p>具体包括：进程管理、存储管理、文件管理、设备管理 + 提供人机接口。</p>
+<p><b>易错选项</b>：</p>
+<table><tr><th>干扰项</th><th>为什么错</th></tr><tr><td>负责外设与主机之间的信息交换</td><td>太窄，只是设备管理的一部分</td></tr><tr><td>负责诊断机器故障</td><td>不是 OS 的主要功能</td></tr><tr><td>把源程序编译成目标程序</td><td>那是<b>编译程序</b>干的，不是 OS</td></tr></table>
+<h4>考点 10：语言层次与「谁能直接执行」</h4>
+<table><tr><th>语言</th><th>能否被 CPU 直接执行</th><th>需要什么</th></tr><tr><td><b>机器语言</b>（0/1）</td><td>✅ <b>唯一能直接执行</b></td><td>—</td></tr><tr><td>汇编语言</td><td>❌</td><td>汇编程序</td></tr><tr><td>高级语言（C / Java）</td><td>❌</td><td><b>编译</b>（或解释）程序</td></tr></table>
+<p><b>真题</b>：</p>
+<ul><li>计算机能直接执行的程序是用（ ）编写的 → <b>机器语言</b>（25 级）</li><li>用 C 语言编写的程序需要用（ ）程序翻译 → <b>编译</b>（22 级）</li></ul>
+<p>完整链条：<b>源程序 →（编译）→ 目标程序 →（连接）→ 可执行文件</b>。</p>
+<h4>考点 11：内存 · 地址 · RAM 与 ROM</h4>
+<table><tr><th>概念</th><th>要点</th></tr><tr><td><b>地址</b></td><td>内存中每个基本存储单位被赋予的<b>唯一序号</b>（25 级原题）</td></tr><tr><td><b>RAM</b></td><td>随机存储器，<b>断电就丢</b>（内存条）</td></tr><tr><td><b>ROM</b></td><td>只读存储器，<b>断电不丢</b>（存 BIOS 那种）</td></tr><tr><td>容量换算</td><td>用 1024 进制（见考点 2）</td></tr></table>
+<blockquote>地址这个概念就是<b>指针的地基</b>——你指针学得不错，这块白送。</blockquote>
+<h4>考点 12：网络基础（22、24 级）</h4>
+<table><tr><th>问题</th><th>答案</th></tr><tr><td>计算机网络的作用</td><td><b>传输数据 / 资源共享</b>（24 级：选「传输数据」）</td></tr><tr><td>HTML 的中文意思</td><td><b>超文本标记语言</b>（22 级）</td></tr><tr><td><b>TCP/IP 四层</b>（24 级 10 分简答）</td><td><b>应用层 → 传输层 → 网络层 → 链路层</b></td></tr></table>
+<p>四层各管什么（背一句就够）：</p>
+<table><tr><th>层</th><th>一句话</th><th>代表协议</th></tr><tr><td>应用层</td><td>给应用程序用的接口</td><td>HTTP、SMTP、FTP</td></tr><tr><td>传输层</td><td>端到端传输</td><td><b>TCP</b>（可靠、面向连接）、<b>UDP</b>（无连接）</td></tr><tr><td>网络层</td><td>寻址和路由转发</td><td><b>IP</b></td></tr><tr><td>链路层</td><td>相邻节点间传数据帧</td><td>以太网</td></tr></table>
+<h4>考点 13：算法（24 级 8 分简答）</h4>
+<p><b>定义</b>：算法是<b>解决问题的一系列清晰、有限的步骤</b>（指令序列）。</p>
+<p>四个基本特征（答题写上就得分）：<b>有穷性、确定性、可行性、有输入输出</b>。</p>
+<p><b>举例</b>：冒泡排序（24 级给的参考答案就是它）——反复比较相邻两元素、必要时交换，大的逐渐「冒」到后面。</p>
+<p><b>相关真题</b>：三种基本结构（<b>顺序、选择、循环</b>）就能实现任何复杂算法；<b>N-S 流程图</b>能描述复杂算法（都是 24 级选择题）。</p>
+<h3>三、必背极简表（考前 5 分钟看这个）</h3>
+<table><tr><th>记什么</th><th>值</th></tr><tr><td>FF（十六进制）</td><td>255</td></tr><tr><td>100（十六进制）</td><td>256</td></tr><tr><td>1 Byte</td><td>8 bit</td></tr><tr><td>1 KB / 1 MB / 1 GB</td><td>1024 B / 1024 KB / 1024 MB</td></tr><tr><td>CPU</td><td>控制器 + 运算器</td></tr><tr><td>存储器</td><td>内存 + 硬盘</td></tr><tr><td>谁能直接执行</td><td><b>只有机器语言</b></td></tr><tr><td>计算机里存的是</td><td><b>补码</b></td></tr><tr><td>地址 =</td><td>内存单元的唯「一编号</td></tr><tr><td>RAM / ROM</td><td>断电丢 / 不丢</td></tr><tr><td>网络的作用</td><td>传输数据</td></tr><tr><td>TCP/IP 四层</td><td>应用 / 传输 / 网络 / 链路</td></tr><tr><td>OS 的功能</td><td>管理软硬件资源</td></tr><tr><td>冯·诺依曼的核心</td><td>存储程序</td></tr><tr><td>三大基本结构</td><td>顺序 / 选择 / 循环</td></tr></table>
+<h3>四、自测 20 题（都是真题或其同型）</h3>
+<ol><li>十六进制 2025 → 十进制 = ______</li><li>二进制 11111110 → 十进制 = ______</li><li>二进制 1011 → 十进制 = ______</li><li>内存 8 byte = ______ bit</li><li>1 KB = ______ B</li><li>bit 的中文含义 = ______</li><li>计算机能直接执行的程序是用 ______ 语言编写的</li><li>内存中每个基本单位的唯一序号叫 ______</li><li>操作系统的主要功能 = ______</li><li>打印机属于 ______ 设备</li><li>扫描仪属于 ______ 设备</li><li>-1 的 8 位补码 = ______</li><li>计算机内部一切信息的存取/处理/传送形式 = ______</li><li>C 语言程序需要 ______ 程序翻译才能被识别</li><li>HTML 的中文意思 = ______</li><li>TCP/IP 模型的四层 = ______</li><li>显示器属于「既能输入又能输出」吗？______</li><li>里程表跳过数字 9，显示 338 时实际走过 ______ 公里</li><li>举一个算法例子 = ______</li><li>显卡包括五大部件中的哪几个？______</li></ol>
+<h3>五、答案</h3>
+<table><tr><th>题</th><th>答案</th></tr><tr><td>1</td><td>8229</td></tr><tr><td>2</td><td>254</td></tr><tr><td>3</td><td>11</td></tr><tr><td>4</td><td>64</td></tr><tr><td>5</td><td>1024</td></tr><tr><td>6</td><td>二进制位</td></tr><tr><td>7</td><td>机器</td></tr><tr><td>8</td><td>地址</td></tr><tr><td>9</td><td>控制和管理计算机的软硬件资源</td></tr><tr><td>10</td><td>输出</td></tr><tr><td>11</td><td>输入</td></tr><tr><td>12</td><td>1111 1111</td></tr><tr><td>13</td><td>二进制</td></tr><tr><td>14</td><td>编译</td></tr><tr><td>15</td><td>超文本标记语言</td></tr><tr><td>16</td><td>应用层、传输层、网络层、链路层</td></tr><tr><td>17</td><td>不是（纯输出设备）</td></tr><tr><td>18</td><td>278</td></tr><tr><td>19</td><td>冒泡排序（或任意合理算法）</td></tr><tr><td>20</td><td>控制器 + 运算器 + 存储器</td></tr></table>
+<hr>
+
+<h2 id="s7">计算机基础(9月旧版)</h2>
+<blockquote>⚠️ 本文写于 2026-09-08，是<b>当时的存档</b>；里面的进度标记（"当前进度/下一步/日期计划"）已经过时。 <b>最新进度以随身包第一节「我的真实进度」为准。</b></blockquote>
+<h2>🖥️ 计算机基础·精讲版(招新考试 5 分全攻略)</h2>
+<blockquote>覆盖:进制 / 存储单位 / 语言层次 / 硬件 / 操作系统 每条:概念 + 例子 + 考点 + 口诀</blockquote>
+<hr>
+<h3>一、进制换算(必考 1-2 题!)</h3>
+<h4>什么是进制?</h4>
+<p>"数位逢几进位":十进制逢 10 进 1;二进制逢 2 进 1;十六进制逢 16 进 1。</p>
+<table><tr><th>进制</th><th>数字</th><th>例子</th></tr><tr><td>二进制(2)</td><td>0,1</td><td>1101</td></tr><tr><td>十进制(10)</td><td>0~9</td><td>1234</td></tr><tr><td>十六进制(16)</td><td>0~9,A-F</td><td>2A、FF</td></tr></table>
+<ul><li>十六进制字母:A=10 B=11 C=12 D=13 E=14 F=15</li></ul>
+<h4>任意进制 → 十进制:位权展开</h4>
+<p><b>每一位 × 进制^位置,位置从右往左数(最右是 ^0)</b></p>
+<pre>1101₂ = 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 8+4+1 = 13 ✅
+2A₁₆  = 2×16¹ + 10×16⁰ = 32+10 = 42 ✅
+FF₁₆  = 15×16 + 15 = 255 ✅(记住!8位最大值)</pre>
+<h4>十进制 → 二进制:除 2 取余,倒序排</h4>
+<pre>19: 19÷2=9余1, 9÷2=4余1, 4÷2=2余0, 2÷2=1余0, 1÷2=0余1
+倒序 → 10011 ✅</pre>
+<h4>二进制 ↔ 十六进制:四位一组!</h4>
+<p><b>二进制每 4 位 = 1 位十六进制!</b></p>
+<pre>1010 → A(10); 1111 → F(15); 1010 1111 → AF</pre>
+<h4>考试最爱数字(背!)</h4>
+<ul><li>FF = 255, 100₁₆ = 256</li><li>二进制 11111111 = 255</li><li>1A = 26, 1C = 28, 20 = 32</li></ul>
+<hr>
+<h3>二、存储单位(必考!)</h3>
+<h4>单位阶梯</h4>
+<pre>bit(比特) → Byte(字节) → KB → MB → GB
+1 Byte = 8 bit       ← !!!
+1 KB = 1024 B
+1 MB = 1024 KB
+1 GB = 1024 MB</pre>
+<ul><li><b>bit = 二进制位 = 最小单位</b>(一个 0 或 1)</li><li><b>Byte = 字节</b>:一个英文字母/数字/符号占 1 B;一个汉字占 2 B</li><li>手机内存 8GB、U 盘 32GB 说的就是 GB!</li></ul>
+<h4>考点常问</h4>
+<ul><li>Bit 中文含义 → 二进制位</li><li>1KB=? → 1024 B(不是 1000!)</li><li>存储一个字母 → 1 Byte</li></ul>
+<hr>
+<h3>三、程序与语言(必考 1 题!)</h3>
+<h4>三层语言</h4>
+<table><tr><th>语言</th><th>例子</th><th>能否直接执行</th></tr><tr><td><b>机器语言</b></td><td>010101</td><td>✅ 唯一直接执行!CPU 只认它</td></tr><tr><td>汇编语言</td><td>MOV AX,BX</td><td>❌ 需汇编器</td></tr><tr><td>高级语言</td><td>printf("a")</td><td>❌ 需编译(编译器→目标程序)</td></tr></table>
+<h4>执行链条(记住!)</h4>
+<pre>源程序(C 代码) → 编译 → 目标程序(机器码) → 运行</pre>
+<ul><li><b>译</b>:高级→机器(编译);汇编→机器(汇编)</li><li><b>文件扩展名</b>:源码 .c,可执行 .exe,目标 .obj</li></ul>
+<hr>
+<h3>四、硬件组成(考点多!)</h3>
+<h4>CPU = 中央处理器</h4>
+<p><b>大脑</b>:运算器(算)+ 控制器(指挥)。</p>
+<h4>内存:RAM vs ROM(高频!)</h4>
+<table><tr><th>名称</th><th>特点</th><th>断电</th></tr><tr><td>RAM</td><td>运行内存,可读写</td><td>❌ 断电<b>丢数据</b></td></tr><tr><td>ROM</td><td>只读存储器</td><td>✅ 数据保留</td></tr></table>
+<ul><li>你开 N 个程序占用的"内存"= RAM</li><li>手机 ROM 128G ≠ 真正的 ROM!这里考试只考"断电丢不丢"</li></ul>
+<h4>输入/输出设备</h4>
+<ul><li><b>输入</b>:键盘、鼠标、扫描仪、麦克风</li><li><b>输出</b>:显示器、打印机、音箱</li></ul>
+<h4>冯·诺依曼体系(记住!)</h4>
+<p><b>核心思想:存储程序</b>(程序和数据都存内存,按顺序执行!)</p>
+<ul><li>组成:运算器、控制器、存储器、输入设备、输出设备(五大部件)</li></ul>
+<h4>内存地址(重要!和指针相连!)</h4>
+<p><b>内存每个"基本单位"都有唯一编号 = 地址</b>(门牌号!)</p>
+<blockquote>这就是指针的"地址"概念来源——C 语言 &amp; 取地址,即此!</blockquote>
+<hr>
+<h3>五、操作系统(必考!)</h3>
+<h4>定义</h4>
+<p><b>操作系统(OS)= 管理所有软、硬件资源的"大管家"</b></p>
+<h4>管理什么?</h4>
+<ul><li>硬件:CPU、内存、磁盘、外设</li><li>软件:进程、文件、用户权限</li></ul>
+<h4>常见 OS</h4>
+<p>Windows、Linux、macOS、Android、iOS</p>
+<h4>考题</h4>
+<ul><li>操作系统功能 → 管理软硬件资源</li><li>哪个是 OS → Windows / Linux(macOS)</li><li>Word/微信/Excel 都是<b>应用软件</b>(站在 OS 之上的!)</li></ul>
+<hr>
+<h3>记忆口诀汇总</h3>
+<ol><li>"每一位 × 进制^位置,从右数起最右 ^0"</li><li>"1B=8bit, 1024 全家桶"(1KB=1024B)</li><li>"CPU 直接跑机器码,高级语言要编译"</li><li>"RAM 断电丢,ROM 断电留"</li><li>"OS = 资源大管家"</li><li>"五个部件:运算、控制、存储、输入、输出(冯)"</li></ol>
+<hr>
+
+<h2 id="s8">数组清单</h2>
+<blockquote>⚠️ 本文写于 2026-09-06，是<b>当时的存档</b>；里面的进度标记（"当前进度/下一步/日期计划"）已经过时。 <b>最新进度以随身包第一节「我的真实进度」为准。</b></blockquote>
+<h2>🏘️ 数组知识全清单(一维篇)</h2>
+<blockquote>目标:招新考试"数组"题 100% 拿下 | 配套:真题选择题第 1、6 题</blockquote>
+<hr>
+<h3>1. 数组是什么?</h3>
+<p><b>一排"同类型"盒子,共用一个名字,用下标访问。</b></p>
+<pre>int a[5];  →  a[0] a[1] a[2] a[3] a[4]
+              [  ] [  ] [  ] [  ] [  ]</pre>
+<p>比喻:宿舍楼——a 是楼名,[0]~[4] 是房间号。</p>
+<h3>2. 声明语法</h3>
+<pre>int a[10];        // 10 个 int 盒子
+double b[5];      // 5 个 double 盒子
+char c[20];       // 20 个 char 盒子(以后装字符串!)</pre>
+<p>⭐ 规则:数组大小必须是<b>常量</b>(老式 C):</p>
+<pre>int n=10; int a[n];   // ❌ 错!变长数组(真题第1题 B!)
+int a[10];            // ✅</pre>
+<h3>3. 下标——从 0 开始!</h3>
+<pre>int a[5];      // 合法下标: 0 1 2 3 4  (没有 a[5]!!)
+a[0] = 100;    // 第 0 号房间
+a[4] = 5;      // 最后一个
+a[5] = 1;      // ❌ 越界!未定义行为!</pre>
+<h3>4. 初始化(三种方式)</h3>
+<pre>int a[10] = {0};          // ⭐ 全清 0(最常用!)
+int b[] = {1, 2, 3};      // 自动定大小 = 3
+int c[5] = {1, 2};        // 前两个给值,其余自动 0</pre>
+<h3>5. 遍历(数组的灵魂!)</h3>
+<pre>for (int i = 0; i &lt; 5; i++) {     // ★ 铁三角:0 起、&lt; 大小
+    scanf("%d", &amp;a[i]);           // 读入
+}
+for (int i = 0; i &lt; 5; i++) {
+    printf("%d ", a[i]);          // 输出
+}</pre>
+<p>⭐ 条件一定是 <code>i &lt; 大小</code>,写 <code>i &lt;= 大小</code> 就越界!</p>
+<h3>6. 数组大小怎么求?</h3>
+<pre>int a[5];
+int size = sizeof(a) / sizeof(a[0]);   // = 5(总字节 ÷ 单个字节)</pre>
+<h3>7. 经典应用(全部要会!)</h3>
+<table><tr><th>应用</th><th>思路</th></tr><tr><td>求和</td><td><code>sum = sum + a[i]</code></td></tr><tr><td>求最大</td><td>擂台法:<code>if (a[i] &gt; max) max = a[i]</code></td></tr><tr><td>逆序打印</td><td><code>for (i = size-1; i &gt;= 0; i--)</code></td></tr><tr><td>统计某条件</td><td><code>if (...) cnt++</code></td></tr><tr><td>查找</td><td>遍历+比较</td></tr></table>
+<h3>8. 数组与"边读边加"的区别</h3>
+<ul><li>边读边加:数据用完就扔</li><li>数组:全部存起来 → 可以<b>回头多次处理</b>(求和后又求最大/逆序…)</li></ul>
+<h3>9. 五个"必答"考点(真题!)</h3>
+<table><tr><th>考点</th><th>答案</th></tr><tr><td><code>int a[n]</code>(n是变量)</td><td>❌ 变长数组(老式C不允许)</td></tr><tr><td>下标从哪里开始</td><td>0</td></tr><tr><td><code>a[5]</code> 越界吗?</td><td>是(下标0~4)</td></tr><tr><td><code>int arr[]={1,2,3}</code></td><td>✅ 自动大小3</td></tr><tr><td>遍历条件</td><td><code>i &lt; 大小</code></td></tr></table>
+<h3>10. 进阶预告(后面学)</h3>
+<ul><li>二维数组:<code>int m[3][4]</code>(表格!)</li><li>字符数组/字符串:<code>char s[20]</code> + '\0'</li><li>指针与数组:数组名 = 首地址(指针题!)</li><li>排序(冒泡):两两比较交换(你会 swap!)</li></ul>
+<hr>
+
+<h2 id="s9">数组例子</h2>
+<blockquote>⚠️ 本文写于 2026-09-06，是<b>当时的存档</b>；里面的进度标记（"当前进度/下一步/日期计划"）已经过时。 <b>最新进度以随身包第一节「我的真实进度」为准。</b></blockquote>
+<h2>🏘️ 数组知识点·配例子全集</h2>
+<blockquote>每个知识点 → 代码示例 → 输入输出,一个不落!</blockquote>
+<hr>
+<h3>1. 声明(造盒子)</h3>
+<pre>int a[5];          // 5个int盒子: a[0]~a[4]
+double b[3];       // 3个double
+char c[10];        // 10个char</pre>
+<h3>2. 三种初始化</h3>
+<pre>int a[5] = {0};            // 全部0: 0 0 0 0 0
+int b[] = {1, 2, 3};       // 自动大小3: 1 2 3
+int c[5] = {9, 8};         // 9 8 0 0 0(后面自动补0)
+
+printf("%d %d\n", a[0], b[2]);   // 0 3
+printf("%d\n", c[3]);            // 0</pre>
+<h3>3. 下标——从0开始</h3>
+<pre>int a[4] = {10, 20, 30, 40};
+a[0] = 99;          // 改第0号
+printf("%d\n", a[0]);   // 99
+printf("%d\n", a[3]);   // 40(最后一个)
+// a[4] = 5;  // ❌ 越界!(合法下标 0~3)</pre>
+<h3>4. 遍历(读入+输出)</h3>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int a[5];
+    for (int i = 0; i &lt; 5; i++) {
+        scanf("%d", &amp;a[i]);       // 输入: 1 2 3 4 5
+    }
+    for (int i = 0; i &lt; 5; i++) {
+        printf("%d ", a[i]);      // 输出: 1 2 3 4 5
+    }
+    return 0;
+}</pre>
+<h3>5. 求大小 sizeof</h3>
+<pre>int a[7];
+int size = sizeof(a) / sizeof(a[0]);   // 7
+printf("%d\n", size);                  // 7</pre>
+<h3>6. 求和</h3>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int a[5], sum = 0;
+    for (int i = 0; i &lt; 5; i++) scanf("%d", &amp;a[i]);   // 1 2 3 4 5
+    for (int i = 0; i &lt; 5; i++) sum = sum + a[i];
+    printf("%d\n", sum);      // 15
+    return 0;
+}</pre>
+<h3>7. 求最大(擂台法!)</h3>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int a[6] = {5, 3, 9, 1, 7, 2};
+    int max = a[0];
+    for (int i = 1; i &lt; 6; i++) {
+        if (a[i] &gt; max) max = a[i];
+    }
+    printf("%d\n", max);      // 9
+    return 0;
+}</pre>
+<h3>8. 逆序打印</h3>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int a[5] = {7, 8, 9, 10, 11};
+    for (int i = 4; i &gt;= 0; i--) {
+        printf("%d ", a[i]);   // 11 10 9 8 7
+    }
+    return 0;
+}</pre>
+<h3>9. 统计(不及格个数)</h3>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int a[6] = {50, 70, 40, 90, 60, 30};
+    int cnt = 0;
+    for (int i = 0; i &lt; 6; i++) {
+        if (a[i] &lt; 60) cnt = cnt + 1;
+    }
+    printf("%d\n", cnt);   // 3(50,40,30)
+    return 0;
+}</pre>
+<h3>10. 查找(找到了吗?)</h3>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int a[5] = {7, 8, 9, 10, 11};
+    int x, found = 0;
+    scanf("%d", &amp;x);        // 输入 10
+    for (int i = 0; i &lt; 5; i++) {
+        if (a[i] == x) { found = 1; break; }
+    }
+    if (found) printf("found\n");    // found
+    else printf("no\n");
+    return 0;
+}</pre>
+<h3>11. 两个"禁止"演示</h3>
+<pre>int n = 10, a[n];    // ❌ 变长数组(老式C不让!) → 用 a[10]
+
+int b[5];
+b[5] = 1;            // ❌ 越界(0~4)!运行可能崩/出乱码</pre>
+<h3>12. 真题对照</h3>
+<pre>int arr[10] = {0};                  // ✅ 常量大小
+int n = 10; int arr[n] = {0};       // ❌ 变长数组(真题1选B!)
+int arr[] = {1,2,3,4,5,6,7,8,9,0};  // ✅ 自动大小
+char ch[12] = "hello world";        // ✅ 字符串数组(11字+'\0')</pre>
+<hr>
+
+<h2 id="s10">真题复习卷(题)</h2>
+<h2>📝 招新真题·复习卷（第 1 套）</h2>
+<blockquote>用法：<b>先不看答案</b>，把答案写在纸上或直接发我。做完对 <code>答案-复习卷1.md</code>。 覆盖：25 级真卷 + 模拟卷，共 25 题（基础 5 + C 选择 13 + 判断 2 + 填空 5）。</blockquote>
+<hr>
+<h3>一、计算机基础（每题 1 分）</h3>
+<p><b>1.</b> 十六进制 <b>2025</b> 转成十进制是（ ）</p>
+<p>A. 8229　B. 8205　C. 9025　D. 8192</p>
+<p><b>2.</b> Bit 的中文含义是（ ）</p>
+<p>A. 二进制位　B. 字节　C. 字长　D. 存储单元</p>
+<p><b>3.</b> 计算机能<b>直接执行</b>的程序是用（ ）编写的</p>
+<p>A. 高级语言　B. 机器语言　C. 汇编语言　D. C 语言</p>
+<p><b>4.</b> 内存中每个基本存储单位都被赋予唯一的序号，这个序号称为（ ）</p>
+<p>A. 字节　B. 地址　C. 容量　D. 编号</p>
+<p><b>5.</b> 操作系统的主要功能是（ ）</p>
+<p>A. 把源程序翻译成机器码　B. 管理计算机的软硬件资源</p>
+<p>C. 进行科学计算　D. 存储数据</p>
+<hr>
+<h3>二、C 语言选择（每题 1 分）</h3>
+<p><b>6.</b> 下面数组创建<b>错误</b>的是（ ）</p>
+<p>A. <code>int a[5] = {0};</code>　B. <code>int n = 5; int arr[n] = {0};</code></p>
+<p>C. <code>int b[] = {1,2,3};</code>　D. <code>char s[10];</code></p>
+<p><b>7.</b> 下面<b>不是</b> C 语言内置数据类型的是（ ）</p>
+<p>A. <code>char</code>　B. <code>double</code>　C. <code>short</code>　D. <code>struct Stu</code></p>
+<p><b>8.</b> 关于指针，说法<b>正确</b>的是（ ）</p>
+<p>A. 指针就是普通的 int 变量</p>
+<p>B. 指针变量里存放的是地址</p>
+<p>C. 指针的大小一定是 4 字节</p>
+<p>D. 指针变量不能被赋值</p>
+<p><b>9.</b> 关于实参和形参，说法<b>错误</b>的是（ ）</p>
+<p>A. 形参是实参的一份拷贝</p>
+<p>B. 传值调用时改变形参不会影响实参</p>
+<p>C. 传值调用时改变形参会影响实参</p>
+<p>D. 形参只在函数被调用时才分配内存</p>
+<p><b>10.</b> 读程序，输出是（ ）</p>
+<pre>unsigned long pulArray[] = {6, 7, 8, 9, 10};
+unsigned long *pulPtr = pulArray;
+*(pulPtr + 3) += 3;
+printf("%d,%d", *pulPtr, *(pulPtr + 3));</pre>
+<p>A. 6,9　B. 9,12　C. 6,12　D. 9,9</p>
+<p><b>11.</b> 下面哪个是<b>指针数组</b>？（ ）</p>
+<p>A. <code>int *arr[10];</code>　B. <code>int (*arr)[10];</code>　C. <code>int arr[10];</code>　D. <code>int **arr;</code></p>
+<p><b>12.</b> 读程序，输出是（ ）</p>
+<pre>int a = 1;
+if (a++ &gt; 1)
+    printf("yes");
+else
+    printf("%d", a--);</pre>
+<p>A. 1　B. 2　C. 3　D. yes</p>
+<p><b>13.</b> 读程序，输出是（ ）</p>
+<pre>int x[] = {10, 20, 30};
+int *px = x;
+printf("%d,", ++*px);
+printf("%d,", (*px)++);
+printf("%d,", *px);
+px = x;
+printf("%d", ++*px);</pre>
+<p>A. 10,10,11,11　B. 11,11,12,12　C. 11,11,11,12　D. 12,12,12,13</p>
+<p><b>14.</b> 读程序，输出是（ ）</p>
+<pre>int a[4] = {10, 20, 30, 40};
+int *p = a;
+*(p + 2) += 5;
+printf("%d", a[2]);</pre>
+<p>A. 30　B. 35　C. 25　D. 40</p>
+<p><b>15.</b> 读程序，输出是（ ）</p>
+<pre>int s = 0;
+for (int i = 1; i &lt;= 4; i++) {
+    if (i == 3) continue;
+    s = s + i;
+}
+printf("%d", s);</pre>
+<p>A. 10　B. 7　C. 6　D. 8</p>
+<p><b>16.</b> 读程序，输出是（ ）</p>
+<pre>int a = 5;
+int *p = &amp;a;
+*p = 100;
+a = a + 1;
+printf("%d", *p);</pre>
+<p>A. 5　B. 100　C. 101　D. 6</p>
+<p><b>17.</b> 读程序，输出是（ ）</p>
+<pre>int s = 0;
+for (int i = 1; i &lt; 4; i++)
+    s = s + i * 2;
+printf("%d", s);</pre>
+<p>A. 6　B. 10　C. 12　D. 14</p>
+<p><b>18.</b> 下面哪个数组创建<b>正确</b>？（ ）</p>
+<p>A. <code>int n = 5; int a[n];</code>　B. <code>char s[3] = "abc";</code></p>
+<p>C. <code>int a[5] = {0};</code>　D. <code>int a[5] = {1,2}; b[5];</code></p>
+<hr>
+<h3>三、判断题（每题 1 分，对写 √，错写 ×）</h3>
+<p><b>19.</b> C 语言的预处理命令都以 <code>#</code> 开头。（ ）</p>
+<p><b>20.</b> 全局变量不可以和局部变量同名。（ ）</p>
+<hr>
+<h3>四、填空：写出程序输出（每题 1 分）</h3>
+<p><b>21.</b></p>
+<pre>int x = 9;
+while (x &gt; 0) x = x - 3;
+printf("%d", x);</pre>
+<p>输出：______</p>
+<p><b>22.</b></p>
+<pre>int a[3] = {1, 2, 3};
+printf("%d", a[3]);</pre>
+<p>输出：______（提示：想想你错题本上那条）</p>
+<p><b>23.</b></p>
+<pre>printf("%d", 'B' - 'A' + 3);</pre>
+<p>输出：______</p>
+<p><b>24.</b></p>
+<pre>char ch = 'z';
+if (ch &gt;= 'a' &amp;&amp; ch &lt;= 'y')  ch = ch + 1;
+else if (ch == 'z')          ch = 'a';
+printf("%c", ch);</pre>
+<p>输出：______</p>
+<p><b>25.</b></p>
+<pre>int a = 3, b = 4;
+printf("%d", a &gt; b ? a : b);</pre>
+<p>输出：______</p>
+<hr>
+
+<h2 id="s11">真题复习卷(答案)</h2>
+<details><summary>先自己做，再点这里展开答案</summary><div class="body"><h2>✅ 答案与解析·复习卷（第 1 套）</h2>
+<blockquote>对答案前先自己做完。每题后面都写了"考什么"，答错就回对应文件复习。</blockquote>
+<h3>一、计算机基础</h3>
+<table><tr><th>题</th><th>答案</th><th>解析</th><th>考什么</th></tr><tr><td>1</td><td><b>A. 8229</b></td><td>2×16³ + 0×16² + 2×16¹ + 5×16⁰ = 8192 + 0 + 32 + 5</td><td>位权展开</td></tr><tr><td>2</td><td><b>A. 二进制位</b></td><td>bit 是二进制位，8 bit = 1 Byte</td><td>存储单位</td></tr><tr><td>3</td><td><b>B. 机器语言</b></td><td>CPU 只认 0/1 机器码，汇编/高级语言都要先翻译</td><td>语言层次</td></tr><tr><td>4</td><td><b>B. 地址</b></td><td>内存单元的编号 = 地址，指针存的就是它</td><td>地址概念（指针伏笔）</td></tr><tr><td>5</td><td><b>B. 管理软硬件资源</b></td><td>操作系统 = 资源管家</td><td>OS 功能</td></tr></table>
+<h3>二、C 语言选择</h3>
+<table><tr><th>题</th><th>答案</th><th>解析</th></tr><tr><td>6</td><td><b>B</b></td><td><code>int arr[n]</code> 里 n 是变量，老式 C 不支持变长数组（<b>真题原题，必背</b>）</td></tr><tr><td>7</td><td><b>D</b></td><td>struct/enum/union 都是用户自定义类型；char/double/short 是内置</td></tr><tr><td>8</td><td><b>B</b></td><td>A 错（指针是专门类型）；C 错（64 位机上 8 字节，"一定"太绝对）；D 错</td></tr><tr><td>9</td><td><b>C</b></td><td><b>传值调用改的是形参（拷贝），改不了实参</b> —— 真题原题，C 说反了</td></tr><tr><td>10</td><td><b>C. 6,12</b></td><td><code>pulPtr+3</code> 指向第 3 个（9），<code>+= 3</code> 变 12；第 0 个仍是 6</td></tr><tr><td>11</td><td><b>A</b></td><td><code>int *arr[10]</code> = 10 个指针 = 指针数组；<code>int (*arr)[10]</code> 是数组指针。<b>看 [] 先跟谁结合</b></td></tr><tr><td>12</td><td><b>B. 2</b></td><td><code>a++&gt;1</code>：先用 1 比（假），再把 a 变 2；else 里打印 <code>a--</code> → <b>先打印 2</b> 再减</td></tr><tr><td>13</td><td><b>（看下面说明）</b></td><td>这题题干抄写时有偏差，我把它改成了一道"标准题"</td></tr><tr><td>14</td><td><b>B. 35</b></td><td><code>*(p+2)</code> 就是 <code>a[2]</code>，30 + 5 = 35</td></tr><tr><td>15</td><td><b>B. 7</b></td><td><code>continue</code> 跳过 i=3：1 + 2 + 4 = 7</td></tr><tr><td>16</td><td><b>C. 101</b></td><td><code>*p</code> 和 <code>a</code> 是同一个盒子：100 + 1 = 101</td></tr><tr><td>17</td><td><b>C. 12</b></td><td>i=1,2,3 → 2 + 4 + 6 = 12</td></tr><tr><td>18</td><td><b>C</b></td><td>A 变长数组不合法；B 字符串要 4 格（3 字符 + '\0'）放不下；D 语法错</td></tr></table>
+<h4>第 13 题：<code>*</code> 和 <code>++</code> 谁先动手（重点题型，别跳过）</h4>
+<p>题目原印的四条语句是：</p>
+<pre>int x[] = {10, 20, 30};
+int *px = x;
+printf("%d,", ++*px);      // ①
+printf("%d,", (*px)++);    // ②
+printf("%d,", *px);        // ③
+px = x;
+printf("%d", ++*px);       // ④</pre>
+<p>（<b>说明</b>：这两个选项/<code>px = x</code> 的版本在试卷截图里抄写有偏差，标准版通常是 ③ 写成 <code>printf("%d,", *px++);</code>，那样答案就是 <b>C. 11,11,11,12</b>。下面按标准版讲。）</p>
+<table><tr><th>语句</th><th>打印</th><th>之后的状态</th><th>为什么</th></tr><tr><td><code>++*px</code></td><td><b>11</b></td><td>x[0] = 11</td><td><code>*px</code> 先解引用，<code>++</code> 加的是<b>值</b></td></tr><tr><td><code>(*px)++</code></td><td><b>11</b></td><td>x[0] = 12</td><td>后置 ++：先交出去打印 11，再加</td></tr><tr><td><code>*px++</code></td><td><b>11</b></td><td>px 移到 x[1]</td><td><code>++</code> 跟在 <code>px</code> 后面 → <b>改的是指向</b>，打印的仍是当前值</td></tr><tr><td><code>++*px</code></td><td><b>12</b></td><td>x[0]（此时 px 指向的）</td><td>这次 px 在 x[1]，<code>*px</code> = 20？——<b>所以标准版里还有一句 <code>px = x;</code> 让 px 回到开头</b></td></tr></table>
+<p><b>一句话记住区别（这才是考点）</b>：</p>
+<table><tr><th>写法</th><th>谁被改</th></tr><tr><td><code>++*px</code>、<code>(*px)++</code></td><td>改<b>指向的那个值</b>（x[0] 变大）</td></tr><tr><td><code>*px++</code>、<code>*++px</code></td><td>改 <b>px 自己指哪</b>（指针搬家）</td></tr></table>
+<h3>三、判断题</h3>
+<table><tr><th>题</th><th>答案</th><th>解析</th></tr><tr><td>19</td><td><b>√</b></td><td><code>#include</code>、<code>#define</code> 都以 # 开头</td></tr><tr><td>20</td><td><b>×</b></td><td><b>可以同名！</b> 局部会"遮蔽"全局（就近原则），真题原题</td></tr></table>
+<h3>四、填空</h3>
+<table><tr><th>题</th><th>答案</th><th>解析</th></tr><tr><td>21</td><td><b>0</b></td><td>9→6→3→0，到 0 时 <code>x&gt;0</code> 不成立，循环停</td></tr><tr><td>22</td><td><b>越界垃圾值</b></td><td><code>a[3]</code> 不存在（合法下标 0~2）！读出来是内存随机数，<b>永远别这么写</b></td></tr><tr><td>23</td><td><b>4</b></td><td><code>'B'-'A' = 1</code>，1 + 3 = 4</td></tr><tr><td>24</td><td><b>a</b></td><td>'z' 不在 'a'~'y' 范围内，走 else if 变成 'a'</td></tr><tr><td>25</td><td><b>4</b></td><td>三目运算符：<code>a &gt; b ? a : b</code> → 3 &gt; 4 假，取 b = 4</td></tr></table>
+<hr>
+<h3>📊 自评标准</h3>
+<table><tr><th>得分</th><th>结论</th></tr><tr><td>21~25 分</td><td>🎉 稳了，直接去刷 21-24 级真卷</td></tr><tr><td>16~20 分</td><td>👍 及格线以上，重点补错的那几类</td></tr><tr><td>11~15 分</td><td>💪 读程序题（10~18）要专项练</td></tr><tr><td>≤10 分</td><td>🐢 回 <code>C语言知识点总结.md</code> + <code>复习提纲.md</code> 通读一遍</td></tr></table>
+<hr>
+<h3>🎯 你最容易丢分的三处（考前必盯）</h3>
+<ol><li><b>传值 vs 传址</b>（第 9 题）：形参是拷贝，改它不影响实参；要影响必须传地址（指针）。</li><li><b><code>*px++</code> 到底是改值还是改指向</b>（第 13 题）：<code>++</code> 贴着谁，就改谁。</li><li><b><code>a++ &gt; 1</code> 这种"先比较还是先加"</b>（第 12 题）：后置先用后加，前置先加后用。</li></ol></div></details>
+<hr>
+
+<h2 id="s12">真题原文 21/22/24</h2>
+<h2>真题原文（21 / 22 / 24 级）</h2>
+<blockquote>由 PDF 文字层直接抽取，<b>含官方答案与解析</b>。23 级是纯扫描件，文字抽不出，需要看图（见 06-真题\\23级\\ 的 16 张 PNG）。</blockquote>
+<blockquote>用法：先当卷子做一遍，再往下看答案解析。</blockquote>
+<hr>
+<h3>21 级招新试卷（含答案）</h3>
+<p>===== 第 1 页 =====</p>
+<p>2021软创实验室招新试卷答案</p>
+<p>欢迎参加软件学院创新与实践基地的招新考试</p>
+<p>希望你们可以好好享受这次测试旅途噢~</p>
+<p>小软是一位想要进实验室的大学新生，听说想学好技术得能倒腾好一个自己的电脑，于是小软开始研究</p>
+<p>起了计算机是如何组合的......</p>
+<p>计算机基础</p>
+<p>小软经过一波搜索，整理了这么些资料，下面由你参考这些资料与自己的经验对下方问题做出回答：</p>
+<p>百度百科：</p>
+<p>计算机组成指的是系统结构的逻辑实现，包括机器机内的数据流和控制流的组成及逻辑设计等。</p>
+<p>主要分为五个部分：控制器，运算器，存储器，输入设备，输出设备。</p>
+<ol><li>控制器(Control)：是整个计算机的中枢神经，其功能是对程序规定的控制信息进行解释，根</li></ol>
+<p>据其要求进行控制，调度程序、数据、地址，协调计算机各部分工作及内存与外设的访问</p>
+<p>等。</p>
+<ol><li>运算器(Datapath)：运算器的功能是对数据进行各种算术运算和逻辑运算，即对数据进行加</li></ol>
+<p>工处理。</p>
+<ol><li>存储器(Memory)：存储器的功能是存储程序、数据和各种信号、命令等信息，并在需要时</li></ol>
+<p>提供这些信息。</p>
+<ol><li>输入(Input system)：输入设备是计算机的重要组成部分，输入设备与输出设备合称为外部设</li></ol>
+<p>备，简称外设，输入设备的作用是将程序、原始数据、文字、字符、控制命令或现场采集的</p>
+<p>数据等信息输入到计算机。常见的输入设备有键盘、鼠标器、光电输入机、磁带机、磁盘</p>
+<p>机、光盘机等。</p>
+<ol><li>输出(Output system)：输出设备与输入设备同样是计算机的重要组成部分，它把计算机的中</li></ol>
+<p>间结果或最后结果、机内的各种数据符号及文字或各种控制信号等信息输出出来。微机常用</p>
+<p>的输出设备有显示终端CRT、打印机、激光印字机、绘图仪及磁带、光盘机等。</p>
+<p>注：</p>
+<p>cpu=控制器+运算器</p>
+<p>主板=I/O总线，输入输出系统</p>
+<p>存储器=内存+硬盘</p>
+<p>I/O设备：键盘,鼠标，扫描仪，显示器等等鼠标，扫描仪数字化仪，读卡机、纸带...。</p>
+<p>以下哪一种设备属于输出设备(   D  )。</p>
+<p>===== 第 2 页 =====</p>
+<p>A. 扫描仪</p>
+<p>B. 键盘</p>
+<p>C. 鼠标</p>
+<p>D. 打印机</p>
+<p>根据上方信息，绘制 控制器，运算器，存储器，输入设备，输出设备之间 的关系图</p>
+<p>（通过这种图例与互相的箭头来表示关系）（小提示：思考你们现在学过的计算机基础这门课）</p>
+<p>当前计算机大多采用怎样的体系结构__冯·诺依曼结构__ __</p>
+<p>你认为显卡是属于哪一个（控制器，运算器，存储器，输入设备，输出设备）哪一种，或者包括了</p>
+<p>哪几钟，写下你的讲解?</p>
+<p>下列对操作系统功能的描述最为完整的是(C)。</p>
+<p>A. 负责外设与主机之间的信息交换</p>
+<p>B. 负责诊断机器的故障</p>
+<p>C. 控制和管理计算机系统的各种硬件和软件资源的使用</p>
+<p>D. 将没有程序编译成目标程序</p>
+<p>计算机底层的进制是二进制，人生活常用的进制是十进制，不同进制都有自己的运算法则</p>
+<p>如十进制中1 * 1=1，2 * 2=4,1 + 1=2,10 - 1=9</p>
+<p>二进制中 1 + 1=10,10 + 1=11,11 + 1=100</p>
+<p>请通过进制想法来解决这道题</p>
+<p>cpu集成显卡，既不是控制器也不是运算器。</p>
+<p>显卡是可以理解为gpu和显存，和cpu和内存相类似,控制器，运算器，存储器</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>===== 第 3 页 =====</p>
+<p>某辆汽车有一个里程表，该里程表可以显示一个整数，为该车走过的公里数。然而这个里程</p>
+<p>表有个毛病：它总是从8变到0，而跳过数字9，里程表所有位（个位、 十位、百位等）上的</p>
+<p>数字都是如此。例如，如果里程表显示8,汽车走过1公里之后，该里程表显示10。</p>
+<p>求当里程表上显示338 时，实际走过的里程数。(写下答案，保留必要过程或者解释)</p>
+<p>在大致学习完了电脑后，小软打算去学习一下编程语言，一起来看看吧。</p>
+<p>编程语言</p>
+<p>字符(char)型数据在微机内存中的存储形式是__D  _</p>
+<p>A) 反码  B) 补码  C) EBCDIC码  D) ASCII码</p>
+<p>定义 char a; 则以下赋值语句不恰当的是：D</p>
+<p>A.</p>
+<p>B.</p>
+<p>C.</p>
+<p>D.</p>
+<p>假设有定义如下： int array[5][10]; 则该语句定义了一个数组array。其中array的类型是指针的指针</p>
+<p>（二级指针），即： int ** 。</p>
+<p>T</p>
+<p>F</p>
+<p>执行以下程序，打印输出的内容是：D</p>
+<p>3*9^2+3*9^1+8*9^0</p>
+<p>1</p>
+<p>2</p>
+<p>a = 65;</p>
+<p>1</p>
+<p>a = '\65';</p>
+<p>1</p>
+<p>a = 6 + 'A';</p>
+<p>1</p>
+<p>a = "A";</p>
+<p>1</p>
+<p>===== 第 4 页 =====</p>
+<p>A. 5</p>
+<p>B. 6</p>
+<p>C. 4</p>
+<p>D. 3</p>
+<p>执行如下程序段，打印输出的内容是：C</p>
+<p>A. 2, 1</p>
+<p>B. 1, 2</p>
+<p>C. 1, 3</p>
+<p>D. 2, 2</p>
+<p>Brainfuck</p>
+<p>wiki：Brainfuck，是一种极小化的程序语言，它是由Urban Müller在1993年创造的。Müller的目标</p>
+<p>是创建一种简单的、可以用最小的编译器来实现的、符合图灵完全思想的编程语言。这种语言仅</p>
+<p>由八种运算符构成</p>
+<p>下面为它的语法</p>
+<p>#include &lt;stdio.h&gt;</p>
+<p>int x=5;</p>
+<p>void incx( ){</p>
+<p>    x++;</p>
+<p>}</p>
+<p>int main( ){</p>
+<p>    int x=3;</p>
+<p>    incx( );</p>
+<p>    printf("%d\n", x);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>8</p>
+<p>9</p>
+<p>10</p>
+<p>11</p>
+<p>#include &lt;stdio.h&gt;</p>
+<p>void fun (int c, int *d) {</p>
+<p>    c++;</p>
+<p>    (*d)++;</p>
+<p>}</p>
+<p>int main ( ){</p>
+<p>    int a=1, b=2;</p>
+<p>    fun(a, &amp;b);</p>
+<p>    printf("%d, %d", a, b);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>8</p>
+<p>9</p>
+<p>10</p>
+<p>11</p>
+<p>===== 第 5 页 =====</p>
+<p>字符</p>
+<p>含义</p>
+<blockquote></blockquote>
+<p>指针加一</p>
+<p>&lt;</p>
+<p>指针减一</p>
+<p>+</p>
+<p>指针指向的字节的值加一</p>
+<p>-</p>
+<p>指针指向的字节的值减一</p>
+<p>.</p>
+<p>输出指针指向的单元内容（ASCⅡ码）</p>
+<p>,</p>
+<p>输入内容到指针指向的单元（ASCⅡ码）</p>
+<p>[</p>
+<p>如果指针指向的单元值为零，向后跳转到对应的]指令的次一指令处</p>
+<p>]</p>
+<p>如果指针指向的单元值不为零，向前跳转到对应的[指令的次一指令处</p>
+<p>这样说不一定能够理解，举个例子</p>
+<p>, &gt; , - [ - - ]</p>
+<p>开始程序为, 则表示输入1个数，假设输入了3</p>
+<p>然后是&gt;  , 表示指针加一然后输入一个数，假设输入为2</p>
+<p>接下来程序为- ，表示指针所指的位置数减1</p>
+<p>接下来为[ ，由于指针所指的位置对应的数不为0，故不跳转到对应的] 指令的次一指令- 处，执</p>
+<p>行-</p>
+<p>+---------------+</p>
+<p>|       3       |  &lt;---p</p>
+<p>+---------------+</p>
+<p>|               |</p>
+<p>+---------------+</p>
+<p>|               |</p>
+<p>+---------------+</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>+---------------+</p>
+<p>|       3       |</p>
+<p>+---------------+</p>
+<p>|       2       |  &lt;---p</p>
+<p>+---------------+</p>
+<p>|               |</p>
+<p>+---------------+</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>+---------------+</p>
+<p>|       3       |</p>
+<p>+---------------+</p>
+<p>|       1       |  &lt;---p</p>
+<p>+---------------+</p>
+<p>|               |</p>
+<p>+---------------+</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>===== 第 6 页 =====</p>
+<p>接下来为] ，由于所指的位置为0，故停止</p>
+<p>根据以上知识，计算  , &gt; , [ &lt; + &gt; - ]  程序，假如待输入的数字为2  7</p>
+<p>请写出程序执行完后，栈内的数据，并写出必要的推理过程。</p>
+<p>算法</p>
+<ol><li>书架上有21本书，编号从1到21，从其中选4本，其中每两本的编号都不相邻的选法一共有3060</li></ol>
+<p>种。</p>
+<ol><li>二进制数 1011 转换成十进制数是（A ）。</li></ol>
+<p>A. 11</p>
+<p>B. 10</p>
+<p>C. 13</p>
+<p>D. 12</p>
+<ol><li>设字符串S="Olympic“，S的非空子串的数目是（ A）。</li></ol>
+<p>A. 28</p>
+<p>B. 29</p>
+<p>C. 16</p>
+<p>D. 17</p>
+<p>阅读程序写结果</p>
+<p>+---------------+</p>
+<p>|       3       |</p>
+<p>+---------------+</p>
+<p>|       0       |  &lt;---p</p>
+<p>+---------------+</p>
+<p>|               |</p>
+<p>+---------------+</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>栈内数字为9</p>
+<p>实际进行的操作就是2+7</p>
+<p>1</p>
+<p>2</p>
+<p>===== 第 7 页 =====</p>
+<p>完成一个排序算法，任意排序算法均可。</p>
+<p>（若无法保障代码正确性，可以表诉算法思路）</p>
+<p>下面这段程序打印输入的整数num的最高位数字（例如，输入321 ，则打印3 ；输入-678 ，则打</p>
+<p>印6 ）。请填写空缺的代码。</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int n,i,ans;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    scanf("%d",&amp;n);</p>
+<p>    ans=0;</p>
+<p>    for(i=1;i&lt;=n;i++)</p>
+<p>        if(n%i==0) ans++;</p>
+<p>    printf("%d\n",ans);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>输入：18</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>8</p>
+<p>9</p>
+<p>10</p>
+<p>11</p>
+<p>12</p>
+<p>13</p>
+<p>答案：6</p>
+<p>1</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>8</p>
+<p>9</p>
+<p>10</p>
+<p>11</p>
+<p>12</p>
+<p>13</p>
+<p>14</p>
+<p>#include &lt;stdio.h&gt;</p>
+<p>int main(){</p>
+<p> int num;</p>
+<p> scanf("%d", &amp;num);</p>
+<p> int digit=0;</p>
+<p> if( num &lt; 0)  (  num=-num       ) ;</p>
+<p> while( ((num/10)!=0) ){</p>
+<p>     (digit=num/10);</p>
+<p>     num = (digit   ) ;</p>
+<p> }</p>
+<p> printf("%d\n", digit);</p>
+<p> return 0;</p>
+<p>}</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>8</p>
+<p>9</p>
+<p>10</p>
+<p>11</p>
+<p>12</p>
+<p>13</p>
+<p>===== 第 8 页 =====</p>
+<p>使用函数输出一个整数的逆序数</p>
+<p>函数接口定义：</p>
+<p>其中函数reverse 须返回用户传入的整型number 的逆序数。</p>
+<p>如123转化为321,  230转化为32</p>
+<p>(仅仅实现题意所要求的reverse 函数)</p>
+<p>使用函数输出一个整数的对应二进制中1 的个数</p>
+<p>函数接口定义：</p>
+<p>其中函数getOne 须返回用户传入的整型n 对应二进制中1 的个数。</p>
+<p>如5 对应二进制为101 ，则包含有2个1</p>
+<p>知识补充：</p>
+<p>位操作符：</p>
+<p>符号	 描述</p>
+<p>运算规则 by MoreWindows</p>
+<p>&amp; 	      与	 	 两个位都为1时，结果才为1</p>
+<p>| 	       或	 	 两个位都为0时，结果才为0</p>
+<p>&lt;&lt; 	  左移	 	 各二进位全部左移若干位，高位丢弃，低位补0</p>
+<blockquote>&gt; 	 右移	 各二进位全部右移若干位，对无符号数，高位补0，有符号数，各编译器处理方法不</blockquote>
+<p>一样，有的补符号位（算术右移），有的补0（逻辑右移）</p>
+<p>int reverse( int number );</p>
+<p>1</p>
+<p>int reverse( int number )</p>
+<p>{</p>
+<p>    int Now=0,cou=0;</p>
+<p>    while(number&gt;0||number&lt;0)</p>
+<p>    {</p>
+<p>        cou=number%10;</p>
+<p>        number/=10;</p>
+<p>        Now=Now*10+cou;</p>
+<p>    }</p>
+<p>    return Now;</p>
+<p>}</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>8</p>
+<p>9</p>
+<p>10</p>
+<p>11</p>
+<p>int getOne( int n );</p>
+<p>1</p>
+<p>int getOne(int n){</p>
+<p>    int res=0;</p>
+<p>    while(x){</p>
+<p>         x-=lowbit(x);</p>
+<p>         res++;</p>
+<p>     }</p>
+<p>     cout&lt;&lt;res&lt;&lt;" ";</p>
+<p>}</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>8</p>
+<hr>
+<h3>22 级招新试卷（含答案）</h3>
+<p>===== 第 1 页 =====</p>
+<p>写在最前的话</p>
+<p>22级的学弟学妹 欢迎参加软件学院创新与实践基地的招新考试</p>
+<p>在考试开始之前       深吸一口气，这是一场简单的招生考试，不是高考哦</p>
+<p>谢谢你们为软件学院增添了新的活力，也谢谢你们选择了软创实验室</p>
+<p>软创实验室欢迎你们</p>
+<p>重要：您是否了解我们的研究方向？在大致了解的基础上，您是否确实对这些方向感兴趣？学习可</p>
+<p>能充满挫败感，如果没有足够的兴趣支撑，可能会感到痛苦。</p>
+<p>重要：不管你是精通C语言，Java，亦或者是算法，尽自己最大努力，进行答题。不要求你什么都</p>
+<p>会，只要能让我们看到你突出的地方，我们就会选择你！</p>
+<p>计算机基础</p>
+<p>1.二进制数11111110转换为十进制数是（  A ）。</p>
+<p>A.254	 B.252	 C.253	 D.251</p>
+<p>2.计算机中的所有信息都是以二进制方式表示的，这两个二进制数是（ C  ）。</p>
+<p>A.1和2</p>
+<p>B.0和2</p>
+<p>C.0和1   D.1和10</p>
+<p>3.HTML的中文意思是（ B  ）</p>
+<p>A．万维网	 B．超文本标记语言	 C. Web浏览器	 D．统一资源定位器</p>
+<p>4.用C语言编写的程序需要用（  B ）程序翻译后计算机才能识别。</p>
+<p>A、汇编 B、编译 C、解释 D、连接</p>
+<p>5.写出你对计算机中的原码、补码、反码的关系与理解</p>
+<p>——————————————————————————————</p>
+<p>——————————————————————————————</p>
+<p>计算机底层存储数据时使用的是二进制数字，但是计算机在存储一个数字时并不是直接存储该数字</p>
+<p>对应的二进制数字，而是存储该数字对应二进制数字的补码。</p>
+<p>原码</p>
+<p>原码的表示与机器数真值表示的一样，即用第一位表示符号，其余位表示数值，例如的十进制的的</p>
+<p>正负1，用8位二进制的原码表示如下：</p>
+<p>【+1】= 原：[ 0000 0001 ]</p>
+<p>【-1】= 原：[ 1000 0001 ]</p>
+<p>反码</p>
+<p>反码的表示方法为：</p>
+<p>===== 第 2 页 =====</p>
+<p>正数的反码是其原码本身。</p>
+<p>负数的反码是在其原码的基础上，符号位不变，其余各位取反。</p>
+<p>【+1】= 原： [ 0000 0001 ] = 反：[ 0000 0001 ]</p>
+<p>【-1】 = 原：[ 1000 0001 ] = 反：[ 1111 1110 ]</p>
+<p>补码</p>
+<p>补码的表示方法为：</p>
+<p>正数的补码是其原码本身。</p>
+<p>负数的补码是在其原码的基础上，符号位不变，其余各位取反后加1（即在反码的基础上加</p>
+<p>1）。</p>
+<p>【+1】= 原： [ 0000 0001 ] = 反：[ 0000 0001 ] = 补：[ 0000 0001 ]</p>
+<p>【-1】 = 原：[ 1000 0001 ] = 反：[ 1111 1110 ] = 补：[ 1111 1111 ]</p>
+<p>编程语言</p>
+<p>C语言</p>
+<p>1.</p>
+<p>char a='a'</p>
+<p>printf("%d",a);</p>
+<p>会输出什么？</p>
+<p>答：___</p>
+<p>答案：65</p>
+<p>2.</p>
+<p>位运算符是把二进制数来进行计算的，因此需要先将执行运算的数据转换为二进制，然后才能执行运</p>
+<p>算。</p>
+<p>下面完成下列题目</p>
+<p>(1)9&amp;1=__</p>
+<p>1.&amp; 按位与</p>
+<p>功能：只有对应的两个二进位均为1时，结果位才为1 ，否则为0。参与运算的数以补码方式出现。</p>
+<p>(2)3|5=__</p>
+<p>即 0000 0011| 0000 0101 = 0000 0111，因此，3|5的值得7。　</p>
+<p>3.#include &lt;filename.h&gt;和#include "filename.h”有什么区别?</p>
+<p>对于#include&lt;filename.h&gt;编译器从标准库路径开始搜索filename.h ;</p>
+<p>对于#include “filename.h” ，编译器从用户的工作路径开始搜索filename.h 。</p>
+<p>===== 第 3 页 =====</p>
+<p>4.执行以下程序，输出的内容是（）</p>
+<p>A.11</p>
+<p>B.4	 C.10</p>
+<p>D.3</p>
+<p>答案:D</p>
+<p>解析：C语言规定，只能从小的作用域向大的作用域中去寻找变量，而不能反过来，使用更小的作</p>
+<p>用域中的变量。</p>
+<p>由于在函数内找不到x，所以像全局找x，找到x之后进行++，得到全局变量x=11，局部变量x仍然</p>
+<p>还是3</p>
+<p>5.这是一道关于数组和指针混合性概念考察的基础性题目，考察sizeof和strlen的用法。把最终结果填写</p>
+<p>在横线处哦。</p>
+<p>给你一个字符数组：</p>
+<p>(提示：如果分析判断出下列哪一道题不可以打印成功 是错误的，填写"error"即可。并且需要注意指针</p>
+<p>大小在不同的操作系统是不一致的)</p>
+<p>(1)</p>
+<p>   的输出结果为：___;</p>
+<p>答案：6</p>
+<p>(2)</p>
+<p>的输出结果为:___;</p>
+<p>答案：error</p>
+<p>解释 *arr得到的是arr[0]，strlen的参数是指针</p>
+<p>(3)</p>
+<p>#include &lt;stdio.h&gt;</p>
+<p>int x=10;</p>
+<p>void incx( ){</p>
+<p>    x++;</p>
+<p>}</p>
+<p>int main( ){</p>
+<p>    int x=3;</p>
+<p>    incx( );</p>
+<p>    printf("%d\n", x);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>8</p>
+<p>9</p>
+<p>10</p>
+<p>11</p>
+<p>12</p>
+<p>char arr[] = {'a','b','c','d','e','f'} ;</p>
+<p>1</p>
+<p>printf("%d\n", sizeof(arr));</p>
+<p>1</p>
+<p>printf("%d\n"，strlen(*arr));</p>
+<p>1</p>
+<p>===== 第 4 页 =====</p>
+<p>的输出结果为:___;</p>
+<p>答案：4或者8</p>
+<p>解析：算出的第二个元素的地址  指针大小在不同系统下是不一致的 32位是4字节，64位是8字节</p>
+<p>6.这是一道考察C语言基本功底的数组题。</p>
+<p>(如果不确定自己答案是否正确，请写出您的解题思路，就算答案错误 也会依据思路酌情给分)</p>
+<p>给你一个字符数组：</p>
+<p>请写出这一句代码：</p>
+<p>输出结果：___;</p>
+<p>答案：13</p>
+<p>解析：</p>
+<p>strlen的计算方式是直到空结束字符，但不包括空结束字符。</p>
+<p>leomessi是8    两个反斜杠是1     100是3    \100是1 \0结束</p>
+<p>13=8+1+3+1</p>
+<p>解题思路：______</p>
+<p>7.这是一道关于指针的题目：请您填写出您分析出的结果： ;</p>
+<p>答案：1</p>
+<p>解析：p是一个指针，*p得到 'l'    为char类型 值为1</p>
+<p>8.这是一道关于指针的题目：根据您分析出的打印输出结果，请您选择出您感觉正确的选项：(   )</p>
+<p> printf( "%d\n" ,sizeof(&amp;arr[0] + 1));</p>
+<p>1</p>
+<p>char s[] = "leomessi\\100\100\0abc\t" ;</p>
+<p>1</p>
+<p>printf("%d\n",strlen(s)) ;</p>
+<p>1</p>
+<p>#include &lt;stdio.h&gt;</p>
+<p>int main() {</p>
+<p>    char * p = "leomessi";</p>
+<p>    printf("%d\n",sizeof(*p));</p>
+<p>}</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>#include &lt;stdio.h&gt;</p>
+<p>int main() {</p>
+<p>    char *a[] = {"study", "at", "home"};</p>
+<p>    char **pa = a;</p>
+<p>    pa++;</p>
+<p>    printf("%s", *pa);</p>
+<p>}</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>===== 第 5 页 =====</p>
+<p>A . at	 B.  study	C. home</p>
+<p>D.tudy</p>
+<p>答案：at</p>
+<p>解析：a和pa是平级的 都是二级指针</p>
+<p>二级指针加加是移动到第二个分组中</p>
+<p>*pa得到的是一个一级指针，通过打印就得到了at</p>
+<p>Java</p>
+<p>1.请陈述一下你对Java多态的理解</p>
+<p>2.请叙述一下Java重写和重载的区别（如果不知道区别，请分别写出一个重写和重载的例子）</p>
+<p>3.请叙述一下“equals”和“==”的区别</p>
+<p>4.请概述一下Java接口和抽象类的异同</p>
+<p>5.请概述一下Java中"extends"和“implements”的异同</p>
+<p>6.</p>
+<p>对于java中的类、接口、变量、常量、方法、属性等等命名的字段被称作标识符。通俗的说就是起</p>
+<p>名字的地方就是标示符。</p>
+<p>下列标识符中错误的是( )。</p>
+<p>A. age</p>
+<p>B.2age</p>
+<p>C.北京</p>
+<p>D. name</p>
+<p>答案：B</p>
+<p>解析：</p>
+<p>Java标识符由数字，字母和下划线（_），美元符号（$）或人民币符号（￥）组成。在Java中是区</p>
+<p>分大小写的，而且还要求首位不能是数字。最重要的是，Java关键字，保留字不能当作Java标识</p>
+<p>符。</p>
+<p>7.</p>
+<p>若已有下列定义，则值为4的表达式是（  ）。</p>
+<p>int[] a = {1,2,3,4,5,6,7,8,9,10};</p>
+<p>char c = 'a';</p>
+<p>1</p>
+<p>2</p>
+<p>===== 第 6 页 =====</p>
+<p>A. a['d'- 'c']</p>
+<p>B. a[4]</p>
+<p>c. a[g -c]</p>
+<p>D. a['d'-c]</p>
+<p>答案：D</p>
+<p>'d'的ASCII是100</p>
+<p>'a'的ASCII是97</p>
+<p>8.以下程序的执行结果是（  ）</p>
+<p>A. 编译不通过</p>
+<p>B. 111,222,333,</p>
+<p>C. 111,111,222,111,222,333,</p>
+<p>D. 111,111,222,222,333,</p>
+<p>答案：C</p>
+<p>解析： C、子类继承父类，子类的构造方法“总是先调用父类的构造方法”。三个类的构造方法都是</p>
+<p>无参数的，不显式调用也没有错误，因此没有编译错误。</p>
+<p>单独实例化g1的时候，会输出111,</p>
+<p>单独实例化g2的时候，会输出111,222,</p>
+<p>单独实例化g3的时候，会输出111,222,333,</p>
+<p>9.‍关于下面代码，说法正确的是</p>
+<p>class Guy {</p>
+<p>    public Guy(){</p>
+<p>        System.out.print("111,");</p>
+<p>    }</p>
+<p>}</p>
+<p>class Cowboy extends Guy {</p>
+<p>    public Cowboy(){</p>
+<p>        System.out.print("222,");</p>
+<p>    }</p>
+<p>}</p>
+<p>class Wrangler extends Cowboy {</p>
+<p>    public Wrangler(){</p>
+<p>        System.out.print("333,");</p>
+<p>    }</p>
+<p>}</p>
+<p>public class Greeting2 {</p>
+<p>    public static void main(String[] args) {</p>
+<p>        Guy g1 = new Guy();</p>
+<p>        Guy g2 = new Cowboy();</p>
+<p>        Guy g3 = new Wrangler();</p>
+<p>    }</p>
+<p>}</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>8</p>
+<p>9</p>
+<p>10</p>
+<p>11</p>
+<p>12</p>
+<p>13</p>
+<p>14</p>
+<p>15</p>
+<p>16</p>
+<p>17</p>
+<p>18</p>
+<p>19</p>
+<p>20</p>
+<p>21</p>
+<p>22</p>
+<p>class NumTest{</p>
+<p>1</p>
+<p>===== 第 7 页 =====</p>
+<p>A．编译通过，输出结果为0 2</p>
+<p>B．编译通过，输出结果为0 1</p>
+<p>c.由于num2没有初始化，代码不能通过编译</p>
+<p>D.由于num1是final变量，代码不能通过编译</p>
+<p>答案：D</p>
+<p>算法</p>
+<p>1.陶陶家的院子里有一棵苹果树，每到秋天树上就会结出 10 个苹果。</p>
+<p>苹果成熟的时候，陶陶就会跑去摘苹果。</p>
+<p>陶陶有个 30 厘米高的板凳，当她不能直接用手摘到苹果的时候，就会踩到板凳上再试试。 </p>
+<p>现在已知 10 个苹果到地面的高度，以及陶陶把手伸直的时候能够达到的最大高度，请帮陶陶算一下她</p>
+<p>能够摘到的苹果的数目。</p>
+<p>假设她碰到苹果，苹果就会掉下来。</p>
+<p>输入格式</p>
+<p>输入文件包括两行数据。</p>
+<p>第一行包含 10 个 100 到 200 之间（包括 100 和 200）的整数（以厘米为单位）分别表示 10 个苹果到</p>
+<p>地面的高度，两个相邻的整数之间用一个空格隔开。</p>
+<p>第二行只包括一个 100 到 120 之间（包含 100 和 120）的整数（以厘米为单位），表示陶陶把手伸直</p>
+<p>的时候能够达到的最大高度。</p>
+<p>输出格式</p>
+<p>输出文件包括一行，这一行只包含一个整数，表示陶陶能够摘到的苹果的数目。</p>
+<p>输入样例：</p>
+<p>100 200 150 140 129 134 167 198 200 111</p>
+<p>110</p>
+<p>输出样例：</p>
+<p>5</p>
+<p>  final static int num1 = 1;</p>
+<p>  static int num2;</p>
+<p>  void printNum1(){</p>
+<p>    System.out.print(num1+" ");</p>
+<p>  }</p>
+<p>  void printNum2(){</p>
+<p>    System.out.print(num2+" ");</p>
+<p>  }</p>
+<p>  public static void main(String[] args) {</p>
+<p>    NumTest a = new NumTest();</p>
+<p>    a.num1 ++;</p>
+<p>    a.printNum2();</p>
+<p>    NumTest b = new NumTest();</p>
+<p>    b.printNum1();</p>
+<p>  }</p>
+<p>}</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>8</p>
+<p>9</p>
+<p>10</p>
+<p>11</p>
+<p>12</p>
+<p>13</p>
+<p>14</p>
+<p>15</p>
+<p>16</p>
+<p>17</p>
+<p>===== 第 8 页 =====</p>
+<p>2.相遇问题</p>
+<p>题目描述：</p>
+<p>在一个一维数轴的 x 位置处站着甲，y 位置处站着乙，其中 x&lt;y。</p>
+<p>两人沿着数轴同时出发，相向而行 ，甲每秒的移动距离为 a，乙每秒的移动距离为 b。</p>
+<p>请问，多少秒后，两人相遇。</p>
+<p>输入格式</p>
+<p>第一行包含整数 T，表示共有 T 组测试数据。</p>
+<p>每组数据占一行，包含四个整数 x,y,a,b。</p>
+<p>输出格式</p>
+<p>如果答案为整数秒，则输出答案，否则输出 −1。</p>
+<p>答案：</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>using namespace std;</p>
+<p>int main()</p>
+<p>{</p>
+<p>int n;</p>
+<p>cin&gt;&gt;n;</p>
+<p>while(n--){int x,y,a,b;</p>
+<p>cin&gt;&gt;x&gt;&gt;y&gt;&gt;a&gt;&gt;b;</p>
+<p>if((y-x)%(a+b))cout&lt;&lt;-1&lt;&lt;endl;</p>
+<p>else cout&lt;&lt;(y-x)/(a+b)&lt;&lt;endl;</p>
+<p>}</p>
+<p>3.</p>
+<p>请填空</p>
+<p>题目描述：</p>
+<p>有 N 种物品和一个容量是 V 的背包，每种物品都有无限件可用。</p>
+<p>第 i 种物品的体积是 vi，价值是 wi。</p>
+<p>#include&lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int sum=0,h,a[15];</p>
+<p>    for(int i=1;i&lt;=10;i++)</p>
+<p>    {</p>
+<p>        scanf("%d",&amp;a[i]);</p>
+<p>    }</p>
+<p>      1.______cin&gt;&gt;h;__________</p>
+<p>    for(int i=1;i&lt;=10;i++)</p>
+<p>    {</p>
+<p>        if(h+30&gt;=a[i])</p>
+<p>        {</p>
+<p>            2._____sum++;__</p>
+<p>        }</p>
+<p>    }</p>
+<p>    printf("%d",sum);</p>
+<p>}</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>8</p>
+<p>9</p>
+<p>10</p>
+<p>11</p>
+<p>12</p>
+<p>13</p>
+<p>14</p>
+<p>15</p>
+<p>16</p>
+<p>17</p>
+<p>18</p>
+<p>===== 第 9 页 =====</p>
+<p>求解将哪些物品装入背包，可使这些物品的总体积不超过背包容量，且总价值最大。</p>
+<p>输出最大价值。</p>
+<p>输入格式</p>
+<p>第一行两个整数，N，V，用空格隔开，分别表示物品种数和背包容积。</p>
+<p>接下来有 N 行，每行两个整数 vi,wi，用空格隔开，分别表示第 i 种物品的体积和价值。</p>
+<p>输出格式</p>
+<p>输出一个整数，表示最大价值。</p>
+<p>输入样例：</p>
+<p>4 5</p>
+<p>1 2</p>
+<p>2 4</p>
+<p>3 4</p>
+<p>4 5</p>
+<p>输出样例：</p>
+<p>10</p>
+<p>#include"stdio.h"</p>
+<p>#include"stdlib.h"</p>
+<p>#define MAX 100</p>
+<p>int max(int a, int b) {</p>
+<p>    return a &gt; b ? a : b;(提示：使用三目运算符取最大值函数)</p>
+<p>}</p>
+<p>int main()</p>
+<p>{</p>
+<p>    int dp[MAX][MAX];</p>
+<p>    int n,W;</p>
+<p>    int w[MAX], v[MAX];</p>
+<p>    1.________________cin&gt;&gt;n&gt;&gt;w;_____________</p>
+<p>    for (int i = 0; i &lt; n; i++) {</p>
+<p>        scanf("%d%d", &amp;w[i], &amp;v[i]);</p>
+<p>    }</p>
+<p>    for (int i = 0; i &lt;= n; i++)</p>
+<p>        for (int j = 0; j &lt;= W; j++)</p>
+<p>          2.__________d[i][j]=0;______________    (提示：初始化矩阵为0)</p>
+<p>    for (int i = 1; i &lt;= n; i++)</p>
+<p>        for (int j = 0; j &lt;= W; j++)</p>
+<p>            for (int k = 0; k*w[i - 1] &lt;= j; k++) {</p>
+<p>             3.___________dp[i][j]=max(dp[i-1][j],dp[i-1][j-</p>
+<p>k*v[i]+k*w[i]])_______________________________________</p>
+<p>            }</p>
+<p>    printf("%d", dp[n][W]);</p>
+<p>}</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>8</p>
+<p>9</p>
+<p>10</p>
+<p>11</p>
+<p>12</p>
+<p>13</p>
+<p>14</p>
+<p>15</p>
+<p>16</p>
+<p>17</p>
+<p>18</p>
+<p>19</p>
+<p>20</p>
+<p>21</p>
+<p>22</p>
+<p>23</p>
+<p>24</p>
+<p>25</p>
+<p>26</p>
+<p>27</p>
+<p>28</p>
+<p>29</p>
+<p>30</p>
+<p>===== 第 10 页 =====</p>
+<p>4.二分查找</p>
+<p>class Solution {</p>
+<p>    public int[] searchRange(int[] nums, int target) {</p>
+<p>        //写两份代码 一份寻找左边界，一份寻找右边界</p>
+<p>        int leftAns = getLeft(nums,target);</p>
+<p>        int rightAns = getRight(nums,target);</p>
+<p>        if(leftAns==-2||rightAns==-2){</p>
+<p>            return new int[]{-1,-1};</p>
+<p>        }else if(rightAns-leftAns&gt;1){</p>
+<p>            return new int[]{leftAns+1,rightAns-1};</p>
+<p>        }else{</p>
+<p>            return new int[]{-1,-1};</p>
+<p>        }</p>
+<p>    }</p>
+<p>    //寻找右边界</p>
+<p>    public int getRight(int[] nums,int target){</p>
+<p>        int left = 0;</p>
+<p>        int right = nums.length-1;</p>
+<p>        int rightAns = -2;</p>
+<p>        while(left&lt;=right){</p>
+<p>            int mid = left+(right-left)/2;</p>
+<p>            if(nums[mid]&gt;target){</p>
+<p>                right = mid-1;</p>
+<p>            }else if(nums[mid]&lt;=target){</p>
+<p>                left = mid+1;</p>
+<p>                rightAns = left;</p>
+<p>            }</p>
+<p>        }</p>
+<p>        return rightAns;</p>
+<p>    }</p>
+<p>    //寻找左边界</p>
+<p>    public int getLeft(int[] nums, int target){</p>
+<p>        int left = 0;</p>
+<p>        int right = nums.length-1;</p>
+<p>        int leftAns = -2;</p>
+<p>        while(left&lt;=right){</p>
+<p>            int mid = left+(right-left)/2;</p>
+<p>            if(nums[mid]&lt;target){</p>
+<p>                left = mid+1;</p>
+<p>            }else if(nums[mid]&gt;=target){</p>
+<p>                right = mid-1;</p>
+<p>                leftAns = right;</p>
+<p>            }</p>
+<p>        }</p>
+<p>        return leftAns;</p>
+<p>    }</p>
+<p>}</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>8</p>
+<p>9</p>
+<p>10</p>
+<p>11</p>
+<p>12</p>
+<p>13</p>
+<p>14</p>
+<p>15</p>
+<p>16</p>
+<p>17</p>
+<p>18</p>
+<p>19</p>
+<p>20</p>
+<p>21</p>
+<p>22</p>
+<p>23</p>
+<p>24</p>
+<p>25</p>
+<p>26</p>
+<p>27</p>
+<p>28</p>
+<p>29</p>
+<p>30</p>
+<p>31</p>
+<p>32</p>
+<p>33</p>
+<p>34</p>
+<p>35</p>
+<p>36</p>
+<p>37</p>
+<p>38</p>
+<p>39</p>
+<p>40</p>
+<p>41</p>
+<p>42</p>
+<p>43</p>
+<p>44</p>
+<p>45</p>
+<p>46</p>
+<p>47</p>
+<p>48</p>
+<p>===== 第 11 页 =====</p>
+<p>5.</p>
+<p>请用自己熟悉的语言补全这道排序题吧</p>
+<p>这是题目描述</p>
+<p>给定你一个长度为 n 的整数数列。 请你使用归并排序对这个数列按照从小到大进行排序。 并将排</p>
+<p>好序的数列按顺序输出。</p>
+<p>提示：</p>
+<ol><li>传入函数的数组是有左右区间的，我们分别把它的下标记录为l（左）和r（右）。</li><li>排序结束的条件：当左右区间递归重合时，这个排序就结束了</li><li>可以按照自己的需要，比如划分为l...mid,mid...r，将区间划分，将整个数组的排序处理分成子区间</li><li>递归处理子区间问题</li><li>合并区间，可以额外开辟一个数组tmp来存储子数组的排序情况，tmp 保存的是 q[l..mid] ,</li></ol>
+<p>q[mid+1..r] 中从小到大排序的所有数</p>
+<p>参考答案： 解析：看上面的提示 一步一步来进行</p>
+<p>附加题（加分项）：</p>
+<p>经历了大一上学期，以及超长的寒假假期，请问您都学习了什么？有没有提前学习之后的专业课？有什</p>
+<p>么未来的学习路线规划？（注释：实事求是作答，会核查）</p>
+<p>void merge_sort(int l,int r,int a[]){</p>
+<p>...</p>
+<p>}</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>void merge_sort(int a[], int l, int r)</p>
+<p>{</p>
+<p>if(l &gt;= r) return;</p>
+<p>int mid = l + r + 1&gt;&gt; 1;//注意mid是向上取整</p>
+<p>merge_sort(q, l, mid - 1 ), merge_sort(q, mid, r);</p>
+<p>int k = 0, i = l, j = mid, tmp[r - l + 1];</p>
+<p>while(i &lt; mid &amp;&amp; j &lt;= r)</p>
+<p>if(q[i] &lt;= q[j]) tmp[k++] = q[i++];</p>
+<p>else tmp[k++] = q[j++];</p>
+<p>while(i &lt; mid) tmp[k++] = q[i++];</p>
+<p>while(j &lt;= r) tmp[k++] = q[j++];</p>
+<p>for(k = 0, i = l; i &lt;= r; k++, i++) q[i] = tmp[k];</p>
+<p>}</p>
+<p>1</p>
+<p>2</p>
+<p>3</p>
+<p>4</p>
+<p>5</p>
+<p>6</p>
+<p>7</p>
+<p>8</p>
+<p>9</p>
+<p>10</p>
+<p>11</p>
+<p>12</p>
+<p>13</p>
+<p>14</p>
+<hr>
+<h3>24 级招新试卷（含答案·题+解析）</h3>
+<p>===== 第 1 页 =====</p>
+<p>24招新题</p>
+<p>C语言部分：(共40分)</p>
+<p>一、(共6分)</p>
+<ol><li>以下选项中合法的 C 语言赋值语句是(3分)</li></ol>
+<p>A) int arr[0] = 1,2,3;</p>
+<p>B) int c; c = (5 == 5.0)</p>
+<p>C) char c; 'B' = c;</p>
+<p>D) int b;b == 20;</p>
+<p>答案：B ，A语义不明确，是非法的。C试图给字面值赋值，是非法</p>
+<p>的。D是等值判断，而不是赋值</p>
+<ol><li>以下选项中叙述不正确的是(3分)</li></ol>
+<p>===== 第 2 页 =====</p>
+<p>A) 使用 N－S 流程图能描述复杂算法</p>
+<p>B) 使用三种基本结构就可以实现任何复杂算法</p>
+<p>C) 可运行 C 语言程序需要包含 mian()函数</p>
+<p>D) 函数体必须由 { 开始</p>
+<p>答案：C, 可运行 C 语言程序需要包含 main()函数,对mian()函数不作要</p>
+<p>求。</p>
+<p>二、(共11分)</p>
+<ol><li>c语言中有很多常见且实用的函数，知墨学长很喜欢运用这些函数解</li></ol>
+<p>决问题。请写出下列代码的输出结果</p>
+<p>(1)____________(2分)</p>
+<p>#include &lt;stdio.h&gt;</p>
+<p>#include &lt;string.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>   char str1[] = "abcde";</p>
+<p>   printf("%d\n", strlen(str1));</p>
+<p>   return 0;</p>
+<p>}</p>
+<p>===== 第 3 页 =====</p>
+<p>答案：5.</p>
+<p>解析：strlen用于计算指定字符串的长度，但不包括结束字符</p>
+<p>(2)____________(2分)</p>
+<p>答案：128</p>
+<p>解析：pow函数用于计算某个数的几次方，其原型声明为 double</p>
+<p>pow(double x, double y);</p>
+<p>#include &lt;math.h&gt;</p>
+<p>#include &lt;stdio.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>   int x, y, result;</p>
+<p>   x = 2;</p>
+<p>   y = 7;</p>
+<p>   result = 0;</p>
+<p>   printf("%.0lf",pow(x,y));</p>
+<p>   return 0;</p>
+<p>}</p>
+<p>===== 第 4 页 =====</p>
+<p>题目中输入的整型变量x和y会被自动提升为double类型。</p>
+<p>%.0lf解释：%lf用于输出double类型变量，而.0控制输出保留到小数点</p>
+<p>后0位数字（相当于直接取整）</p>
+<p>(3)____________(2分)</p>
+<p>答案：tolower('A')=a</p>
+<p>2.（多选）下列选项中，正确定义了结构体Student是（）(5分,每选对</p>
+<p>一个正确选项一分，错选不得分)</p>
+<p>A.</p>
+<p>#include &lt;stdio.h&gt;</p>
+<p>#include &lt;ctype.h&gt;</p>
+<p>int main()</p>
+<p>{</p>
+<p>  printf("tolower('A')=%c\n",tolower('A'));</p>
+<p>  return 0;</p>
+<p>}</p>
+<p>===== 第 5 页 =====</p>
+<p>B.</p>
+<p>C</p>
+<p>D</p>
+<p>struct student {</p>
+<p>    char name[20];</p>
+<p>    int age;</p>
+<p>    char address[50];</p>
+<p>};</p>
+<p>struct {</p>
+<p>    char name[20];</p>
+<p>    int age;</p>
+<p>    char address[50];</p>
+<p>} stu1, stu2;</p>
+<p>struct student {</p>
+<p>    char name[20];</p>
+<p>    int age;</p>
+<p>    char address[50];</p>
+<p>} stu1, stu2, stu3;</p>
+<p>===== 第 6 页 =====</p>
+<p>E.</p>
+<p>答案：ABCE</p>
+<p>题解：D错误，定义结构体必须要有struct关键字</p>
+<p>三、(11分)</p>
+<ol><li>填空题(每个空2分，共8分):</li></ol>
+<p>student {</p>
+<p>    char name[20];</p>
+<p>    int age;</p>
+<p>    char address[50];</p>
+<p>} stu1, stu2, stu3;</p>
+<p>typedef struct student {</p>
+<p>    char name[20];</p>
+<p>    int age;</p>
+<p>    char address[50];</p>
+<p>} Student;</p>
+<p>===== 第 7 页 =====</p>
+<p>数独是一种数学逻辑游戏，游戏由 9×9 个格子组成，玩家需要根据格</p>
+<p>子提供的数字推理出其他格子 的数字。游戏设计者会提供最少 17 个数</p>
+<p>字使得解答谜题只有一个答案。这种游戏只需要逻辑思维能力， 与数</p>
+<p>字运算无关，所以数学不好的人也很适合。虽然玩法简单，但提供的</p>
+<p>数字却千变万化，所以不少教育者认为数独是锻炼脑筋的好方法。</p>
+<p>规则：</p>
+<p>游戏由 9 个 3 × 3 个的九宫格组成，包含 9 行、9 列和 9 个宫。</p>
+<p>每一行、每一列的数字均须包含 1 ∼ 9，不能缺少，也不能重复。</p>
+<p>每一宫（粗黑线围起来的区域，3 × 3 的九宫格）的数字均须包含 1 ∼</p>
+<p>9，不能缺少，也不能重复。</p>
+<p>如下图为一个典型的数独谜题以及该谜题的解：</p>
+<p>吴学姐很喜欢做数独！她刚刚做完了一个数独，交给琦琦学长检查，</p>
+<p>但是琦琦学长真的很懒，所以他拜托同学们写一个程序来帮她判断一</p>
+<p>下她解对了没有。</p>
+<p>===== 第 8 页 =====</p>
+<p>INPUT</p>
+<p>输入一个 9 × 9 的矩阵 A，表示吴学姐的作答。矩阵中的每个元素用</p>
+<p>Ai,j 来表示，其中 Ai,j 是矩阵中第 i 行第 j 列的元素，∀Ai,j ∈ {1, 2, . .</p>
+<p>. , 9}</p>
+<p>OUTPUT</p>
+<p>对于每次查询，如果吴学姐的作答正确，则输出 Yes，否则输出 No。</p>
+<p>EXAMPLE</p>
+<p>#include &lt;stdio.h&gt;</p>
+<p>#include &lt;string.h&gt;</p>
+<p>#define true 1   // 用true代替1</p>
+<p>#define false 0 // 用false代替0</p>
+<p>int g[10][10];</p>
+<p>// 在进行行判断时，vis[i]表示i行是否符合要求</p>
+<p>// 在进行列判断时，vis[i]表示i列是否符合要求</p>
+<p>===== 第 9 页 =====</p>
+<p>int vis[10];</p>
+<p>int main() {</p>
+<p>    for (int i = 1; i &lt;= 9;i ++){</p>
+<p>        for(int j = 1;j &lt;= 9;j ++){</p>
+<p>            scanf("%d",&amp;g[i][j]);</p>
+<p>        }</p>
+<p>    }</p>
+<p>    int sign = true; // 标记变量，标记数独是否成立,数据</p>
+<p>不成立时将其改为false。</p>
+<p>    // 行判断，每一for循环代表检查表一行是否符合要求</p>
+<p>    for(int i = 1; i &lt;= 9;i++){</p>
+<p>        memset(vis,0,sizeof(vis))// 作用是每次判断先</p>
+<p>前清空数组</p>
+<p>        for(int j = 1;j &lt;= 9 ;j++){</p>
+<p>            vis[g[i][j]] = ture;</p>
+<p>        }</p>
+<p>        for(int j = 1;j &lt;=9 ;j ++){</p>
+<p>            if(vis[j] = false){</p>
+<p>               ___________(1)___________</p>
+<p>                break;    // 当检测到不满足要求后，直接</p>
+<p>用break跳出循环</p>
+<p>            }</p>
+<p>        }</p>
+<p>    }</p>
+<p>    // 行判断</p>
+<p>===== 第 10 页 =====</p>
+<p>    for(int i = 1; i &lt;= 9;i++){</p>
+<p>        memset(vis,0,sizeof(vis))// 作用是每次判断先</p>
+<p>前清空数组</p>
+<p>        for(int j = 1;j &lt;= 9 ;j++){</p>
+<p>            vis[g[j][i]] = ture;</p>
+<p>        }</p>
+<p>        for(int j = 1;j &lt;=9 ;j ++){</p>
+<p>            if(vis[j] = false){</p>
+<p>               __________(2)___________</p>
+<p>                break;</p>
+<p>            }</p>
+<p>        }</p>
+<p>    }</p>
+<p>    // 宫判断</p>
+<p>    //i, j 枚举宫左上角的点，x, y 遍历宫进行判断</p>
+<p>    for (int i = 1; i &lt;= 9;i += 3){</p>
+<p>        for(int j = 1;j&lt;= 9 ;j += 3){</p>
+<p>            memset(vis,0,sizeof(vis));</p>
+<p>            for(int x = i;x &lt;= i+2;x++){</p>
+<p>               for(int y = j;y &lt;= 2;y++){</p>
+<p>                   _________(3)__________</p>
+<p>                }</p>
+<p>            }</p>
+<p>            for(int k  = 1;k &lt;= 9 ;k ++){</p>
+<p>                if(vis[k] = false){</p>
+<p>                    sign = false;</p>
+<p>                    break;</p>
+<p>===== 第 11 页 =====</p>
+<p>填空：</p>
+<p>(1)</p>
+<p>(2)</p>
+<p>(3)</p>
+<p>(4)</p>
+<p>                }</p>
+<p>            }</p>
+<p>        }</p>
+<p>    }</p>
+<p>    if(____(4)_____){</p>
+<p>        printf("YSE");</p>
+<p>    }else {</p>
+<p>        printf("NO");</p>
+<p>    }</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>===== 第 12 页 =====</p>
+<p>答案：</p>
+<ol><li>sign = false; (或 sign = 0;)</li><li>sign = false; (或 sign = 0;)</li><li>vis[g[x] [y]] = true; （vis[g[x] [y]] = 1）</li><li>sign(或 sign = ture 或 sign &gt; 0)</li></ol>
+<ol><li>关于函数调用说法不正确的是：（ ）(3分)</li></ol>
+<p> 函数可以传值调用，传值调用的时候形参是实参的一份临时拷贝</p>
+<p> 函数可以传址调用，传址调用的时候，可以通过形参操作实参</p>
+<p> 函数可以嵌套定义，但是不能嵌套调用</p>
+<p> 函数可以嵌套调用，但是不能嵌套定义</p>
+<p>答案：正确答案选择C</p>
+<p>A：正确，形参按照值的方式传递，将来形参就是实参的一份临时拷</p>
+<p>贝，修改形参不会影响外部的实参</p>
+<p>===== 第 13 页 =====</p>
+<p>B：正确，形参按照指针方式传递，将来形参就是实参地址的一份拷</p>
+<p>贝，形参指向的是实参，修改形参指针指向的内容， 就是在操作实参</p>
+<p>C：错误，C语言中，函数不能嵌套定义</p>
+<p>D：正确，函数可以嵌套调用，即：A()中调用B()，B()中调用A()，但</p>
+<p>是要控制好，否则就成为无限递归</p>
+<p>四、(共12分)</p>
+<ol><li>int test[] = {1,2,3,4,5};printf("%d",*test); 运行后输出什么？_____(3</li></ol>
+<p>分)</p>
+<p>答案：1</p>
+<ol><li>计算机中的数在内存中都是以二进制形式进行存储的 ，而位运算就</li></ol>
+<p>是直接对整数在内存中的二进制位进行操作，因此其执行效率非常</p>
+<p>高，在程序中尽量使用位运算进行操作，这会大大提高程序的性能。</p>
+<p>两个位都为1时，结果才为1。</p>
+<p>===== 第 14 页 =====</p>
+<p>以下是有关位运算的运算符：</p>
+<p>请根据位运算符和对位运算的理解回答下列问题：</p>
+<ol><li>请用位运算表示2的n次方 ______ (2分)</li></ol>
+<p>答案：1&lt;&lt;n</p>
+<ol><li>设char类型变量的a中的值为10001010 ，请求解表达式（a+3）|</li></ol>
+<p>(124 ^ 64) = ____(用二进制表示)(3分)</p>
+<p>答案：a+ 3 = 10001101 124^64 = 00111100</p>
+<p>       10001101 | 00111100 = 10111101</p>
+<ol><li>根据位运算的相关定义和概念，你可以试着分析一下位运算可以解</li></ol>
+<p>决什么问题吗？（例：求解某个数的二进制数有多少位为1）(4分)</p>
+<p>===== 第 15 页 =====</p>
+<p>问题描述清晰简单，写出一个即可，如果可以的话，可以试着简单描</p>
+<p>述一下如何实现   （无需写出详细代码）</p>
+<p>答案：例子：</p>
+<ol><li>求解某个数的二进制数有多少位为1</li><li>判断一个数是偶数还是奇数</li><li>可以得出一个数的绝对值 （答案合理即可）</li></ol>
+<p>（解决方案合理即可）</p>
+<p>Java部分(共40分)</p>
+<p>欢迎来到Java部分，Java 是一种广泛使用的计算机编程语言，拥有跨</p>
+<p>平台、面向对象、泛型编程的特性，广泛应用于企业级 Web 应用开发</p>
+<p>和移动应用开发。考虑到大家可能精力主要放在了c语言上面，因此本</p>
+<p>次笔试java控制了难度，大家能写多少写多少。(难度递增)</p>
+<p>===== 第 16 页 =====</p>
+<p>一、单选题(共6分)</p>
+<ol><li>使用 Java 语言编写的字节码文件保存时的文件扩展名是（  ）(1</li></ol>
+<p>分)。</p>
+<p>(A) .class (B) .java (C) .cpp (D) .txt</p>
+<ol><li>Java中基本数据类型不包括（  ）(1分)。</li></ol>
+<p>（A）int （B）float（C）boolean （D）string</p>
+<ol><li>关于Java程序结构的描述中，不正确的一项是(  )(1分)</li></ol>
+<p>（A）一个Java源文件中可以包括一个package语句</p>
+<p>（B）一个Java源文件中可以包括多个类定义，但是只能有一个public</p>
+<p>类</p>
+<p>（C）一个Java源文件中可以有多个public类</p>
+<p>（D）源文件名与程序类名必须一致、</p>
+<ol><li>类与对象的关系是（  ）(1分)。</li></ol>
+<p>（A）类是对象的抽象 （B）对象是类的抽象</p>
+<p>（C）对象是类的子类 （D）类是对象的具体实例</p>
+<ol><li>在类的定义中可以有两个同名函数，这种现象称为函数（  ）(1</li></ol>
+<p>分)。</p>
+<p>===== 第 17 页 =====</p>
+<p>（A）封装 （B）继承</p>
+<p>（C）覆盖 （D）重载</p>
+<ol><li>封装、继承和多态是面向对象编程的三大特征，在Java开发过程中</li></ol>
+<p>有着广泛应用。以下关于它们的描述不正确的是（  ）(1分)</p>
+<p>（A）封装是将数据和基于数据的操作封装成一个整体对象，通过接口</p>
+<p>实现对数据的访问和修改</p>
+<p>（B）继承关系中共有的类属性特征均需在父类和子类中进行说明</p>
+<p>（C）多态使得一个类实例的相同方法在不同情形有不同表现形式</p>
+<p>（D）多态机制使具有不同内部结构的对象可以共享相同的外部接口</p>
+<p>答案：B D C A D B</p>
+<p>二、多选题(共6分)</p>
+<p>7.在Java中，以下定义数组的语句正确的是(  )(3分)</p>
+<p>（A）int t[10] = new int[];</p>
+<p>（B）char a[] = “hefg”</p>
+<p>（C）int t[] = new int[10]</p>
+<p>（D）int[][] a = new int[10] []</p>
+<p>===== 第 18 页 =====</p>
+<p>8.如果下列代码能够正常运行，关于RunHandler类的哪些/个说法是正</p>
+<p>确的？（  ）(3分)</p>
+<p>public class Test {</p>
+<p>  public static void main(String[] args) {</p>
+<p>    Thread thread = new Thread(new RunHandler());</p>
+<p>    thread.start();</p>
+<p>}</p>
+<p>}</p>
+<p>（A）RunHandler类必须实现Runnable接口</p>
+<p>（B）RunHandler类必须继承Thread类</p>
+<p>（C）RunHandler类必须编写访问权限修饰符为public、返回值为</p>
+<p>void、参数为空的run()方法</p>
+<p>（D）RunHandler类必须编写init()方法</p>
+<p>答案：CD AC</p>
+<p>===== 第 19 页 =====</p>
+<p>三、简答题(每题4分，共16分)</p>
+<ol><li>什么是Java中的继承？请解释其作用及用法</li></ol>
+<ol><li>简要概括一下java中方法重写和方法重载的区别是什么</li></ol>
+<ol><li>请谈谈你对多态的理解</li></ol>
+<p>===== 第 20 页 =====</p>
+<ol><li>java中实现多线程有几种方法？</li></ol>
+<p>四、程序填空题(每个填空1分，共4分)</p>
+<p>class Vehicle {</p>
+<p>    private int speed;</p>
+<p>    public Vehicle(int speed){</p>
+<p>        setSpeed(speed);</p>
+<p>    }</p>
+<p>===== 第 21 页 =====</p>
+<p>    public void setSpeed(int speed){</p>
+<p>        _____.speed=speed;</p>
+<p>    }</p>
+<p>    public int getSpeed(){</p>
+<p>        return _____.speed;</p>
+<p>    }</p>
+<p>}</p>
+<p>class Car ______ Vehicle{</p>
+<p>    public Car(int speed) {</p>
+<p>        _______(speed);</p>
+<p>    }</p>
+<p>    public void CarCharacter(){</p>
+<p>        System.out.println("汽车可以动");</p>
+<p>    }</p>
+<p>===== 第 22 页 =====</p>
+<p>五、改错题(共4分)</p>
+<p>(1) 图中共有几处错误？请找出并更正</p>
+<p>}</p>
+<p>1   public class Main{</p>
+<p>2       public static void main(String</p>
+<p>aaaaaaaaa[]){</p>
+<p>3           Scanner sc = new Scanner();</p>
+<p>4           double[]arr = new double [5];</p>
+<p>5           for(int i=0; i&lt;arr.length(); i++){</p>
+<p>6               arr[i] = sc.nextDouble();</p>
+<p>7           }</p>
+<p>8           double Min1 = 90.0 - (arr[0]*20 +</p>
+<p>arr[1]*6 + arr[2]*6 + arr[3]*6 + arr[4]*2)/100;</p>
+<p>9           double Min2 = Min1*10/6;</p>
+<p>10          System.out.printf("%.2f");</p>
+<p>11      }</p>
+<p>12  }</p>
+<p>===== 第 23 页 =====</p>
+<p>六、设计题(共4分)</p>
+<p>《明日方舟》是一款策略塔防类RPG游戏。请你设计一个用于表示明</p>
+<p>日方舟角色的Java类MRFZ。该类应包含以下属性：</p>
+<p>干员代号 (id)</p>
+<p>姓名 (name)</p>
+<p>等级 (level)（范围为0~90级）</p>
+<p>生命值 (hp)（初始值为1000）</p>
+<p>此外，设计一个用于升级干员的方法 upgrade()，使干员每升一级生</p>
+<p>命值提升10点。还需设计一个方法 showProfile()，用于返回干员的</p>
+<p>所有信息。</p>
+<p>请只提供符合上述要求的Java类。</p>
+<p>以下是测试类：</p>
+<p>import java.util.Scanner;</p>
+<p>===== 第 24 页 =====</p>
+<p>计算机基础(共30分)</p>
+<p>public class main {</p>
+<p>    public static void main(String[] args) {</p>
+<p>        MRFZ top = new MRFZ("324", "naseele", 10,</p>
+<p>1000);</p>
+<p>        Scanner sc = new Scanner(System.in);</p>
+<p>        int i = sc.nextInt();</p>
+<p>        top.upgrade(i);</p>
+<p>        top.showProfile();</p>
+<p>        sc.close();</p>
+<p>    }</p>
+<p>}</p>
+<p>===== 第 25 页 =====</p>
+<p>一、选择题：</p>
+<ol><li>什么是计算机硬件？(2分)</li></ol>
+<p>A. 计算机的操作系统</p>
+<p>B. 计算机的物理组件</p>
+<p>C. 编程语言</p>
+<p>D. 计算机的屏幕</p>
+<p>答案：B. 计算机的物理组件</p>
+<p>解释：</p>
+<p>A. 计算机的操作系统：操作系统是控制计算机硬件和软件资源的系统</p>
+<p>软件，它管理计算机的各种功能和资源，但操作系统本身属于软件范</p>
+<p>畴，不是硬件。</p>
+<p>B. 计算机的物理组件：计算机硬件是指构成计算机实体的物理部分，</p>
+<p>包括中央处理器（CPU）、内存、硬盘、主板、电源供应器、显示</p>
+<p>器、键盘、鼠标等。这些物理部件组合在一起构成了计算机系统的硬</p>
+<p>件基础。</p>
+<p>===== 第 26 页 =====</p>
+<p>C. 编程语言：编程语言是用来编写计算机程序的一种语言规范，它属</p>
+<p>于软件方面的内容，不属于硬件。</p>
+<p>D. 计算机的屏幕：计算机的屏幕是计算机的输出设备之一，用于显示</p>
+<p>图形和文字，属于计算机的外部设备，也不是硬件的概念。</p>
+<p>因此，计算机硬件指的是计算机的物理组件，包括构成计算机实体的</p>
+<p>各种物理部件，如CPU、内存、硬盘等。</p>
+<ol><li>下列哪个是计算机网络的作用？(3分)</li></ol>
+<p>A. 传输数据</p>
+<p>B. 储存数据</p>
+<p>C. 修改数据</p>
+<p>D. 删除数据</p>
+<p>答案：A. 传输数据</p>
+<p>解释：</p>
+<p>A. 传输数据：计算机网络的主要作用是在不同计算机或设备之间传输</p>
+<p>数据，使它们能够相互通信和交换信息。网络通过各种协议和技术，</p>
+<p>如TCP/IP协议、路由器、交换机等，实现数据的传输。</p>
+<p>===== 第 27 页 =====</p>
+<p>B. 储存数据：数据存储是指将数据保存在计算机的存储设备中，如硬</p>
+<p>盘、固态硬盘等。虽然网络可以用于访问远程存储设备，但数据存储</p>
+<p>通常是与网络传输分开的概念。</p>
+<p>C. 修改数据：修改数据通常是指对数据进行编辑、更新或处理的操</p>
+<p>作，而这通常是在计算机本地进行的，而非网络的主要功能。</p>
+<p>D. 删除数据：删除数据是指从存储设备中永久移除数据。网络主要负</p>
+<p>责数据的传输和交换，而数据的删除通常是由计算机用户或应用程序</p>
+<p>直接操作完成，不是网络的主要功能。</p>
+<p>因此，计算机网络的主要作用是传输数据，使不同设备之间能够互相</p>
+<p>通信和共享信息。</p>
+<ol><li>在计算机内部,一切信息的存取、处理和传送的形式是(4分)</li></ol>
+<p>A ASCII码   B 字节码  C 二进制  D 十六进制</p>
+<p>答案：C</p>
+<p>解释：</p>
+<ol><li>ASCII码（选项A）是一种字符编码标准，用于将字符映射到数</li></ol>
+<p>字。虽然ASCII码通常用于表示文本信息，但在计算机内部，</p>
+<p>实际存储和处理数据时，字符也会被转换为对应的二进制形</p>
+<p>式。</p>
+<p>===== 第 28 页 =====</p>
+<ol><li>字节码（选项B）通常指的是一种中间代码，类似于Java字节</li></ol>
+<p>码，用于在虚拟机上执行。字节码本质上也是以二进制形式表</p>
+<p>示的指令序列。</p>
+<ol><li>二进制（选项C）是计算机内部使用的基本表示形式，由0和1</li></ol>
+<p>组成。所有数据（文字、图像、音频等）都以二进制形式表示</p>
+<p>并存储在计算机中。</p>
+<ol><li>十六进制（选项D）是用16个数字（0-9和A-F）表示数值的一</li></ol>
+<p>种进制。十六进制常用于简化二进制数的表示，但在计算机内</p>
+<p>部，数据仍然被处理为二进制形式。</p>
+<p>因此，在计算机内部，所有信息的存取、处理和传送的形式实际上是</p>
+<p>以二进制形式表示的，二进制是计算机的基本工作单位，所有数据最</p>
+<p>终都会被转换为二进制形式进行处理。</p>
+<p>二、解答题：</p>
+<ol><li>内存容量是 8 byte，请计算这个容量等于多少比特（bit）？(3分)</li></ol>
+<p>答案：64</p>
+<p>===== 第 29 页 =====</p>
+<p>解释：一个字节（byte）等于8个比特（bit）。因此，如果内存容量是</p>
+<p>8字节，要计算这个容量等于多少比特，可以按照以下方式计算：8字</p>
+<p>节 * 8比特/字节 = 64比特所以，8字节的内存容量等于64比特。</p>
+<ol><li>请简要解释什么是算法，并给出一个简单的例子说明。（一个简单</li></ol>
+<p>的算法就给加分）(8分)</p>
+<p>答案：</p>
+<p>例子：冒泡排序算法</p>
+<p>冒泡排序是一种简单的排序算法，它重复地遍历要排序的列表，比较</p>
+<p>每对相邻的元素，并在必要时交换它们。通过多次遍历，将最大（或</p>
+<p>最小）的元素逐渐“浮”到列表的顶端，直至整个列表有序。</p>
+<ol><li>你了解过TCP/IP模型吗？了解过的话，请简单概述一下有哪几层</li></ol>
+<p>(10分)</p>
+<p>答案：TCP/IP模型包含四个层级，每个层级都有特定的功能。应用</p>
+<p>层，传输层，网络层，链路层</p>
+<p>解释：</p>
+<ol><li>应用层：</li></ol>
+<p>2.</p>
+<p>应用层是网络应用程序及其应用程序之间的接口。</p>
+<p>包括各种应用协议，如HTTP（用于Web）、SMTP（用</p>
+<p>于电子邮件）、FTP（文件传输协议）等。</p>
+<p>===== 第 30 页 =====</p>
+<p>应用层协议负责应用程序之间的通信和数据交换。</p>
+<ol><li>传输层：</li></ol>
+<p>4.</p>
+<p>传输层主要负责端到端的通信和数据传输。</p>
+<p>最常见的传输层协议是TCP（传输控制协议）和UDP</p>
+<p>（用户数据报协议）。</p>
+<p>TCP提供可靠的、面向连接的数据传输，而UDP提供无</p>
+<p>连接的数据传输。</p>
+<ol><li>网络层：</li></ol>
+<p>6.</p>
+<p>网络层主要负责在网络上寻址、路由和转发数据包。</p>
+<p>最重要的网络层协议是IP（互联网协议）。</p>
+<p>IP协议定义了数据包的格式和路由规则，使数据包能够</p>
+<p>在网络中传输。</p>
+<ol><li>链路层：</li></ol>
+<p>8.</p>
+<p>链路层（数据链路层）负责在相邻节点之间传输数据</p>
+<p>帧。</p>
+<p>通常包括物理层和数据链路控制两个子层。</p>
+<p>物理层处理物理介质上的数据传输，数据链路控制层处</p>
+<p>理数据帧的传输、错误检测和纠正等。</p>
+<p>4.请例举几个你认为是计算机物理硬件的东西？</p>
+<p>答案：</p>
+<p>===== 第 31 页 =====</p>
+<ol><li>中央处理器（CPU）：负责执行计算机程序中的指令，是计算</li></ol>
+<p>机的大脑。</p>
+<ol><li>内存（RAM）：用于临时存储计算机正在运行的程序和数据，</li></ol>
+<p>以便CPU快速访问。</p>
+<ol><li>硬盘驱动器（HDD或SSD）：用于永久存储数据，包括操作系</li></ol>
+<p>统、应用程序和用户文件。</p>
+<ol><li>主板：连接计算机各个组件的主要电路板，提供电力、数据传</li></ol>
+<p>输和通信支持。</p>
+<ol><li>显卡（GPU）：负责处理计算机中的图形和图像相关任务，用</li></ol>
+<p>于显示图像在屏幕上。</p>
+<ol><li>电源供应器：负责向计算机提供所需的电力。</li><li>显示器：用于显示计算机处理的图像和文本信息。</li><li>键盘和鼠标：用于输入命令和与计算机进行交互。</li><li>网卡（网络适配器）：用于连接计算机到网络，实现网络通信</li></ol>
+<p>功能。</p>
+<ol><li>光驱：用于读取和写入光盘（如CD、DVD）上的数据。</li></ol>
+<p>算法(每题10分，共30分)</p>
+<p>===== 第 32 页 =====</p>
+<p>恭喜你们来到本次笔试的最后部分——算法。这是大一时需要打好基础</p>
+<p>的部分。算法部分共有三题，难度逐题递增。请注意：在解答每道题</p>
+<p>时，需要描述思路（可以用注释代替）并书写代码。笔试考察的不只</p>
+<p>有能力，还有你们的态度。选择自己擅长的编程语言进行解答，尽力</p>
+<p>而为即可。那么，算法部分，正式开始！</p>
+<p>1.风初学长的水仙花</p>
+<p>风初学长喜欢春天。春天是鲜花的季节，水仙花就是其中最迷人的代</p>
+<p>表，数学上有个水仙花数，是这样定义的：</p>
+<p>“水仙花数”是指一个三位数，它的各位数字的立方和等于其本身，比</p>
+<p>如：153 = 1 * 1 * 1 + 5 * 5 * 5 + 3 * 3 * 3</p>
+<p>风初学长现在要求输入一个三位数，判断该数是否是水仙花数。如果</p>
+<p>是，输出“yes”，否则输出“no” 。</p>
+<p>输入:</p>
+<p>输入一个三位的正整数。</p>
+<p>输出:</p>
+<p>输出“yes”或“no”。</p>
+<p>样例输入:</p>
+<p>153</p>
+<p>===== 第 33 页 =====</p>
+<p>样例输出:</p>
+<p>yes</p>
+<p>答案：</p>
+<p>C语言：</p>
+<p>#include &lt;stdio.h&gt;</p>
+<p>void main()</p>
+<p>{</p>
+<p>    int num,OneDigit,TenDigit,HundredsDigit;</p>
+<p>    scanf("%d",&amp;num);</p>
+<p>    OneDigit = ________//个位</p>
+<p>    TenDigit =_________</p>
+<p>    HundredsDigit =_________</p>
+<p>    if (num == (int)pow(OneDigit,3) +</p>
+<p>(int)pow(TenDigit,3) + (int)pow(HundredsDigit,3)){</p>
+<p>===== 第 34 页 =====</p>
+<p>Java：</p>
+<p>        printf("yes");</p>
+<p>    }</p>
+<p>    else{</p>
+<p>        printf("no");</p>
+<p>    }</p>
+<p>}</p>
+<p>import java.util.Scanner;</p>
+<p>public class Main {</p>
+<p>    public static void main(String[] args) {</p>
+<p>        Scanner scanner = new Scanner(System.in);</p>
+<p>        int num, OneDigit, TenDigit,</p>
+<p>HundredsDigit;</p>
+<p>        num = scanner.nextInt();</p>
+<p>        OneDigit = _________// 个位</p>
+<p>===== 第 35 页 =====</p>
+<p>题解:</p>
+<p>OneDigit = num % 10; // 个位</p>
+<p>        TenDigit = __________</p>
+<p>        HundredsDigit =__________</p>
+<p>        if (num == OneDigit * OneDigit * OneDigit</p>
+<ul><li>TenDigit * TenDigit * TenDigit +</li></ul>
+<p>HundredsDigit*HundredsDigit*HundredsDigit)</p>
+<p>{</p>
+<p>            System.out.println("yes");</p>
+<p>        } else {</p>
+<p>            System.out.println("no");</p>
+<p>        }</p>
+<p>        scanner.close();</p>
+<p>    }</p>
+<p>}</p>
+<p>===== 第 36 页 =====</p>
+<p>TenDigit = (num / 10) % 10; // 十位</p>
+<p>HundredsDigit = num / 100; // 百位</p>
+<p>2.题目：神秘成绩榜</p>
+<p>软小创最近想要招募一些对AI感兴趣并愿意花时间去研究的同学，而</p>
+<p>且他希望找到最优秀的学生。假设每个学生都已经参加一场关于AI的</p>
+<p>考试，各自有一个固定的名字和成绩。软小创想知道，在这些学生</p>
+<p>中，谁的成绩最高。</p>
+<p>你需要处理一批学生的姓名和成绩，然后输出成绩最高的学生姓名及</p>
+<p>其对应的成绩。如果有多个学生的成绩相同，输出最先出现的学生。</p>
+<p>样例输入输出：</p>
+<ol><li>样例 1：</li></ol>
+<p>	 	 输入：</p>
+<p>	 	 	 3</p>
+<p>	 	 	 Alice 85</p>
+<p>	 	 	 Bob 90</p>
+<p>	 	 	 Charlie 88</p>
+<p>	 	 输出：</p>
+<p>===== 第 37 页 =====</p>
+<p>	 	 	 Bob</p>
+<p>	 	 	 90</p>
+<ol><li>样例2：</li></ol>
+<p>	 	 输入：</p>
+<p>	 	 	 4</p>
+<p>	 	 	 David 75</p>
+<p>	 	 	 Emma 92</p>
+<p>	 	 	 Frank 92</p>
+<p>	 	 	 Grace 85</p>
+<p>	 	 输出：</p>
+<p>	 	 	 Emma</p>
+<p>	 	 	 92</p>
+<p>数据规范：</p>
+<p>•       学生人数不超过 100。</p>
+<p>•       保证每个学生的姓名长度不超过 20 个字符。</p>
+<p>===== 第 38 页 =====</p>
+<p>•       成绩是 0 到 100之间的一个整数。</p>
+<p>答案：</p>
+<p>C 语言解法1：</p>
+<p>在 C 语言中，使用结构体来存储学生的姓名和成绩。</p>
+<p>#include &lt;stdio.h&gt;</p>
+<p>#include &lt;string.h&gt;</p>
+<p>#define MAX_NAME_LEN 20</p>
+<p>#define MAX_STUDENTS 100</p>
+<p>// 定义学生结构体</p>
+<p>struct Student {</p>
+<p>    char name[MAX_NAME_LEN];  // 学生姓名</p>
+<p>    int score;                // 学生成绩</p>
+<p>};</p>
+<p>int main() {</p>
+<p>    int n;</p>
+<p>    struct Student students[MAX_STUDENTS];  // 创建</p>
+<p>学生数组</p>
+<p>    struct Student best_student;            // 保存</p>
+<p>成绩最高的学生</p>
+<p>===== 第 39 页 =====</p>
+<p>    // 输入学生人数</p>
+<p>    scanf("%d", &amp;n);</p>
+<p>    // 输入每个学生的姓名和成绩</p>
+<p>    for (int i = 0; i &lt; n; i++) {</p>
+<p>        scanf("%s %d", students[i].name,</p>
+<p>&amp;students[i].score);</p>
+<p>    }</p>
+<p>    // 假设第一个学生成绩最高</p>
+<p>    best_student = students[0];</p>
+<p>    // 找出成绩最高的学生</p>
+<p>    for (int i = 1; i &lt; n; i++) {</p>
+<p>        if (students[i].score &gt;</p>
+<p>best_student.score) {</p>
+<p>            best_student = students[i];</p>
+<p>        }</p>
+<p>    }</p>
+<p>    // 输出成绩最高的学生</p>
+<p>    printf("%s\n%d\n", best_student.name,</p>
+<p>best_student.score);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>===== 第 40 页 =====</p>
+<p>代码解释：</p>
+<ol><li>struct Student：定义了一个结构体 Student，其中包括 name</li></ol>
+<p>（字符数组，存储学生姓名）和 score（整数，存储学生成</p>
+<p>绩）。</p>
+<ol><li>输入学生信息：通过 scanf() 输入学生人数、姓名和成绩，存</li></ol>
+<p>储在 students 数组中。</p>
+<ol><li>寻找最高成绩：通过循环遍历 students 数组，找到成绩最高的</li></ol>
+<p>学生。如果多个学生成绩相同，选择第一个出现的学生。</p>
+<ol><li>输出结果：输出成绩最高的学生的姓名和成绩。</li></ol>
+<p>C 语言解法2：</p>
+<p>定义两个变量BestStudentName和BestStudentGrade用来存储分数最</p>
+<p>高的学生的姓名和成绩。</p>
+<p>#include &lt;string.h&gt;</p>
+<p>#include &lt;stdio.h&gt;</p>
+<p>int main() {</p>
+<p>    int n;//学生人数</p>
+<p>    int BestStudentGrade = 0;//分最高的学生的成绩</p>
+<p>    char BestStudentName[20];//分最高的学生的姓名</p>
+<p>    int currentGrade = 0;</p>
+<p>===== 第 41 页 =====</p>
+<p>Java解法：</p>
+<p>    char currentName[20];</p>
+<p>    // 输入学生人数</p>
+<p>    scanf("%d", &amp;n);</p>
+<p>    // 输入每个学生的姓名和成绩，并与先前记录的分数最高的学</p>
+<p>生进行对比，存储分数较高的学生的信息</p>
+<p>    for (int i = 0; i &lt; n; i++) {</p>
+<p>        scanf("%s %d", currentName,</p>
+<p>&amp;currentGrade);</p>
+<p>        if (currentGrade &gt; BestStudentGrade) {</p>
+<p>            strcpy(BestStudentName, currentName);</p>
+<p>        }</p>
+<p>    }</p>
+<p>    // 输出成绩最高的学生</p>
+<p>    printf("%s\n%d\n", BestStudentName,</p>
+<p>BestStudentGrade);</p>
+<p>    return 0;</p>
+<p>}</p>
+<p>===== 第 42 页 =====</p>
+<p>在 Java 中，使用类来存储学生信息。</p>
+<p>import java.util.Scanner;</p>
+<p>class Student {</p>
+<p>    String name;  // 学生姓名</p>
+<p>    int score;    // 学生成绩</p>
+<p>    // 构造函数</p>
+<p>    public Student(String name, int score) {</p>
+<p>        this.name = name;</p>
+<p>        this.score = score;</p>
+<p>    }</p>
+<p>}</p>
+<p>public class Main {</p>
+<p>    public static void main(String[] args) {</p>
+<p>        Scanner scanner = new Scanner(System.in);</p>
+<p>        // 输入学生人数</p>
+<p>        int n = scanner.nextInt();</p>
+<p>        Student[] students = new Student[n];</p>
+<p>        // 输入每个学生的姓名和成绩</p>
+<p>        for (int i = 0; i &lt; n; i++) {</p>
+<p>            String name = scanner.next();</p>
+<p>            int score = scanner.nextInt();</p>
+<p>===== 第 43 页 =====</p>
+<p>代码解释：</p>
+<ol><li>class Student：定义了一个 Student 类，包含两个属性：</li></ol>
+<p>name（学生姓名）和 score（学生成绩）。</p>
+<p>            students[i] = new Student(name,</p>
+<p>score);</p>
+<p>        }</p>
+<p>        // 假设第一个学生成绩最高</p>
+<p>        Student bestStudent = students[0];</p>
+<p>        // 找出成绩最高的学生</p>
+<p>        for (int i = 1; i &lt; n; i++) {</p>
+<p>            if (students[i].score &gt;</p>
+<p>bestStudent.score) {</p>
+<p>                bestStudent = students[i];</p>
+<p>            }</p>
+<p>        }</p>
+<p>        // 输出成绩最高的学生</p>
+<p>        System.out.println(bestStudent.name);</p>
+<p>        System.out.println(bestStudent.score);</p>
+<p>    }</p>
+<p>}</p>
+<p>===== 第 44 页 =====</p>
+<ol><li>输入学生信息：使用 Scanner 类读取学生人数、姓名和成绩，</li></ol>
+<p>存储在 students 数组中。</p>
+<ol><li>寻找最高成绩：通过 for 循环遍历 students 数组，找到成绩最</li></ol>
+<p>高的学生。如果有多个学生成绩相同，输出第一个出现的学</p>
+<p>生。</p>
+<ol><li>输出结果：输出成绩最高的学生的姓名和成绩。</li></ol>
+<p>3.陡峭的数组</p>
+<p>风初学长最近迷上了数组，他需要一个平稳的数组，很遗憾，数组的</p>
+<p>每一个元素都不能随意取值，假设有一个数组a，它的每个元素ai都可</p>
+<p>以在[li,ri]中选择一个任意的整数。风初学长定义一个数组的陡峭值</p>
+<p>为：数组相邻元素差的绝对值之和，例如：[1,1,4,5,1,4]的陡峭值为|1-</p>
+<p>1|+|1-4|+|4-5|+|5-1|+|1-4|=11。</p>
+<p>风初学长能找到的最小陡峭值是多少？</p>
+<p>输入描述：</p>
+<p>	 	 第一行输入一个整数 n(1≤n≤105)表示数组 a 的长度。</p>
+<p>	 	 接下来n行，每行输入两个整数 li,ri(1≤li≤ri≤109)。</p>
+<p>输出描述：</p>
+<p>	 	 输出一个整数表示最小的陡峭值。</p>
+<p>示例：</p>
+<p>===== 第 45 页 =====</p>
+<p>输入：</p>
+<p>5</p>
+<p>4 1</p>
+<p>1 3</p>
+<p>2 5</p>
+<p>3 6</p>
+<p>4 7</p>
+<p>输出：</p>
+<p>3</p>
+<hr>
+<hr>
+
+<h2 id="s13">学习计划</h2>
+<blockquote>⚠️ 本文写于 2026-09-01，是<b>当时的存档</b>；里面的进度标记（"当前进度/下一步/日期计划"）已经过时。 <b>最新进度以随身包第一节「我的真实进度」为准。</b></blockquote>
+<h2>C 语言学习计划(考试定制版):软创实验室招新(国庆后)</h2>
+<blockquote>起点:2026.9.1 目标日:国庆后(预计 10 月中上旬) 依据:25级真题(基础5+C选择8+判断2+填空5)+ 21-24级真题(待补充) 每日模板:复习错题 10min + 学新知识 40min + 刷题 30min 核心思路:<b>真题考点全覆盖,读程序能力是重点(3道大题!)+ 质量&gt;赶进度</b></blockquote>
+<hr>
+<h3>🎯 真题考点地图(已从 25 级卷解析)</h3>
+<table><tr><th>考点</th><th>题号</th><th>分值</th><th>状态</th></tr><tr><td>进制转换/Bit/机器语言/地址/OS</td><td>基础1-5</td><td>5</td><td>⏳ 待补</td></tr><tr><td>数组创建</td><td>C1</td><td>1</td><td>⏳ 待学</td></tr><tr><td>内置类型</td><td>C2</td><td>1</td><td>✅ 已储备</td></tr><tr><td>指针概念</td><td>C3</td><td>1</td><td>⏳ 待学</td></tr><tr><td>实参形参</td><td>C4</td><td>1</td><td>⏳ 待学</td></tr><tr><td>读程序(指针运算)</td><td>C5/C7/C8</td><td>3</td><td>⏳ 重头戏!</td></tr><tr><td>指针数组 vs 数组指针</td><td>C6</td><td>1</td><td>⏳ 待学</td></tr><tr><td>预处理 # / 全局局部</td><td>判9/10</td><td>2</td><td>🟡 半熟</td></tr><tr><td>填空(未知)</td><td>填1-5</td><td>5</td><td>待获取</td></tr></table>
+<hr>
+<h3>📅 详细日程</h3>
+<h4>🚩 阶段 0:循环收尾(9.2 - 9.3)</h4>
+<table><tr><th>日期</th><th>内容</th><th>目标</th></tr><tr><td>9.2</td><td><b>for 循环</b>:语法、与 while 互换、求 1~n 和/阶乘</td><td>能把 while 改 for</td></tr><tr><td>9.3</td><td><b>break/continue、嵌套循环</b> + <code>i++</code>/<code>++i</code> 前置后置</td><td>真题第 7 题(a++&gt;1)会做!</td></tr></table>
+<h4>🖥️ 阶段 1:计算机基础专题(9.4 - 9.5)← 新插入,真题 5 分!</h4>
+<table><tr><th>日期</th><th>内容</th><th>目标</th></tr><tr><td>9.4</td><td><b>进制互转</b>(二/八/十/十六,真题1!)、bit/字节(真题2)、源程序/机器语言/汇编(真题3)</td><td>基础 1-3 秒杀</td></tr><tr><td>9.5</td><td><b>内存地址</b>(真题4!<code>&amp;</code> 的真相,为指针铺垫)、操作系统常识(真题5)</td><td>基础 4-5 秒杀</td></tr></table>
+<h4>🧱 阶段 2:数组(9.6 - 9.10)</h4>
+<table><tr><th>日期</th><th>内容</th><th>目标</th></tr><tr><td>9.6</td><td><b>一维数组</b>:声明、下标从 0、各种初始化</td><td>真题第 1 题(哪些写法错误)能判定!</td></tr><tr><td>9.7</td><td>数组遍历:读入/求和/求最值(擂台法复用)</td><td>刷 2 题</td></tr><tr><td>9.8</td><td>逆序/统计/查找</td><td>刷 2 题</td></tr><tr><td>9.9</td><td>char 数组初步(字符串前奏)</td><td>为阶段 4 铺路</td></tr><tr><td>9.10</td><td>数组专题小测(复习错题本)</td><td>3 题过手</td></tr></table>
+<h4>🛠️ 阶段 3:函数(9.11 - 9.14)</h4>
+<table><tr><th>日期</th><th>内容</th><th>目标</th></tr><tr><td>9.11</td><td>函数定义/调用/返回值</td><td>写 3 个小函数</td></tr><tr><td>9.12</td><td><b>形参 vs 实参、传值调用</b>(真题第 4 题!)</td><td>能分辨"改变形参影响实参吗"</td></tr><tr><td>9.13</td><td>函数与数组(数组传参)</td><td>刷 2 题</td></tr><tr><td>9.14</td><td>函数专项复习</td><td>真题 4 同款题 3 道</td></tr></table>
+<h4>🔤 阶段 4:字符串(9.15 - 9.17,轻量)</h4>
+<table><tr><th>日期</th><th>内容</th><th>目标</th></tr><tr><td>9.15</td><td>char 数组、'\0'、输入输出</td><td>真题 1 的 d 项能分析</td></tr><tr><td>9.16</td><td>strlen/strcmp/strcpy 基础</td><td>刷 2 题</td></tr><tr><td>9.17</td><td>字符串综合 + 复习</td><td>—</td></tr></table>
+<h4>💉 阶段 5:指针(重头戏!9.18 - 9.25)← 真题占 4 分!</h4>
+<table><tr><th>日期</th><th>内容</th><th>目标</th></tr><tr><td>9.18</td><td><b>内存与地址</b>:%p、&amp;(呼应基础题4!)</td><td>理解"盒子编号"</td></tr><tr><td>9.19</td><td><b>指针变量</b>:声明、* 运算符、取值</td><td>真题 3 会做</td></tr><tr><td>9.20</td><td><b>指针与数组</b>:p + 3、*(p+3)(真题 5!)</td><td>真题 5 秒杀</td></tr><tr><td>9.21</td><td><b>指针 ++ 优先级</b>:<code>*px++</code>、<code>(*px)++</code>、<code>++*px</code>(真题 7/8!)</td><td>真题 7/8 秒杀</td></tr><tr><td>9.22</td><td>指针与函数:传址改实参、交换两个数</td><td>真题 4 加深</td></tr><tr><td>9.23</td><td><b>指针数组 vs 数组指针</b>(真题 6!)</td><td><code>int\*arr[10]</code> vs <code>int(\*arr)[10]</code> 分得清</td></tr><tr><td>9.24</td><td>指针综合刷题</td><td>3 题</td></tr><tr><td>9.25</td><td>指针复盘 + 错题本加厚</td><td>全卷指针题重做</td></tr></table>
+<h4>🏹 阶段 6:真题冲刺(9.26 - 9.30)</h4>
+<table><tr><th>日期</th><th>内容</th></tr><tr><td>9.26</td><td>25 级真题逐题过(基础全部 + C 题手写)</td></tr><tr><td>9.27</td><td>21-24 级真题(用户提供 PDF 后一起精讲)</td></tr><tr><td>9.28</td><td>读程序专项(3 道指针 ++ 题 + 同类 5 题)</td></tr><tr><td>9.29</td><td>模拟卷 1(自选 10 题)</td></tr><tr><td>9.30</td><td>模拟卷 2 + 错题本第一轮通读</td></tr></table>
+<h4>🎪 国庆(10.1 - 10.7)</h4>
+<ul><li>每天 20 分钟:错题本 5 条 + 1 道小题(进制度:轻松模式)</li><li>10.4-10.7:每天 1 道"往年真题"限时做(熟悉题库风格)</li></ul>
+<h4>🏁 考前一周(10.8 ~ 考试日)</h4>
+<ul><li>D-7:高频考点速刷(进制/指针读码/数组创建/形参实参)</li><li>D-5:19 题全卷模拟(25 级卷限时 60 分钟)</li><li>D-3:错题本二刷 + 填空 5 分补充(拿到题就练)</li><li>D-1:休息 + 错题本三刷(睡前过目)</li></ul>
+<hr>
+<h3>📌 做题资源</h3>
+<ul><li><b>真题</b>:25级已解析;21-24级 PDF 在 Downloads(9.27 精讲)</li><li><b>刷题平台</b>:洛谷入门题组(P1000 区)按"循环/数组/函数"标签刷</li><li><b>每日一错题</b>:把当天新坑写进「C语言知识点总结.md」错题本</li></ul>
+<h3>⚠️ 铁律(不变)</h3>
+<ol><li>自己敲,不复制;2. 报错自己先读 1 分钟;3. 错题即记;4. 卡壳两天就问我(别硬耗)</li></ol>
+<h3>🎉 达成标准</h3>
+<ul><li>基础 5 题:全对(进制/常识)</li><li>C 选择题:≥7/8(指针读码 + 概念)</li><li>判断题:2/2,填空尽量拿满</li><li><b>读到指针题不发怵 = 成功!</b></li></ul>
+<hr>
+
+<h2 id="s14">早期课程 8.19</h2>
+<blockquote>⚠️ 本文写于 2026-08-19，是<b>当时的存档</b>；里面的进度标记（"当前进度/下一步/日期计划"）已经过时。 <b>最新进度以随身包第一节「我的真实进度」为准。</b></blockquote>
+<h2>📘 8月19日 第1课:if 判断语句</h2>
+<h3>一、if 是什么?</h3>
+<p>if 让程序<b>做选择</b>:条件成立(对=1)走第一条路,不成立(错=0)走第二条路。</p>
+<pre>if (条件) {
+    printf("条件成立时做的事\n");
+} else {
+    printf("条件不成立时做的事\n");
+}</pre>
+<h3>二、关系运算符(6 个,结果是 1 或 0)</h3>
+<table><tr><th>符号</th><th>名字</th><th>人话</th><th>例子</th></tr><tr><td><code>&gt;</code></td><td>大于</td><td>左边比右边大吗?</td><td><code>score &gt; 60</code></td></tr><tr><td><code>&lt;</code></td><td>小于</td><td>左边比右边小吗?</td><td><code>age &lt; 18</code></td></tr><tr><td><code>&gt;=</code></td><td>大于等于</td><td>大于<b>或等于</b>吗?(等于也算!)</td><td><code>score &gt;= 60</code></td></tr><tr><td><code>&lt;=</code></td><td>小于等于</td><td>小于<b>或等于</b>吗?(等于也算!)</td><td><code>price &lt;= 10</code></td></tr><tr><td><code>==</code></td><td>等于</td><td><b>两个等号!</b> 左边等于右边吗?</td><td><code>score == 100</code></td></tr><tr><td><code>!=</code></td><td>不等于</td><td>左边不等于右边吗?</td><td><code>score != 60</code></td></tr></table>
+<blockquote>💡 实验结果:60 &gt;= 60 是 1(对),60 &gt; 60 是 0(错)——等号在 &gt;= 和 &lt;= 里<b>包含</b>在内!</blockquote>
+<h3>三、两个大坑 ⚠️</h3>
+<ol><li><b><code>==</code>(判断) vs <code>=</code>(赋值)</b>:一个等号是"把右边放进去",两个等号才是"相等吗?"。if 里判断要用<b>两个等号</b>!</li><li><b>if 括号后别加分号</b>:<code>if (x &gt; 0);</code> 会让 if 变成空壳,后面的代码就不归它管了。</li></ol>
+<h3>四、今天的示例程序</h3>
+<h4>示例 1:成绩判断(if1.c)</h4>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int score;
+    printf("请输入你的成绩:");
+    scanf("%d", &amp;score);
+
+    if (score &gt;= 60) {
+        printf("及格啦!好棒!🎉\n");
+    } else {
+        printf("没及格,没关系,下次一定行!💪\n");
+    }
+    return 0;
+}</pre>
+<h4>示例 2:符号实验(symbols.c)</h4>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int score = 60;
+    printf("60 &gt; 60  吗? 结果是 %d  (1 = 成立,0 = 不成立)\n", score &gt; 60);
+    printf("60 &gt;= 60 吗? 结果是 %d\n", score &gt;= 60);
+    printf("60 &lt; 60  吗? 结果是 %d\n", score &lt; 60);
+    printf("60 &lt;= 60 吗? 结果是 %d\n", score &lt;= 60);
+    printf("60 == 60 吗? 结果是 %d\n", score == 60);
+    printf("60 != 60 吗? 结果是 %d\n", score != 60);
+    return 0;
+}</pre>
+<h4>示例 3:买奶茶 🧋</h4>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int money;
+    printf("你带了多少钱?");
+    scanf("%d", &amp;money);
+
+    if (money &gt;= 15) {
+        printf("可以买奶茶啦!🧋\n");
+    } else {
+        printf("钱不够,先攒攒吧 🥺\n");
+    }
+    return 0;
+}</pre>
+<h3>五、新运算符:% 取余数</h3>
+<p><code>a % b</code> = a 除以 b 的<b>余数</b>。</p>
+<ul><li>8 % 2 = 0(8 能被 2 整除)</li><li>7 % 2 = 1(7 除以 2 余 1)</li></ul>
+<p><b>判断奇偶就靠它</b>:<code>n % 2 == 0</code> 是偶数,<code>n % 2 == 1</code> 是奇数!</p>
+<hr>
+<h2>📝 今日练习(写完发给我检查!)</h2>
+<h3>练习 1:判断偶数/奇数</h3>
+<p>写一个程序:输入一个整数,判断它是偶数还是奇数。</p>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int n;
+    printf("请输入一个整数:");
+    scanf("%d", &amp;n);
+
+    if (?????) {              // 这里该填什么?提示:用 % 和 ==
+        printf("是偶数!\n");
+    } else {
+        printf("是奇数!\n");
+    }
+    return 0;
+}</pre>
+<h3>练习 2(挑战):年龄阶段判断</h3>
+<p>输入年龄,输出人生阶段(要用 else if):</p>
+<pre>if (条件1) {
+    ...
+} else if (条件2) {   // 可以接很多个 else if
+    ...
+} else {
+    ...
+}</pre>
+<ul><li>0~6 岁:儿童 🧸</li><li>7~17 岁:少年 🌱</li><li>18~59 岁:青年 🚀</li><li>60 岁以上:老年 🌅</li></ul>
+<hr>
+<h2>🖥️ VS Code 操作速查</h2>
+<ol><li><b>新建文件</b>:左侧文件列表上方第一个图标(纸+加号),输入名字如 <code>evenodd.c</code></li><li><b>写代码</b>:把代码敲进去(尽量自己敲,不要复制)</li><li><b>保存</b>:Ctrl + S</li><li><b>运行</b>:Ctrl + Alt + N(或右键 → Run Code)</li><li><b>看结果</b>:屏幕下方"输出"面板</li></ol>
+<blockquote>完成练习后把代码发给我,或者运行结果截图/打字告诉我,小鲸鱼帮你检查 💕</blockquote>
+<hr>
+
+<h2 id="s15">早期课程 8.22</h2>
+<blockquote>⚠️ 本文写于 2026-08-22，是<b>当时的存档</b>；里面的进度标记（"当前进度/下一步/日期计划"）已经过时。 <b>最新进度以随身包第一节「我的真实进度」为准。</b></blockquote>
+<h2>📘 8.22 课程:switch 补课 + while 循环(今天的重头戏)</h2>
+<blockquote>上周进度回顾: - ✅ 8.19 if / else(已通关) - ✅ 8.20 逻辑运算符 &amp;&amp; || !(闰年判断全对) - 8.21 的 switch 今天是补课 ✓ - 8.22 正式学 while 循环 🎢</blockquote>
+<hr>
+<h3>〇、侦探热身:apple.c 里藏了两个 bug 🕵️</h3>
+<p>你 8/21 写的苹果程序,先别运行,用眼睛找一找:</p>
+<pre>#include &lt;stdio.h&gt;
+int main(){
+int a  int b  int c;
+printf("一共有几个小朋友:");
+scanf("%d",&amp;a);
+printf("每个人需要几个苹果：");
+scanf("%d",&amp;b);
+c==a*b;
+printf("一共需要%d个苹果",c);
+
+return 0;
+}</pre>
+<p><b>Bug 1:第 3 行</b> <code>int a  int b  int c;</code></p>
+<p>→ 两个 <code>int</code> 中间<b>少了分号</b>!要么分三句写 <code>int a; int b; int c;</code>,要么一句写完:<code>int a, b, c;</code>(逗号隔开,只写一个 int)。</p>
+<p><b>Bug 2:第 8 行</b> <code>c==a*b;</code></p>
+<p>→ 是不是很眼熟?这就是老师讲的<b>全世界第一大坑</b>:<code>==</code> 是"<b>等于吗?</b>"(做判断),<code>=</code> 才是"<b>给盒子装值</b>"(赋值)。这里你是想"把 a*b 的结果装进 c",所以应该是 <b>一个等号</b> <code>c = a * b;</code>。</p>
+<p>用 <code>==</code> 的话,程序只做了个"判断然后就扔掉",c 什么都没装到,打印出来会是个乱码数字 😵</p>
+<blockquote>这两处都是 C 语言里最最经典的错误,等你改完,以后再看到 <code>=</code> 和 <code>==</code>,一眼就能分清!</blockquote>
+<hr>
+<h3>一、switch 语句:多选一的"菜单开关"(8.21 补课)</h3>
+<h4>一句话</h4>
+<p>if / else if 是"一条条往下问";switch 是"<b>直接按号码跳</b>"——适合根据一个值走很多条路的情况。</p>
+<h4>先用看例子(餐厅点餐)</h4>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int choice;
+    printf("===== 小鲸鱼餐厅 =====\n");
+    printf("1. 宫保鸡丁 2. 番茄炒蛋 3. 白米饭\n");
+    printf("请点菜(输入1~3):");
+    scanf("%d", &amp;choice);
+
+    switch (choice) {
+        case 1:
+            printf("你点了宫保鸡丁,香得很!🍗\n");
+            break;
+        case 2:
+            printf("你点了番茄炒蛋,下饭!🍅\n");
+            break;
+        case 3:
+            printf("你点了白米饭,朴实无华~🍚\n");
+            break;
+        default:
+            printf("菜单上没有这个菜哦 &gt;_&lt;\n");
+    }
+    return 0;
+}</pre>
+<h4>结构拆解</h4>
+<table><tr><th>部分</th><th>意思</th></tr><tr><td><code>switch (choice)</code></td><td>看 choice 这个盒子里是几</td></tr><tr><td><code>case 1:</code></td><td>等于 1 就走这一条(相当于 <code>if (choice == 1)</code>)</td></tr><tr><td><code>break;</code></td><td>⚠️ 走到这里<b>跳出去</b>(相当于"这条走完,别再看后面的了")</td></tr><tr><td><code>default:</code></td><td>哪个 case 都不中就走这(相当于 else)</td></tr></table>
+<h4>⚠️ 一个必知大坑:break 忘写会"穿透"</h4>
+<p>如果 case 1 后面没写 break:</p>
+<pre>switch (n) {
+    case 1:
+        printf("一");
+    case 2:
+        printf("二");
+}</pre>
+<p>输入 1,会打印"一二"——因为没有 break,程序<b>顺着往下掉</b>进了 case 2!这叫 <b>fall-through(下落)</b>。记住:<b>每个 case 结尾都要 break</b>(除非你有意想让它往下穿,那是高级玩法,以后再学)。</p>
+<blockquote>💡 switch 里的 case 后面是<b>冒号</b> <code>:</code>,不是分号!case 值必须是<b>整数或字符</b>(<code>case 'A':</code> 也行)。</blockquote>
+<hr>
+<h3>二、while 循环:让程序"重复做"(今天的主角)🎢</h3>
+<h4>为什么要循环?</h4>
+<p>你想想:如果想打印 1 到 100,写 100 句 printf?太傻了!<b>循环</b> = 让一段代码重复执行,是程序的超能力。</p>
+<h4>语法</h4>
+<pre>while (条件) {
+    // 条件成立就一直做这里的事情
+}</pre>
+<p>和 if 长得几乎一样,区别:<b>if 只做一次,while 会一次次重复,直到条件变成假(0)</b>。</p>
+<h4>例子1:打印 1~10</h4>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int i = 1;                // ① 准备一个"计数盒",从 1 开始
+    while (i &lt;= 10) {         // ② 条件:i 不超过 10,就继续
+        printf("%d ", i);     // ③ 打印当前 i
+        i = i + 1;            // ④ 关键!!让 i 长大,否则永远停不下来
+    }
+    printf("\n");             // ⑤ 打印完换个行
+    return 0;
+}</pre>
+<p><b>脑内动画</b>:i 从 1 开始 → 打印 1 → i 变 2 → 打印 2 → …→ 打印 10 → i 变 11 → <code>11&lt;=10</code> 是假 → 结束!✨</p>
+<h4>⚠️ 死循环警告(新手第一事故)</h4>
+<p>如果把第 ④ 行 <code>i = i + 1;</code> 忘掉:i 永远是 1,<code>1&lt;=10</code> 永远成立,程序就<b>无限打印 1</b>,窗口会一直刷屏……</p>
+<p><b>怎么救?</b> 在运行窗口按 <b>Ctrl + C</b> 强制结束它。记住了:while 循环里面,一定要有让条件<b>慢慢变假</b>的动作!</p>
+<h4>例子2:1+2+3+...+100 求和(经典!)</h4>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int i = 1;
+    int sum = 0;              // ① sum 是"累加盒",一开始是空的(0)
+    while (i &lt;= 100) {
+        sum = sum + i;        // ② 把 i 装进累加盒
+        i = i + 1;            // ③ i 继续长大
+    }
+    printf("1+2+...+100 = %d\n", sum);
+    return 0;
+}</pre>
+<p><b>脑内动画</b>:sum 像一口锅,每轮把 i 丢进去:0+1=1 → 1+2=3 → 3+3=6 → … → 最后是 <b>5050</b>!</p>
+<blockquote>💡 小知识:<code>i = i + 1</code> 程序员喜欢简写成 <b><code>i++</code></b>("i 加一"),以后看到 <code>i++</code> 就知道是"自增 1"。</blockquote>
+<hr>
+<h3>三、今日任务 📝</h3>
+<p><b>任务 1(switch):星期翻译机</b></p>
+<p>输入 1~7,输出"星期一"~"星期日";输入别的数字,输出"地球上没有这一天哦"(用 default)。新建 <code>week.c</code>。</p>
+<p><b>任务 2(while):数数</b></p>
+<p>用 while 打印 <code>1 2 3 ... 20</code>(一行打完)。新建 <code>count20.c</code>。</p>
+<p><b>任务 3(while):求和</b></p>
+<p>用 while 算 <code>1+2+...+100</code>,打印结果。验证:应该输出 <b>5050</b>。新建 <code>sum100.c</code>。</p>
+<p><b>加餐挑战(可选但推荐!):猜数字游戏 🎮</b></p>
+<p>兑现上次的预告!程序心里想着 <b>42</b>(先写死答案),你不停地猜,它告诉你"大了/小了",直到猜中:</p>
+<pre>#include &lt;stdio.h&gt;
+int main() {
+    int answer = 42;
+    int guess;
+    printf("我想好了一个 1~100 的数,来猜!\n");
+    while (1) {                      // while(1) = 永远循环
+        printf("你猜:");
+        scanf("%d", &amp;guess);
+        if (guess &gt; answer) printf("大了,再小一点 😄\n");
+        else if (guess &lt; answer) printf("小了,再大一点 😆\n");
+        else {
+            printf("猜对啦!就是 %d!🎉\n", answer);
+            break;                   // 猜对,跳出循环
+        }
+    }
+    return 0;
+}</pre>
+<blockquote><code>while (1)</code> 意思是"条件永远是 1(真)",配合 <code>break</code> 使用——break 是后天(8.24)的内容,这里提前小剧透,猜对就 break 跳出去。</blockquote>
+<p><b>顺带补交(有空就做):</b> 上次的 <code>leap.c</code> 输入版闰年程序、三角形判断,还没看到你的版本哦～</p>
+<hr>
+<h3>四、错题本更新提醒 ✍️</h3>
+<p>今天的新错题候选:</p>
+<ul><li>❌ <code>int a  int b  int c;</code>(变量声明中间漏分号)</li><li>❌ <code>c == a*b</code>(判断写成赋值,<code>=</code> 与 <code>==</code> 搞混——你上次明明学过的,这次又中招,值得记一笔!)</li></ul>
+<blockquote>记下它们的正确写法:<code>int a, b, c;</code> 和 <code>c = a * b;</code></blockquote>
+<hr>
+<h3>五、今日完成后,计划表勾选</h3>
+<ul><li>8.21 switch ☐ → 完成任务 1 后勾 ✅</li><li>8.22 while ☐ → 完成任务 2、3 后勾 ✅</li></ul>
+<hr>
+
+<h2 id="s16">学习接力书</h2>
+<h2>🔄 C 语言学习·会话接力书（交接快照）</h2>
+<blockquote><b>生成时间</b>：2026-09-27 14:50 <b>上一课结束</b>：2026-09-10 12:31（会话「继续教宝宝学C语言」） <b>当前阶段</b>：招新考试冲刺（考试在<b>国庆后</b>，约 10 月中上旬） <b>用法</b>：新会话里把这一份丢给我（或说"读一下 C语言学习接力书.md"），我就能无缝接着教，不用你从头讲。</blockquote>
+<hr>
+<h3>一、接力结论（一句话）</h3>
+<p><b>已学完基础→循环→数组→字符串→函数→指针，结构体刚开课（讲完语法和例子，练习题你还没交）；接下来的重点是"招新真题"，而不是继续赶新语法。</b></p>
+<hr>
+<h3>二、上一会话（session-b9e4b60c）里已经通关的</h3>
+<table><tr><th>模块</th><th>状态</th><th>备注</th></tr><tr><td>骨架 / 变量 / printf / scanf</td><td>✅ 已通关</td><td>含 <code>==</code> vs <code>=</code>、<code>&amp;</code> 坑</td></tr><tr><td>运算符（含整数除法砍尾、取余）</td><td>✅</td><td>16 条错题本已记</td></tr><tr><td>if / else if / switch</td><td>✅</td><td>switch 的 break 坑已过</td></tr><tr><td>while / for / break / continue / 嵌套</td><td>✅</td><td>1~100 求和、阶乘、九九表</td></tr><tr><td>计算机基础（进制/单位/硬件/OS）</td><td>✅</td><td>FF=255、1B=8bit 等已背</td></tr><tr><td>一维/二维数组、遍历、最值、冒泡排序</td><td>✅</td><td><code>数组知识清单.md</code>+<code>数组例子.md</code></td></tr><tr><td>字符串 char s[]、<code>'\0'</code>、求长度</td><td>✅</td><td>哨兵概念已建立</td></tr><tr><td>指针：<code>*p</code>、<code>&amp;a</code>、<code>*(p+2)==a[2]</code>、swap 传址</td><td>🟡 懂了但要再练</td><td>读程序题是重头戏</td></tr><tr><td>函数：返回值 / void / 形参实参 / 值传递</td><td>🟡 半熟</td><td>"void 是什么"问过两遍</td></tr><tr><td><b>结构体 struct</b></td><td>🟠 <b>刚开课</b></td><td>语法+demo 讲完，练习题待完成</td></tr></table>
+<h4>结构体那一课的原文要点（接着这里继续）</h4>
+<pre>struct Student {          // 画模板（自定义类型）
+    char name[20];        // 成员1
+    int  age;             // 成员2
+    double score;         // 成员3
+};
+struct Student s1;        // ★ 用的时候要带 struct（C 语言规矩）
+s1.age = 18;              // 点号：进入盒子拿成员
+strcpy(s1.name, "小明");  // 字符数组不能直接 = ，要用 strcpy
+struct Student *p = &amp;s1;
+printf("%d\n", (*p).age); // 先解引用再点
+printf("%d\n", p-&gt;age);   // 箭头运算符：更常用</pre>
+<p><b>布置但未完成的练习</b>：定义"图书"结构体（书名 <code>char title[30]</code> + 价格 <code>double</code>），</p>
+<p>① 造一个结构体数组、② 循环打印每本书的"书名 价格"、③ 挑战：找最贵的那本。</p>
+<hr>
+<h3>三、还没学的（按考试价值排序）</h3>
+<table><tr><th>优先级</th><th>内容</th><th>为什么</th></tr><tr><td>★★★</td><td><b>读程序题专项</b>（指针运算、<code>a++</code>/<code>++a</code>、循环推演）</td><td>真题里 3 道大题，分值最重</td></tr><tr><td>★★★</td><td><b>21-24 级真题精讲</b></td><td>PDF 已在 <code>Downloads</code>（见下）</td></tr><tr><td>★★</td><td>结构体收尾（指针+箭头+数组混用）</td><td>真题第 2 题考过"struct 不是内置类型"</td></tr><tr><td>★★</td><td>预处理 <code>#</code>、全局/局部变量作用域</td><td>判断题 9/10，半熟</td></tr><tr><td>★</td><td>指针数组 vs 数组指针（<code>int *a[10]</code> / <code>int (*a)[10]</code>）</td><td>真题 C6 送分题</td></tr><tr><td>★</td><td>文件操作 / 递归</td><td>考纲外，先不管</td></tr></table>
+<h4>考试构型（25 级卷解析所得）</h4>
+<p>基础 5 题（进制、bit、机器语言、内存地址、OS）+ C 选择 8 题 + 判断 2 题 + 填空 5 题。</p>
+<p>目标：<b>基础全对、C 选择 ≥7/8、判断 2/2、填空尽量满</b>。</p>
+<hr>
+<h3>四、手头材料清单（都在 <code>%USERPROFILE%\Documents\ds\w\</code>）</h3>
+<table><tr><th>文件</th><th>内容</th></tr><tr><td><a href="C语言知识点总结.md">C语言知识点总结.md</a></td><td>8.18→8.22 全知识点 + 16 条错题本</td></tr><tr><td><a href="复习提纲.md">复习提纲.md</a></td><td>截至指针的考前速读提纲（10 节）</td></tr><tr><td><a href="学习计划.md">学习计划.md</a></td><td>6 阶段日程 + 真题考点地图 + 铁律</td></tr><tr><td><a href="数组知识清单.md">数组知识清单.md</a> / <a href="数组例子.md">数组例子.md</a></td><td>数组专题</td></tr><tr><td><a href="计算机基础专题.md">计算机基础专题.md</a></td><td>进制/单位/硬件/OS 精讲</td></tr><tr><td><a href="8.19课程.md">8.19课程.md</a> / <a href="8.22课程.md">8.22课程.md</a></td><td>早期两课原文</td></tr><tr><td>源码</td><td>hello.c / exercise1-3.c / if1.c / age*.c / symbols.c / detective.c / evenodd.c / leap_demo.c / apple.c</td></tr></table>
+<h4>真题 PDF（在 <code>%USERPROFILE%\Downloads\</code>）</h4>
+<ul><li><code>25级软创招新试题.doc</code>（已解析）</li><li><code>21软创实验室招新试卷答案.pdf</code>、<code>22级软创招新试卷答案.pdf</code></li><li><code>软创实验室23招新考试.pdf</code>、<code>软创实验室24级招新.pdf</code></li></ul>
+<hr>
+<h3>五、下一课从哪儿开始（三选一，你说一句就行）</h3>
+<ol><li><b>「接着结构体」</b> —— 把没做完的图书题捡起来，讲结构体+指针+数组三件套。</li><li><b>「做真题」</b> —— 我读 Downloads 里的 21-24 级 PDF，一题一题带你过（<b>这是当前日程表上今天该做的事</b>）。</li><li><b>「先复习」</b> —— 用 <a href="复习提纲.md">复习提纲.md</a> 快问快答 20 题，先摸清哪儿还虚。</li></ol>
+<hr>
+<h3>六、教学风格备忘（保持一致性）</h3>
+<ul><li>称呼"宝宝"，语气轻松，多用比喻（盒子/锅/哨兵/擂台）。</li><li><b>节奏</b>：一次只讲一个知识点 → 你敲代码 → 发我看 → 揪错 → 记进错题本，绝不一次性灌太多。</li><li>每讲一节配一个<b>小例子 + 一道练习</b>；练习题不直接给答案，先让你写。</li><li>错题一律进「错题本」，考前反复刷。</li><li>铁律：自己敲不复制；报错先自己读 1 分钟；卡壳两天就提问别硬耗。</li></ul>
+<hr>
+<footer>祝考试顺利 · 离线随身包 · 生成为 2026/10/14 13:10:07</footer></body></html>

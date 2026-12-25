@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12141a"><title>C 语言招新 · 刷题</title><style>
+:root{--bg:#12141a;--card:#1b1e26;--line:#2a2f3b;--fg:#e6e8ee;--dim:#98a0b3;--accent:#ffd479;--blue:#8ec7ff;--red:#ff8f8f;--green:#8fe6a0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 12px 90px}
+header{padding:12px 0 6px;border-bottom:1px solid var(--line);margin-bottom:10px}
+h1{font-size:17px;margin:0 0 3px}.sub{color:var(--dim);font-size:12px;margin:0}
+h3{font-size:15px;margin:0 0 8px;color:var(--blue)}
+h2{font-size:17px;margin:0 0 8px;color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.dim{color:var(--dim);font-size:12.5px}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.cat{padding:7px 12px;border-radius:999px;background:#232833;border:1px solid var(--line);color:var(--fg);font-size:13.5px;cursor:pointer}
+.cat.on{background:var(--accent);color:#12141a;border-color:var(--accent);font-weight:700}
+.btn{display:block;width:100%;padding:13px;margin:8px 0 0;border-radius:10px;border:none;background:var(--accent);color:#12141a;font-size:15.5px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--blue);font-weight:500}
+.btn:disabled{opacity:.45}
+.bar{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin:2px 2px 6px}
+#qtext{font-size:15.5px;margin-bottom:8px}
+pre{background:#0c0e13;border:1px solid #232833;border-radius:8px;padding:10px;overflow-x:auto;font:13px/1.6 ui-monospace,Consolas,monospace;color:#d6e6ff;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;padding:11px 13px;margin:7px 0;border-radius:9px;background:#232833;border:1px solid var(--line);color:var(--fg);font-size:15px;cursor:pointer;font-family:inherit}
+.opt.ok{background:#173a24;border-color:var(--green);color:var(--green);font-weight:700}
+.opt.no{background:#3a1b1b;border-color:var(--red);color:var(--red)}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;padding:10px 12px;border-radius:9px;background:#1f2530;border-left:4px solid var(--accent);font-size:14px;color:#e9edf5}
+.mi{margin:8px 0;padding:9px 11px;border-radius:9px;background:#1f2530;border-left:4px solid var(--red);font-size:13.5px}
+code{background:#0c0e13;color:var(--accent);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+</style></head><body>
+<header><h1>🎯 C 语言招新 · 刷题</h1><p class="sub" id="sub">点选项立即判分 · 错题会自动记住</p></header>
+<main>
+<section id="scr-start">
+  <div class="card"><h3>选择题库</h3><div class="cats" id="cats"></div>
+  <button class="btn" id="btn-go">开始答题</button>
+  <button class="btn ghost" id="btn-wrong">复习错题（<span id="wcount">0</span> 题）</button>
+  <button class="btn ghost" id="btn-clear">清空错题记录</button></div>
+  <div class="card dim">记录存在本机浏览器里，换设备/清缓存会丢。</div>
+</section>
+<section id="scr-quiz" hidden>
+  <div class="bar"><span id="prog"></span><span id="sc"></span></div>
+  <div class="card"><div id="qtext"></div><pre id="qcode" hidden></pre>
+  <div id="opts"></div><div class="why" id="why" hidden></div>
+  <button class="btn" id="btn-next" hidden>下一题</button></div>
+</section>
+<section id="scr-end" hidden>
+  <div class="card"><h2 id="result"></h2><div id="misl"></div>
+  <button class="btn" id="btn-again">再来一遍</button>
+  <button class="btn ghost" id="btn-redo">只重做错题</button></div>
+</section>
+</main>
+<script>window.ALL = [{"cat":"基础","q":"十六进制 2025 转换为十进制是多少？","opts":["8229","8205","9025","8192"],"a":0,"why":"2×16³ + 0×16² + 2×16 + 5 = 8192 + 32 + 5 = 8229。（25 级原题，我已实测）"},{"cat":"基础","q":"Bit 的中文含义是什么？","opts":["二进制位","字节","字长","存储单元"],"a":0,"why":"bit = 二进制位，是最小存储单位（一个 0 或 1）。8 bit = 1 Byte。（25 级原题）"},{"cat":"基础","q":"内存容量 8 byte 等于多少 bit？","opts":["64","8","16","128"],"a":0,"why":"1 Byte = 8 bit，所以 8 × 8 = 64 bit。（24 级原题，已实测）"},{"cat":"基础","q":"计算机能直接执行的程序是用什么语言编写的？","opts":["机器语言","高级语言","汇编语言","C 语言"],"a":0,"why":"只有机器语言（0/1）能被 CPU 直接执行；汇编和高级语言都要先翻译。（25 级原题）"},{"cat":"基础","q":"内存中每个基本存储单位被赋予的唯一序号，称为什么？","opts":["地址","字节","容量","编号"],"a":0,"why":"这个唯一序号就是地址——它也是指针概念的地基。（25 级原题）"},{"cat":"基础","q":"下列对操作系统功能的描述，最完整的是？","opts":["控制和管理计算机系统的各种硬件和软件资源","负责外设与主机之间的信息交换","负责诊断机器的故障","把源程序编译成目标程序"],"a":0,"why":"其余三项都太窄或根本不属于 OS（编译是编译程序的活）。（21、25 级都考过）"},{"cat":"基础","q":"以下哪个设备属于输出设备？","opts":["打印机","扫描仪","键盘","鼠标"],"a":0,"why":"打印机输出结果；扫描仪/键盘/鼠标都是输入设备。（21 级原题）"},{"cat":"基础","q":"-1 用 8 位二进制表示的补码是什么？","opts":["1111 1111","1000 0001","1111 1110","0000 0001"],"a":0,"why":"原码 1000 0001 → 反码 1111 1110（符号位不动、其余取反）→ 补码 = 反码 + 1 = 1111 1111。（22 级考原码反码补码）"},{"cat":"基础","q":"计算机内部对一切信息的存取、处理和传送，采用什么形式？","opts":["二进制","十六进制","ASCII 码","字节码"],"a":0,"why":"内部一律二进制；十六进制只是给人看的简写，ASCII 码是字符的编码方式。（24 级原题）"},{"cat":"基础","q":"TCP/IP 模型自下而上（或者说包含）哪四层？","opts":["应用层、传输层、网络层、链路层","应用层、会话层、传输层、网络层","物理层、数据链路层、网络层、传输层","表示层、会话层、应用层、传输层"],"a":0,"why":"TCP/IP 四层：应用层（HTTP/SMTP/FTP）、传输层（TCP/UDP）、网络层（IP）、链路层。（24 级 10 分简答）"},{"cat":"基础","q":"某里程表总是从 8 跳到 0、跳过数字 9（每一位都如此）。当它显示 338 时，实际走过多少公里？","opts":["278","338","270","306"],"a":0,"why":"跳过 9 等价于九进制：3×9² + 3×9 + 8 = 243 + 27 + 8 = 278。（21 级原题，已实测）"},{"cat":"基础","q":"显卡（GPU + 显存）属于计算机五大部件中的哪些？","opts":["控制器、运算器、存储器","只有运算器","只有存储器","输入设备和输出设备"],"a":0,"why":"拿显卡和 CPU 类比：GPU 相当于运算器/控制器，显存相当于存储器。（21 级原题）"},{"cat":"基础","q":"计算机中所有信息都只用哪两个数字表示？","opts":["0 和 1","1 和 2","0 和 2","1 和 10"],"a":0,"why":"二进制只由 0 和 1 组成。（22 级原题）"},{"cat":"基础","q":"用 C 语言编写的程序，需要用什么程序翻译后计算机才能识别？","opts":["编译","汇编","解释","连接"],"a":0,"why":"C 是编译型语言：源程序 →（编译）→ 目标程序 →（连接）→ 可执行文件。（22 级原题）"},{"cat":"基础","q":"HTML 的中文意思是什么？","opts":["超文本标记语言","万维网","Web 浏览器","统一资源定位器"],"a":0,"why":"HTML = HyperText Markup Language 超文本标记语言；万维网是 WWW，统一资源定位器是 URL。（22 级原题）"},{"cat":"概念","q":"下面哪种数组创建写法是【错误】的？","opts":["int n = 5; int arr[n] = {0};","int a[5] = {0};","int b[] = {1,2,3};","char s[10];"],"a":0,"why":"老式 C 不支持变长数组：数组大小必须是常量，n 是变量所以非法。（25 级真题）"},{"cat":"概念","q":"下面哪个【不是】C 语言的内置数据类型？","opts":["struct Stu","char","double","short"],"a":0,"why":"struct / enum / union 都是用户自定义类型；char、double、short 才是编译器自带的内置类型。（25 级真题）"},{"cat":"概念","q":"关于指针，下列说法正确的是？","opts":["指针变量里存放的是地址","指针就是普通的 int 变量","指针的大小一定是 4 字节","指针变量不能被赋值"],"a":0,"why":"指针是专门存地址的变量；64 位系统上是 8 字节，所以【一定 4 字节】错。（25 级真题）"},{"cat":"概念","q":"关于实参和形参，下列说法【错误】的是？","opts":["传值调用时改变形参会影响实参","形参是实参的一份拷贝","传值调用时改变形参不会影响实参","形参只在函数被调用时才分配内存"],"a":0,"why":"传值调用改的是拷贝，动不了实参——选项说反了。（25 级真题）"},{"cat":"概念","q":"下面哪个是【指针数组】？","opts":["int *arr[10];","int (*arr)[10];","int **arr;","int arr[10];"],"a":0,"why":"[] 优先级高于 *，所以 int *arr[10] 是【装了 10 个指针的数组】；int (*arr)[10] 才是数组指针。（25 级真题）"},{"cat":"概念","q":"C 语言的预处理命令都以 # 开头。这句话对吗？","opts":["对","错"],"a":0,"why":"#include、#define 都以 # 开头，而且必须写在行首（前面只允许空白）。（25 级判断题）"},{"cat":"概念","q":"全局变量不可以和局部变量同名。这句话对吗？","opts":["错","对"],"a":0,"why":"可以同名！函数内会【遮蔽】全局，用的是就近的局部变量。（25 级判断题原题）"},{"cat":"概念","q":"全局 int x = 5；某函数里又写 int x = 3; 然后调用另一个函数把全局的 x 加 1。在 main 里打印这个函数内的 x，输出是？","opts":["3","5","6","11"],"a":0,"why":"函数内先找局部变量 x=3，全局怎么变都不影响它。这是 21、22 级考过的同一道题。"},{"cat":"概念","q":"关于函数，下列说法正确的是？","opts":["C 语言不能嵌套定义函数，但可以嵌套调用","C 语言既能嵌套定义也能嵌套调用","C 语言能嵌套定义但不能嵌套调用","两者都不行"],"a":0,"why":"函数里不能再定义函数（不能嵌套定义）；但 A 调 B、B 调 A 的嵌套调用是允许的。（24 级真题）"},{"cat":"概念","q":"下面哪段结构体定义是【错误】的？","opts":["student { char name[20]; int age; };","struct student { char name[20]; int age; };","typedef struct student { char name[20]; } Student;","struct { char name[20]; } stu1, stu2;"],"a":0,"why":"定义结构体必须有 struct 关键字（或者用 typedef）。少了它就不合法。（24 级多选题改编）"},{"cat":"概念","q":"字符串 \"hello\" 在内存中需要几个字符格子？","opts":["6","5","4","7"],"a":0,"why":"5 个字符 + 结尾的 '\\0' = 6 格。结尾符是字符串的哨兵。"},{"cat":"概念","q":"int a[5]; 的合法下标范围是？","opts":["0 到 4","1 到 5","0 到 5","1 到 4"],"a":0,"why":"C 的数组下标从 0 开始，大小 5 的数组合法下标是 0~4；a[5] 就越界了。"},{"cat":"概念","q":"printf(\"%d\", 5 / 2); 会输出什么？","opts":["2","2.5","3","0"],"a":0,"why":"两个 int 相除是整数除法，小数部分被砍掉 → 2。想要小数要写 5 / 2.0。"},{"cat":"概念","q":"用 scanf 读入一个 double 变量，格式符应该写什么？","opts":["%lf","%f","%d","%ld"],"a":0,"why":"读 double 必须用 %lf；打印时不需要 l，用 %f 或 %.2f。"},{"cat":"概念","q":"自定义函数里改变了形参的值，主调函数里的实参会跟着变吗？","opts":["不会（值传递）","会","只有 int 类型会","取决于变量名"],"a":0,"why":"形参是实参的临时拷贝，改它动不了原件；要改原件必须传地址（指针）。"},{"cat":"读程序","code":"int a[5] = {6, 7, 8, 9, 10};\nint *p = a;\n*(p + 3) += 3;\nprintf(\"%d,%d\\n\", *p, *(p + 3));","q":"输出是什么？","opts":["6,12","9,12","6,9","12,12"],"a":0,"why":"*(p+3) 就是 a[3]（9），+=3 后变 12；*p 还是 a[0]=6。只改那一格，指针没动。（实测）"},{"cat":"读程序","code":"int a[4] = {1, 2, 3, 4};\nint *p = a;\np = p + 2;\nprintf(\"%d %d\\n\", *p, *(p - 1));","q":"输出是什么？","opts":["3 2","2 3","3 4","1 3"],"a":0,"why":"p 移到 a[2] → *p=3；*(p-1) 往回一格 = a[1] = 2。注意 p = p+2 改的是指针本身。（实测）"},{"cat":"读程序","code":"int x[] = {10, 20, 30};\nint *p = x;\nprintf(\"%d \", *p++);\nprintf(\"%d \", *p);\nprintf(\"%d \", ++*p);\nprintf(\"%d\\n\", *p);","q":"输出是什么？","opts":["10 20 21 21","10 20 20 21","11 20 21 21","10 21 21 21"],"a":0,"why":"*p++ 先取旧值 10 再移指针；此时 *p 已是 20；++*p 把 20 加成 21（交新值）；最后 *p 还是 21。（实测）"},{"cat":"读程序","code":"int a = 5;\nint *p = &a;\nprintf(\"%d \", (*p)++);\nprintf(\"%d \", a);\nprintf(\"%d\\n\", ++*p);","q":"输出是什么？","opts":["5 6 7","6 6 7","5 5 7","5 6 6"],"a":0,"why":"(*p)++ 后置：先交旧值 5，再把 a 加到 6；打印 a=6；++*p 前缀先加到 7 再交。（实测）"},{"cat":"读程序","code":"void f(int *p) { *p = *p + 10; }\nint main() {\n    int a = 1;\n    int *q = &a;\n    f(q);\n    printf(\"%d\\n\", a);\n}","q":"输出是什么？","opts":["11","1","10","12"],"a":0,"why":"传的是地址，函数里 *p 改的就是原件 → 1+10=11。（实测）"},{"cat":"读程序","code":"void swap(int *p, int *q) { int t = *p; *p = *q; *q = t; }\nint main() {\n    int x = 3, y = 8;\n    swap(&x, &y);\n    printf(\"%d %d\\n\", x, y);\n}","q":"输出是什么？","opts":["8 3","3 8","3 3","8 8"],"a":0,"why":"传址 swap，直接换 x、y 本体。（实测）"},{"cat":"读程序","code":"void f(int x) { x = 99; }\nint main() {\n    int a = 1;\n    f(a);\n    printf(\"%d\\n\", a);\n}","q":"输出是什么？","opts":["1","99","0","100"],"a":0,"why":"值传递：形参 x 只是拷贝，改成 99 动不了 a。（实测；编译器还会警告改了没用）"},{"cat":"读程序","code":"int a[5] = {1, 2, 3, 4, 5};\nint *p = a + 1;\nprintf(\"%d %d\\n\", *p, p[2]);","q":"输出是什么？","opts":["2 4","1 3","2 3","3 4"],"a":0,"why":"p = a+1 指向 a[1] → *p=2；p[2] = *(p+2) = a[3] = 4。（实测）"},{"cat":"读程序","code":"int a[5] = {1, 2, 3, 4, 5};\nint *p = a, sum = 0;\nfor (int i = 0; i < 5; i++)\n    sum += *(p + i);\nprintf(\"%d\\n\", sum);","q":"输出是什么？","opts":["15","10","5","20"],"a":0,"why":"*(p+i) 依次取 a[0]~a[4]，1+2+3+4+5=15。*(p+i) 与 p[i]、a[i] 完全等价。（实测）"},{"cat":"读程序","code":"int x = 1, y = 2, z = 3;\nint *arr[3] = {&x, &y, &z};\nprintf(\"%d %d %d\\n\", *arr[0], *arr[1], *arr[2]);","q":"输出是什么？","opts":["1 2 3","1 1 1","3 2 1","0 0 0"],"a":0,"why":"arr 是指针数组，arr[i] 存的是地址，*arr[i] 顺地址取值。（实测）"},{"cat":"读程序","code":"int a = 5;\nint b = a++;\nint c = ++a;\nprintf(\"%d %d %d\\n\", a, b, c);","q":"输出是什么？","opts":["7 5 7","7 6 7","6 5 7","7 5 6"],"a":0,"why":"b = a++ 后置：b 拿旧的 5，a 变 6；c = ++a 前置：a 先加到 7，c 拿 7。（实测）"},{"cat":"读程序","code":"int s = 0;\nfor (int i = 0; i < 4; ++i)\n    s += i;\nprintf(\"%d\\n\", s);","q":"输出是什么？","opts":["6","3","10","4"],"a":0,"why":"for 的步进里 ++i 和 i++ 效果一样，累加 0+1+2+3 = 6。（实测）"},{"cat":"读程序","code":"int i = 0, n = 0;\nwhile (i++ < 3)\n    n++;\nprintf(\"%d %d\\n\", i, n);","q":"输出是什么？","opts":["4 3","3 3","4 4","3 4"],"a":0,"why":"i++ < 3 先比较后自增：i=0、1、2 时成立（n 加 3 次）；i=3 时比较为假但 i 已经变成 4。（实测）"},{"cat":"读程序","code":"int s = 0;\nfor (int i = 1; i <= 3; i++)\n    s += i++;\nprintf(\"%d\\n\", s);","q":"输出是什么？","opts":["4","3","6","9"],"a":0,"why":"循环体里 s += i++ 先用 i 再加：i=1 → s=1，i 变 2、for 再 +1 变 3；i=3 → s=1+3=4，i 变 4 再 +1=5，5<=3 假，结束。（实测）"},{"cat":"读程序","code":"int s = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i == 3) continue;\n    if (i == 5) break;\n    s += i;\n}\nprintf(\"%d\\n\", s);","q":"输出是什么？","opts":["7","9","6","12"],"a":0,"why":"i=1 s=1；i=2 s=3；i=3 continue 跳过；i=4 s=7；i=5 break 提前退出。（实测）"},{"cat":"读程序","code":"int c = 0;\nfor (int i = 0; i < 3; i++)\n    for (int j = 0; j < 2; j++)\n        c++;\nprintf(\"%d\\n\", c);","q":"输出是什么？","opts":["6","5","9","8"],"a":0,"why":"外层 3 次 × 内层 2 次 = 6。（实测）"},{"cat":"读程序","code":"int x = 9, c = 0;\nwhile (x > 0) {\n    x = x - 3;\n    c++;\n}\nprintf(\"%d %d\\n\", x, c);","q":"输出是什么？","opts":["0 3","3 0","-3 3","0 4"],"a":0,"why":"x：9→6→3→0，此时 x>0 为假，循环执行了 3 次。（实测）"},{"cat":"读程序","code":"int i, j;\nfor (i = 0, j = 5; i < j; i++, j--)\n    ;\nprintf(\"%d %d\\n\", i, j);","q":"输出是什么？","opts":["3 2","2 3","3 3","2 2"],"a":0,"why":"逗号表达式让 i 每次 +1、j 每次 -1：(0,5)→(1,4)→(2,3)→(3,2)，此时 3<2 为假，停。（实测）"},{"cat":"读程序","code":"int c = 0;\nfor (int i = 0; i < 3; i++) {\n    for (int j = 0; j < 5; j++) {\n        if (j == 2) break;\n        c++;\n    }\n}\nprintf(\"%d\\n\", c);","q":"输出是什么？","opts":["6","3","15","9"],"a":0,"why":"break 只跳内层。每轮内层只执行 j=0、1 两次，外层 3 轮 → 6。（实测）"},{"cat":"读程序","code":"int p = 1;\nfor (int i = 1; i <= 5; i++)\n    p *= i;\nprintf(\"%d\\n\", p);","q":"输出是什么？","opts":["120","24","100","720"],"a":0,"why":"5! = 1×2×3×4×5 = 120。累乘锅初始值必须是 1。（实测）"},{"cat":"读程序","code":"int a[5] = {3, 1, 4, 1, 5};\nint max = a[0];\nfor (int i = 1; i < 5; i++)\n    if (a[i] > max) max = a[i];\nprintf(\"%d\\n\", max);","q":"输出是什么？","opts":["5","4","3","1"],"a":0,"why":"打擂台法：擂主从 a[0] 开始，遇到更大的就换 → 5。"},{"cat":"读程序","code":"#include <string.h>\nchar s[] = \"abc\";\nprintf(\"%d\", (int)strlen(s));","q":"输出是什么？","opts":["3","4","2","0"],"a":0,"why":"strlen 算的是字符个数，不含结尾的 '\\0' → 3。sizeof(s) 才是 4。"},{"cat":"读程序","code":"int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\nprintf(\"%d\", m[1][2]);","q":"输出是什么？","opts":["6","5","3","4"],"a":0,"why":"行下标 1、列下标 2 → 第 2 行第 3 个 = 6。二维数组是【行×列】，都从 0 开始。"},{"cat":"读程序","code":"int f(int n) { return n * 2; }\nint main() { printf(\"%d\\n\", f(3) + 1); }","q":"输出是什么？","opts":["7","6","4","8"],"a":0,"why":"f(3) 返回 6，再 +1 = 7。"},{"cat":"读程序","code":"char ch = 'B';\nprintf(\"%c %d\\n\", ch + 32, ch);","q":"输出是什么？","opts":["b 66","B 66","b 98","B 98"],"a":0,"why":"'B' = 66，大写 +32 变小写 'b'；ch 本身没变，仍是 66。"}];</script>
+<script>
+(function(){
+  var ALL = window.ALL || [];
+  for (var i = 0; i < ALL.length; i++) ALL[i].id = i;
+
+  var LS = 'cquiz_wrong_v1';
+  var cat = '全部', qs = [], idx = 0, right = 0, wrong = 0, missed = [], answered = false;
+
+  function $(id){ return document.getElementById(id); }
+  function loadWrong(){ try { return JSON.parse(localStorage.getItem(LS) || '[]'); } catch (e) { return []; } }
+  function saveWrong(a){ try { localStorage.setItem(LS, JSON.stringify(a)); } catch (e) {} }
+  function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function show(sec){ var all = ['scr-start','scr-quiz','scr-end']; for (var i = 0; i < all.length; i++) $(all[i]).hidden = (all[i] !== sec); }
+
+  function renderCats(){
+    var cats = ['全部'];
+    for (var i = 0; i < ALL.length; i++) if (cats.indexOf(ALL[i].cat) < 0) cats.push(ALL[i].cat);
+    var box = $('cats'); box.innerHTML = '';
+    cats.forEach(function(c){
+      var n = (c === '全部') ? ALL.length : ALL.filter(function(q){ return q.cat === c; }).length;
+      var b = document.createElement('button');
+      b.className = 'cat' + (c === cat ? ' on' : '');
+      b.textContent = c + '（' + n + '）';
+      b.onclick = function(){ cat = c; renderCats(); };
+      box.appendChild(b);
+    });
+    $('wcount').textContent = loadWrong().length;
+  }
+
+  function start(list){
+    qs = shuffle(list.slice());
+    idx = 0; right = 0; wrong = 0; missed = [];
+    show('scr-quiz');
+    render();
+  }
+
+  function render(){
+    answered = false;
+    var q = qs[idx];
+    $('prog').textContent = '第 ' + (idx + 1) + ' / ' + qs.length + ' 题　·　' + q.cat;
+    $('sc').textContent = '✓ ' + right + '　✗ ' + wrong;
+    $('qtext').textContent = q.q;
+    var pre = $('qcode');
+    if (q.code) { pre.hidden = false; pre.textContent = q.code; } else { pre.hidden = true; }
+    $('why').hidden = true;
+    $('btn-next').hidden = true;
+
+    var opts = q.opts.map(function(t, i){ return { t: t, ok: (i === q.a) }; });
+    shuffle(opts);
+    var box = $('opts'); box.innerHTML = '';
+    opts.forEach(function(o){
+      var b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = o.t;
+      b.onclick = function(){ pick(o.ok, this, box, opts, q); };
+      box.appendChild(b);
+    });
+  }
+
+  function pick(ok, btn, box, opts, q){
+    if (answered) return;
+    answered = true;
+    var kids = box.children;
+    for (var i = 0; i < kids.length; i++){
+      kids[i].disabled = true;
+      if (opts[i].ok) kids[i].className = 'opt ok';
+    }
+    if (!ok) btn.className = 'opt no';
+
+    var w = loadWrong();
+    if (ok){
+      right++;
+      w = w.filter(function(x){ return x !== q.id; });
+    } else {
+      wrong++; missed.push(q);
+      if (w.indexOf(q.id) < 0) w.push(q.id);
+    }
+    saveWrong(w);
+    $('wcount').textContent = w.length;
+    $('sc').textContent = '✓ ' + right + '　✗ ' + wrong;
+
+    var why = $('why');
+    why.hidden = false;
+    why.textContent = (ok ? '✅ 答对了！' : '❌ 答错了。') + ' ' + q.why;
+    $('btn-next').hidden = false;
+    $('btn-next').textContent = (idx === qs.length - 1) ? '看结果 →' : '下一题 →';
+  }
+
+  function finish(){
+    show('scr-end');
+    var total = qs.length;
+    var rate = total ? Math.round(right * 100 / total) : 0;
+    $('result').textContent = '答对 ' + right + ' / ' + total + '（正确率 ' + rate + '%）';
+    var box = $('misl'); box.innerHTML = '';
+    if (!missed.length){
+      box.innerHTML = '<div class="dim">这一轮没有错题 🎉</div>';
+      return;
+    }
+    var h = document.createElement('h3');
+    h.textContent = '这一轮错题（' + missed.length + ' 道）';
+    h.style.marginTop = '14px';
+    box.appendChild(h);
+    missed.forEach(function(q){
+      var d = document.createElement('div');
+      d.className = 'mi';
+      d.textContent = '【' + q.cat + '】' + q.q + '　→ 正确答案：' + q.opts[q.a];
+      box.appendChild(d);
+    });
+  }
+
+  $('btn-go').onclick = function(){
+    var list = (cat === '全部') ? ALL : ALL.filter(function(q){ return q.cat === cat; });
+    start(list);
+  };
+  $('btn-wrong').onclick = function(){
+    var w = loadWrong();
+    var list = ALL.filter(function(q){ return w.indexOf(q.id) >= 0; });
+    if (!list.length) { alert('错题本是空的——先做一轮吧'); return; }
+    start(list);
+  };
+  $('btn-redo').onclick = function(){ $('btn-wrong').onclick(); };
+  $('btn-again').onclick = function(){ show('scr-start'); renderCats(); };
+  $('btn-clear').onclick = function(){
+    if (confirm('确定清空错题记录？')) { saveWrong([]); renderCats(); }
+  };
+  $('btn-next').onclick = function(){
+    idx++;
+    if (idx >= qs.length) finish(); else render();
+  };
+
+  renderCats();
+  show('scr-start');
+})();
+</script></body></html>

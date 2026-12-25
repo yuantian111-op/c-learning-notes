@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
+<title>🎯 我今年的靶子 · 盲点清零</title><style>
+:root{--bg:#12141a;--card:#1b1e26;--line:#2a2f3b;--fg:#e6e8ee;--dim:#98a0b3;--accent:#ffd479;--blue:#8ec7ff;--red:#ff8f8f;--green:#8fe6a0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 12px 70px}
+header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,#12141a 72%,rgba(18,20,26,.9));padding:10px 0 6px;border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0 0 2px}.sub{color:var(--dim);font-size:12px;margin:0 0 7px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{font-size:12px;padding:4px 9px;border-radius:999px;background:#232833;color:var(--blue);text-decoration:none}
+h2{font-size:16px;margin:24px 0 8px;padding-left:9px;border-left:4px solid var(--accent);color:var(--accent)}
+h3{font-size:14.5px;margin:15px 0 5px;color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+pre{background:#0c0e13;border:1px solid #232833;border-radius:8px;padding:9px 10px;overflow-x:auto;font:13px/1.62 ui-monospace,Consolas,"Courier New",monospace;color:#d6e6ff;margin:6px 0}
+code{background:#0c0e13;color:var(--accent);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+pre code{background:none;color:inherit;padding:0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:7px 0;overflow:hidden}
+summary{padding:9px 12px;cursor:pointer;font-weight:600;font-size:14.5px;color:#ffdf9a;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"\25B8 ";color:var(--dim)}details[open]>summary:before{content:"\25BE "}
+.body{padding:2px 12px 11px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#232833;color:var(--blue)}
+.warn{color:var(--red)}.ok{color:var(--green)}.dim{color:var(--dim)}
+ul,ol{padding-left:20px;margin:6px 0}li{margin:3px 0}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+footer{color:var(--dim);font-size:12px;margin-top:26px;text-align:center}
+</style></head><body>
+<header><h1>🎯 我今年的靶子 · 盲点清零</h1>
+<p class="sub">只考 C · 难度≈25 级 · 只剩 8 天</p>
+<nav><a href="#sec0">一、你的靶子：25 级画像（今年最像它）</a><a href="#sec1">二、必修（25 级直接相关，必须拿下）</a><a href="#sec2">三、选做（25 级没考，但往年出现过，有余力再碰）</a><a href="#sec3">四、明确放弃（别再分心）</a><a href="#sec4">五、8 天清零计划（10/14 晚 ~ 10/22 考试）</a><a href="#sec5">六、每天的 60 分钟模板</a><a href="#sec6">七、你的得分优先级（背下来）</a></nav></header>
+<h2>我今年的靶子 · 盲点清零计划</h2>
+<blockquote><b>已确认：只考 C 语言，难度与 25 级相当。</b> 依据：21、22、24 级真题原文 + 25 级真题（全部读过）。</blockquote>
+<h2 id="sec0">一、你的靶子：25 级画像（今年最像它）</h2>
+<table><tr><th>部分</th><th>题量</th><th>分值</th><th>考什么</th></tr><tr><td>计算机基础</td><td>5 选择</td><td>5</td><td>进制转换、bit、机器语言、地址、操作系统</td></tr><tr><td>C 选择</td><td>8</td><td>8</td><td>数组创建、内置类型、指针概念、实参形参、<b>读程序 ×3</b>、指针数组</td></tr><tr><td>判断</td><td>2</td><td>2</td><td>预处理 <code>#</code>、全局/局部同名</td></tr><tr><td>填空</td><td>5</td><td>5</td><td>截图没拍到，<b>大概率是「写输出结果」</b></td></tr></table>
+<blockquote><b>结论：你的分几乎全在「概念 + 读程序」上</b>，比 24 级（140 分、含 Java 40 + 算法 30）轻得多。 所以 24 级的位运算 12 分、TCP/IP 10 分、Java 40 分——<b>多数不是你的靶子</b>。</blockquote>
+<h2 id="sec1">二、必修（25 级直接相关，必须拿下）</h2>
+<table><tr><th>#</th><th>项目</th><th>为什么必考</th><th>我的状态</th></tr><tr><td><b>1</b></td><td><b>概念选择清单</b>：数组创建、内置类型、指针概念、形参实参、指针数组、预处理 <code>#</code></td><td>25 级 C 选择 8 分的主体</td><td>🟡 都学过，缺<b>刷题固化</b></td></tr><tr><td><b>2</b></td><td><b>读程序</b>（指针运算、<code>++</code>、循环推演、数组）</td><td>25 级占了 3 道选择，填空大概率也是</td><td>✅ 专项①已 <b>10/10 全对</b></td></tr><tr><td><b>3</b></td><td><b>全局 / 局部同名遮蔽</b></td><td><b>判断题原题</b>（21、22 级都考过：全局 x=5 + 局部 x=3，函数里 x++ → 输出 3）</td><td>🟡 半熟</td></tr><tr><td><b>4</b></td><td><b>计算机基础 5 分</b></td><td>送分题，必须全对（进制/bit/机器语言/地址/OS）</td><td>✅ 9 月学过，扫一遍即可</td></tr><tr><td><b>5</b></td><td><b>sizeof / strlen / 常见库函数</b></td><td>25 级填空可能考；22、24 级都考过</td><td>🟡 半熟</td></tr></table>
+<h2 id="sec2">三、选做（25 级没考，但往年出现过，有余力再碰）</h2>
+<table><tr><th>项目</th><th>出现在</th><th>建议</th></tr><tr><td><b>位运算</b> <code>&amp;</code>、`</td><td><code>、</code>^<code>、</code>&lt;&lt;<code>、</code>&gt;&gt;`</td><td>21、22、24（<b>24 级 12 分</b>）</td><td>一天能学会，<b>性价比最高的兜底项</b></td></tr><tr><td>字符串转义 <code>\100</code>、<code>\0</code></td><td>22 级</td><td>30 分钟能懂</td></tr><tr><td>二级指针、<code>char **</code></td><td>21、22 级</td><td>20 分钟能懂</td></tr><tr><td><code>memset</code></td><td>24 级</td><td>一句话的事</td></tr><tr><td>结构体三种定义写法</td><td>24 级多选</td><td>你已会基础，补 typedef 即可</td></tr><tr><td>计算机组成细节 / 原码反码补码 / TCP-IP</td><td>21、22、24</td><td><b>优先级最低</b>（25 级没考）</td></tr></table>
+<h2 id="sec3">四、明确放弃（别再分心）</h2>
+<table><tr><th>项目</th><th>为什么放弃</th></tr><tr><td>Java</td><td><b>只考 C，不涉及</b></td></tr><tr><td>归并排序、二分查找、完全背包、陡峭数组、组合数学</td><td>22/24 级的高难算法题，25 级没有；投入产出比极低</td></tr></table>
+<h2 id="sec4">五、8 天清零计划（10/14 晚 ~ 10/22 考试）</h2>
+<blockquote>今天 <b>10/14（周三）</b>。完整学习日：<b>10/15 ~ 10/21 共 7 天</b>。 原则：<b>先把必修 5 项刷熟，再拿位运算兜底</b>。</blockquote>
+<table><tr><th>日期</th><th>星期</th><th>主题</th><th>目标</th></tr><tr><td><b>10/14</b></td><td>三（今晚）</td><td><b>必修① 概念选择专项</b></td><td>30 道概念选择（数组创建/内置类型/指针/形参实参/指针数组/预处理），刷到条件反射</td></tr><tr><td><b>10/15</b></td><td>四</td><td><b>必修③④ 作用域 + 计算机基础</b></td><td>全局局部遮蔽练 5 题；计算机基础 5 分（进制/bit/机器语言/地址/OS）过一遍</td></tr><tr><td><b>10/16</b></td><td>五</td><td><b>必修⑤ 库函数与 sizeof/strlen</b></td><td>sizeof vs strlen、数组名与指针的区别、常见库函数</td></tr><tr><td><b>10/17</b></td><td>六</td><td><b>选做① 位运算</b>（兜底）</td><td><code>&amp;</code> `</td><td><code> </code>^<code> </code>&lt;&lt;<code> </code>&gt;&gt;<code>、</code>1&lt;&lt;n`、判奇偶、求二进制 1 的个数</td></tr><tr><td><b>10/18</b></td><td>日</td><td><b>模拟一：25 级全卷限时 60 min</b></td><td>最接近真题的一次；做完逐题精讲</td></tr><tr><td><b>10/19</b></td><td>一</td><td><b>真题实战：21/22 级的概念题 + 读程序</b>（跳过算法大题）</td><td>扩大题型面，见新问法</td></tr><tr><td><b>10/20</b></td><td>二</td><td><b>模拟二 + 错题本二刷</b></td><td>第二遍手感</td></tr><tr><td><b>10/21</b></td><td>三</td><td><b>收口</b></td><td>错题本三刷、格式符表、5 条自检、早睡</td></tr><tr><td><b>10/22</b></td><td>四</td><td><b>考试</b></td><td>早上 10 分钟速览</td></tr></table>
+<h2 id="sec5">六、每天的 60 分钟模板</h2>
+<ol><li><b>10 min</b> 复习昨天错的（错题本）</li><li><b>40 min</b> 当天主题（我出题 + 讲）</li><li><b>10 min</b> 把新错补进错题本 + 念 5 条自检</li></ol>
+<h2 id="sec6">七、你的得分优先级（背下来）</h2>
+<blockquote><b>概念选择（8）≈ 读程序（3 + 填空 5）&gt; 计算机基础（5）&gt; 判断（2）</b> 也就是：<b>概念 + 读程序 = 你 80% 的分</b>。这两块你已经练起来了，接下来是「刷熟 + 不出格式错」。</blockquote>
+<footer>指针复习 · 生成于 2026/10/14 13:05:40</footer></body></html>

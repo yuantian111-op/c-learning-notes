@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
+<title>🎯 读程序专项② · 自增与循环</title><style>
+:root{--bg:#12141a;--card:#1b1e26;--line:#2a2f3b;--fg:#e6e8ee;--dim:#98a0b3;--accent:#ffd479;--blue:#8ec7ff;--red:#ff8f8f;--green:#8fe6a0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 12px 70px}
+header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,#12141a 72%,rgba(18,20,26,.9));padding:10px 0 6px;border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0 0 2px}.sub{color:var(--dim);font-size:12px;margin:0 0 7px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{font-size:12px;padding:4px 9px;border-radius:999px;background:#232833;color:var(--blue);text-decoration:none}
+h2{font-size:16px;margin:24px 0 8px;padding-left:9px;border-left:4px solid var(--accent);color:var(--accent)}
+h3{font-size:14.5px;margin:15px 0 5px;color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+pre{background:#0c0e13;border:1px solid #232833;border-radius:8px;padding:9px 10px;overflow-x:auto;font:13px/1.62 ui-monospace,Consolas,"Courier New",monospace;color:#d6e6ff;margin:6px 0}
+code{background:#0c0e13;color:var(--accent);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+pre code{background:none;color:inherit;padding:0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:7px 0;overflow:hidden}
+summary{padding:9px 12px;cursor:pointer;font-weight:600;font-size:14.5px;color:#ffdf9a;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"\25B8 ";color:var(--dim)}details[open]>summary:before{content:"\25BE "}
+.body{padding:2px 12px 11px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#232833;color:var(--blue)}
+.warn{color:var(--red)}.ok{color:var(--green)}.dim{color:var(--dim)}
+ul,ol{padding-left:20px;margin:6px 0}li{margin:3px 0}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+footer{color:var(--dim);font-size:12px;margin-top:26px;text-align:center}
+</style></head><body>
+<header><h1>🎯 读程序专项② · 自增与循环</h1>
+<p class="sub">10 道 · 答案已实测 · 做完再看</p>
+<nav><a href="#sec0">做题提醒</a><a href="#sec1">✅ 答案与推演（做完再看）</a><a href="#sec2">做错了看这里</a></nav></header>
+<h2>读程序专项②：自增与循环（10 道）</h2>
+<blockquote><b>用法</b>：每题算出输出，<b>10 题全做完再看答案</b>（答案在最后，已折叠）。 全部题目已<b>实际编译运行</b>，答案是真输出。</blockquote>
+<h2 id="sec0">做题提醒</h2>
+<ul><li><code>++a</code>（前置）= <b>先加，再交货</b>；<code>a++</code>（后置）= <b>先交货，再加</b></li><li><code>i++ &lt; 3</code> 这种写法：<b>先用旧值比较，比较完才加</b></li><li><code>break</code> 跳<b>整个</b>循环；<code>continue</code> 只跳<b>本轮</b>；嵌套时 <code>break</code> <b>只跳内层</b></li><li>累加锅回 0，累乘锅回 1</li></ul>
+<hr>
+<h3>第 1 题（前置 vs 后置）</h3>
+<pre>int a = 5;
+int b = a++;
+int c = ++a;
+printf("%d %d %d\n", a, b, c);</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 2 题（for 的步进写 ++i）</h3>
+<pre>int s = 0;
+for (int i = 0; i &lt; 4; ++i)
+    s += i;
+printf("%d\n", s);</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 3 题（while 条件里的后置 ++）</h3>
+<pre>int i = 0, n = 0;
+while (i++ &lt; 3)
+    n++;
+printf("%d %d\n", i, n);</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 4 题（循环体里又 ++ 一次）</h3>
+<pre>int s = 0;
+for (int i = 1; i &lt;= 3; i++)
+    s += i++;
+printf("%d\n", s);</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 5 题（break 与 continue）</h3>
+<pre>int s = 0;
+for (int i = 1; i &lt;= 5; i++) {
+    if (i == 3) continue;
+    if (i == 5) break;
+    s += i;
+}
+printf("%d\n", s);</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 6 题（嵌套循环计数）</h3>
+<pre>int c = 0;
+for (int i = 0; i &lt; 3; i++)
+    for (int j = 0; j &lt; 2; j++)
+        c++;
+printf("%d\n", c);</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 7 题（while 递减）</h3>
+<pre>int x = 9, c = 0;
+while (x &gt; 0) {
+    x = x - 3;
+    c++;
+}
+printf("%d %d\n", x, c);</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 8 题（for 里的逗号表达式）</h3>
+<pre>int i, j;
+for (i = 0, j = 5; i &lt; j; i++, j--)
+    ;
+printf("%d %d\n", i, j);</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 9 题（内层 break 只跳内层）</h3>
+<pre>int c = 0;
+for (int i = 0; i &lt; 3; i++) {
+    for (int j = 0; j &lt; 5; j++) {
+        if (j == 2) break;
+        c++;
+    }
+}
+printf("%d\n", c);</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 10 题（累乘）</h3>
+<pre>int p = 1;
+for (int i = 1; i &lt;= 5; i++)
+    p *= i;
+printf("%d\n", p);</pre>
+<p><b>输出：</b> ____________________</p>
+<hr>
+<h2 id="sec1">✅ 答案与推演（做完再看）</h2>
+<details><summary>点这里展开 10 题答案</summary>
+<table><tr><th>题</th><th>输出</th><th>推演</th></tr><tr><td>1</td><td><b>7 5 7</b></td><td><code>b = a++</code> 后置：b 拿<b>旧的 5</b>，a 变 6；<code>c = ++a</code> 前置：a 先加到 <b>7</b>，c 拿 7。所以 a=7, b=5, c=7。</td></tr><tr><td>2</td><td><b>6</b></td><td>for 的<b>步进</b>里 <code>++i</code> 和 <code>i++</code> 效果完全一样（值都是 0,1,2,3）→ 0+1+2+3 = <b>6</b>。</td></tr><tr><td>3</td><td><b>4 3</b></td><td><code>i++ &lt; 3</code> 是<b>先比较、后自增</b>：i=0、1、2 时成立（n 加了 3 次）；i=3 时比较 3&lt;3 为假，但 <b>i 已经变成 4</b>。</td></tr><tr><td>4</td><td><b>4</b></td><td>循环体里 <code>s += i++</code> 先用 i 再加：i=1 → s=1，i 变 2，for 再 +1 变 3；i=3 → s=1+3=<b>4</b>，i 变 4→5，5&lt;=3 假，结束。</td></tr><tr><td>5</td><td><b>7</b></td><td>i=1 s=1；i=2 s=3；<b>i=3 continue（跳过）</b>；i=4 s=7；<b>i=5 break</b>（提前退出）。</td></tr><tr><td>6</td><td><b>6</b></td><td>外层 3 次 × 内层 2 次 = <b>6</b>。</td></tr><tr><td>7</td><td><b>0 3</b></td><td>x：9→6→3→<b>0</b>，此时 <code>x &gt; 0</code> 为假，循环共执行 <b>3</b> 次。</td></tr><tr><td>8</td><td><b>3 2</b></td><td>逗号表达式让 i 每次 +1、j 每次 -1：(0,5)→(1,4)→(2,3)→<b>(3,2)</b>，此时 3&lt;2 为假，停。</td></tr><tr><td>9</td><td><b>6</b></td><td><b>break 只跳出内层</b>。每轮内层只执行 j=0、1 两次（j=2 就 break），外层 3 轮 → 3×2 = <b>6</b>。</td></tr><tr><td>10</td><td><b>120</b></td><td>5! = 1×2×3×4×5 = <b>120</b>。累乘锅初始值必须是 1。</td></tr></table>
+</details>
+<hr>
+<h2 id="sec2">做错了看这里</h2>
+<table><tr><th>错哪题</th><th>回看</th></tr><tr><td>1、3、4</td><td>前置/后置 <code>++</code>（专项①第 3、4 题同源）</td></tr><tr><td>5、9</td><td><code>break</code> 与 <code>continue</code> 的区别</td></tr><tr><td>6、7、8、10</td><td>循环推演的耐心：把每一轮的值写出来</td></tr></table>
+<blockquote><b>错 0~1 题</b>：循环这块也过了，明天按日程做结构体收尾。 <b>错 2 题以上</b>：把「复习提纲」第五节（循环）重读一遍。</blockquote>
+<footer>指针复习 · 生成于 2026/10/9 19:26:07</footer></body></html>

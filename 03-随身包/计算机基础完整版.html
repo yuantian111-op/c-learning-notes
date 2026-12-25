@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
+<title>🖥️ 计算机基础 · 完整版</title><style>
+:root{--bg:#12141a;--card:#1b1e26;--line:#2a2f3b;--fg:#e6e8ee;--dim:#98a0b3;--accent:#ffd479;--blue:#8ec7ff;--red:#ff8f8f;--green:#8fe6a0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 12px 70px}
+header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,#12141a 72%,rgba(18,20,26,.9));padding:10px 0 6px;border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0 0 2px}.sub{color:var(--dim);font-size:12px;margin:0 0 7px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{font-size:12px;padding:4px 9px;border-radius:999px;background:#232833;color:var(--blue);text-decoration:none}
+h2{font-size:16px;margin:24px 0 8px;padding-left:9px;border-left:4px solid var(--accent);color:var(--accent)}
+h3{font-size:14.5px;margin:15px 0 5px;color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+pre{background:#0c0e13;border:1px solid #232833;border-radius:8px;padding:9px 10px;overflow-x:auto;font:13px/1.62 ui-monospace,Consolas,"Courier New",monospace;color:#d6e6ff;margin:6px 0}
+code{background:#0c0e13;color:var(--accent);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+pre code{background:none;color:inherit;padding:0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:7px 0;overflow:hidden}
+summary{padding:9px 12px;cursor:pointer;font-weight:600;font-size:14.5px;color:#ffdf9a;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"\25B8 ";color:var(--dim)}details[open]>summary:before{content:"\25BE "}
+.body{padding:2px 12px 11px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#232833;color:var(--blue)}
+.warn{color:var(--red)}.ok{color:var(--green)}.dim{color:var(--dim)}
+ul,ol{padding-left:20px;margin:6px 0}li{margin:3px 0}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+footer{color:var(--dim);font-size:12px;margin-top:26px;text-align:center}
+</style></head><body>
+<header><h1>🖥️ 计算机基础 · 完整版</h1>
+<p class="sub">13 个考点 · 20 道真题自测 · 四年证据</p>
+<nav><a href="#sec0">一、四年都考了哪些（真题证据）</a><a href="#sec1">二、13 个考点逐个精讲</a><a href="#sec2">三、必背极简表（考前 5 分钟看这个）</a><a href="#sec3">四、自测 20 题（都是真题或其同型）</a><a href="#sec4">五、答案</a></nav></header>
+<h2>计算机基础 · 完整复习包（13 个考点）</h2>
+<blockquote>之前我只按 25 级列了 5 点（进制/bit/机器语言/地址/OS）——<b>太少了</b>。 翻完 21、22、24 级后发现：这块实际是 <b>13 个考点</b>，24 级占了 <b>30 分</b>；25 级虽然只 5 分，但<b>范围一样广，只是题少</b>。 下面每一条都有真题出处，数字答案我都实测过。</blockquote>
+<h2 id="sec0">一、四年都考了哪些（真题证据）</h2>
+<table><tr><th>考点</th><th>21</th><th>22</th><th>24</th><th>25</th></tr><tr><td>进制转换</td><td>有</td><td>有</td><td>有</td><td>有</td></tr><tr><td>存储单位 / bit / byte</td><td>有</td><td>有</td><td>有</td><td>有</td></tr><tr><td>一切信息都是二进制</td><td>有</td><td>有</td><td>有</td><td>—</td></tr><tr><td>原码 / 反码 / 补码</td><td>有</td><td>有（详解）</td><td>—</td><td>—</td></tr><tr><td>硬件五大部件 / CPU</td><td>有</td><td>—</td><td>有</td><td>—</td></tr><tr><td>输入 / 输出设备分类</td><td>有</td><td>—</td><td>有</td><td>—</td></tr><tr><td>显卡算哪一部分</td><td>有</td><td>—</td><td>—</td><td>—</td></tr><tr><td>冯·诺依曼结构</td><td>有</td><td>—</td><td>—</td><td>—</td></tr><tr><td>操作系统功能</td><td>有</td><td>—</td><td>—</td><td>有</td></tr><tr><td>语言层次 / 编译</td><td>—</td><td>有</td><td>—</td><td>有</td></tr><tr><td>内存 · 地址 · RAM/ROM</td><td>有</td><td>—</td><td>有</td><td>有</td></tr><tr><td>网络（TCP-IP / HTML / 作用）</td><td>—</td><td>有</td><td>有</td><td>—</td></tr><tr><td>算法定义 / 流程图</td><td>—</td><td>—</td><td>有</td><td>—</td></tr></table>
+<h2 id="sec1">二、13 个考点逐个精讲</h2>
+<h3>考点 1：进制转换（四年都考，最稳的送分题）</h3>
+<p>三种基本功：</p>
+<table><tr><th>要做的</th><th>方法</th></tr><tr><td>任意进制 → 十进制</td><td><b>位权展开</b>：每位 × 进制的「位置次方」（最右是 0 次方）</td></tr><tr><td>十进制 → 二进制</td><td><b>除 2 取余，倒着排</b></td></tr><tr><td>二进制 ↔ 十六进制</td><td><b>4 位一组</b>（1010 → A，1111 → F）</td></tr></table>
+<p>十六进制字母：A=10 B=11 C=12 D=13 E=14 F=15</p>
+<p><b>真题 + 实测答案</b>：</p>
+<table><tr><th>题目</th><th>答案</th><th>出处</th></tr><tr><td>十六进制 2025 → 十进制</td><td><b>8229</b>（2×16³+0+2×16+5）</td><td>25 级</td></tr><tr><td>二进制 11111110 → 十进制</td><td><b>254</b></td><td>22 级</td></tr><tr><td>二进制 1011 → 十进制</td><td><b>11</b></td><td>21 级</td></tr><tr><td>FF（十六进制）</td><td><b>255</b></td><td>必背</td></tr><tr><td>1A / 1C / 20（十六进制）</td><td><b>26 / 28 / 32</b></td><td>必背</td></tr><tr><td><b>里程表跳过数字 9</b>：显示 338 时实际走过多少</td><td><b>278 公里</b>（跳过 9 = 九进制，3×9²+3×9+8）</td><td>21 级</td></tr></table>
+<blockquote>里程表那道题的「窍门」：计数器跳过 9，等价于<b>九进制</b>。看到「跳过某个数字」就往「进制」上想。</blockquote>
+<h3>考点 2：存储单位（必考计算题）</h3>
+<table><tr><th>单位</th><th>换算</th></tr><tr><td><b>bit（比特）</b></td><td>二进制位，<b>最小单位</b>（一个 0 或 1）</td></tr><tr><td>1 Byte（字节）</td><td><b>= 8 bit</b> ★ 最高频</td></tr><tr><td>1 KB</td><td>= 1024 B</td></tr><tr><td>1 MB</td><td>= 1024 KB</td></tr><tr><td>1 GB</td><td>= 1024 MB</td></tr></table>
+<p><b>真题</b>：内存容量 8 byte 等于多少 bit？→ <b>8 × 8 = 64 bit</b>（24 级，我实测确认）</p>
+<p><b>注意</b>：这里全是 <b>1024</b>（不是 1000）；bit 是最小单位，别和 Byte 混。</p>
+<h3>考点 3：计算机内部一切都是二进制</h3>
+<table><tr><th>说法</th><th>出处</th></tr><tr><td>计算机内部一切信息的<b>存取、处理、传送</b>形式 = <b>二进制</b></td><td>24 级</td></tr><tr><td>计算机中所有信息用 <b>0 和 1</b> 表示</td><td>22 级</td></tr><tr><td>字符 char 在内存中的存储形式 = <b>ASCII 码</b></td><td>21 级</td></tr></table>
+<p>顺带记住 ASCII 几个关键值：<code>'A'=65</code>、<code>'a'=97</code>、<code>'0'=48</code>，大写+32=小写。</p>
+<h3>考点 4：原码 / 反码 / 补码（22 级专门给了资料）</h3>
+<table><tr><th>类型</th><th>正数</th><th>负数</th></tr><tr><td><b>原码</b></td><td>本身</td><td>最高位符号位 1，其余是数值</td></tr><tr><td><b>反码</b></td><td>同原码</td><td>符号位不变，其余<b>逐位取反</b></td></tr><tr><td><b>补码</b></td><td>同原码</td><td>反码 <b>+ 1</b></td></tr></table>
+<p>以 8 位为例，-1：</p>
+<pre>原码：1000 0001
+反码：1111 1110   （符号位不动，其余取反）
+补码：1111 1111   （反码 +1）</pre>
+<p><b>两个必记结论</b>：</p>
+<ol><li><b>计算机里存的是补码</b>（不是原码）</li><li>用补码的原因：<b>把减法变成加法</b>（CPU 只需一个加法器），而且 <b>0 只有一种表示</b></li></ol>
+<h3>考点 5：硬件五大部件</h3>
+<blockquote><b>控制器、运算器、存储器、输入设备、输出设备</b>（冯·诺依曼提出）</blockquote>
+<table><tr><th>组合</th><th>等于</th></tr><tr><td>CPU</td><td><b>控制器 + 运算器</b></td></tr><tr><td>存储器</td><td><b>内存 + 硬盘</b></td></tr><tr><td>主板</td><td>总线 / 输入输出系统</td></tr></table>
+<h3>考点 6：输入 / 输出设备怎么分</h3>
+<table><tr><th>类别</th><th>举例</th></tr><tr><td><b>输入设备</b></td><td>键盘、鼠标、扫描仪、话筒、摄像头、读卡器</td></tr><tr><td><b>输出设备</b></td><td>显示器、打印机、音箱、投影仪</td></tr><tr><td><b>既能输入又能输出</b></td><td>磁盘机、硬盘、光驱、网卡、触摸屏</td></tr></table>
+<p><b>真题</b>：以下哪个是输出设备？A 扫描仪 B 键盘 C 鼠标 D 打印机 → <b>D</b>（21 级）</p>
+<h3>考点 7：显卡算哪一部分？（21 级原题）</h3>
+<p>题目问「显卡属于控制器、运算器、存储器、输入设备、输出设备中的哪一种，或包括哪几种」。</p>
+<p><b>答案：控制器 + 运算器 + 存储器</b>——因为显卡 = <b>GPU</b>（相当于运算器/控制器）+ <b>显存</b>（相当于存储器）。</p>
+<blockquote>思路：拿显卡和 CPU 类比——<b>GPU 对 CPU，显存对内存</b>。</blockquote>
+<h3>考点 8：冯·诺依曼体系结构</h3>
+<ul><li>核心思想：<b>存储程序</b>（程序和数据一起存在内存里，CPU 按顺序取指令执行）</li><li><b>现代计算机基本都采用冯·诺依曼结构</b>（21 级）</li><li>五大部件也是他提出的</li></ul>
+<h3>考点 9：操作系统（OS）的功能</h3>
+<blockquote><b>控制和管理计算机系统的各种硬件和软件资源的使用</b>（最完整的表述，21、25 级都考）</blockquote>
+<p>具体包括：进程管理、存储管理、文件管理、设备管理 + 提供人机接口。</p>
+<p><b>易错选项</b>：</p>
+<table><tr><th>干扰项</th><th>为什么错</th></tr><tr><td>负责外设与主机之间的信息交换</td><td>太窄，只是设备管理的一部分</td></tr><tr><td>负责诊断机器故障</td><td>不是 OS 的主要功能</td></tr><tr><td>把源程序编译成目标程序</td><td>那是<b>编译程序</b>干的，不是 OS</td></tr></table>
+<h3>考点 10：语言层次与「谁能直接执行」</h3>
+<table><tr><th>语言</th><th>能否被 CPU 直接执行</th><th>需要什么</th></tr><tr><td><b>机器语言</b>（0/1）</td><td>✅ <b>唯一能直接执行</b></td><td>—</td></tr><tr><td>汇编语言</td><td>❌</td><td>汇编程序</td></tr><tr><td>高级语言（C / Java）</td><td>❌</td><td><b>编译</b>（或解释）程序</td></tr></table>
+<p><b>真题</b>：</p>
+<ul><li>计算机能直接执行的程序是用（ ）编写的 → <b>机器语言</b>（25 级）</li><li>用 C 语言编写的程序需要用（ ）程序翻译 → <b>编译</b>（22 级）</li></ul>
+<p>完整链条：<b>源程序 →（编译）→ 目标程序 →（连接）→ 可执行文件</b>。</p>
+<h3>考点 11：内存 · 地址 · RAM 与 ROM</h3>
+<table><tr><th>概念</th><th>要点</th></tr><tr><td><b>地址</b></td><td>内存中每个基本存储单位被赋予的<b>唯一序号</b>（25 级原题）</td></tr><tr><td><b>RAM</b></td><td>随机存储器，<b>断电就丢</b>（内存条）</td></tr><tr><td><b>ROM</b></td><td>只读存储器，<b>断电不丢</b>（存 BIOS 那种）</td></tr><tr><td>容量换算</td><td>用 1024 进制（见考点 2）</td></tr></table>
+<blockquote>地址这个概念就是<b>指针的地基</b>——你指针学得不错，这块白送。</blockquote>
+<h3>考点 12：网络基础（22、24 级）</h3>
+<table><tr><th>问题</th><th>答案</th></tr><tr><td>计算机网络的作用</td><td><b>传输数据 / 资源共享</b>（24 级：选「传输数据」）</td></tr><tr><td>HTML 的中文意思</td><td><b>超文本标记语言</b>（22 级）</td></tr><tr><td><b>TCP/IP 四层</b>（24 级 10 分简答）</td><td><b>应用层 → 传输层 → 网络层 → 链路层</b></td></tr></table>
+<p>四层各管什么（背一句就够）：</p>
+<table><tr><th>层</th><th>一句话</th><th>代表协议</th></tr><tr><td>应用层</td><td>给应用程序用的接口</td><td>HTTP、SMTP、FTP</td></tr><tr><td>传输层</td><td>端到端传输</td><td><b>TCP</b>（可靠、面向连接）、<b>UDP</b>（无连接）</td></tr><tr><td>网络层</td><td>寻址和路由转发</td><td><b>IP</b></td></tr><tr><td>链路层</td><td>相邻节点间传数据帧</td><td>以太网</td></tr></table>
+<h3>考点 13：算法（24 级 8 分简答）</h3>
+<p><b>定义</b>：算法是<b>解决问题的一系列清晰、有限的步骤</b>（指令序列）。</p>
+<p>四个基本特征（答题写上就得分）：<b>有穷性、确定性、可行性、有输入输出</b>。</p>
+<p><b>举例</b>：冒泡排序（24 级给的参考答案就是它）——反复比较相邻两元素、必要时交换，大的逐渐「冒」到后面。</p>
+<p><b>相关真题</b>：三种基本结构（<b>顺序、选择、循环</b>）就能实现任何复杂算法；<b>N-S 流程图</b>能描述复杂算法（都是 24 级选择题）。</p>
+<h2 id="sec2">三、必背极简表（考前 5 分钟看这个）</h2>
+<table><tr><th>记什么</th><th>值</th></tr><tr><td>FF（十六进制）</td><td>255</td></tr><tr><td>100（十六进制）</td><td>256</td></tr><tr><td>1 Byte</td><td>8 bit</td></tr><tr><td>1 KB / 1 MB / 1 GB</td><td>1024 B / 1024 KB / 1024 MB</td></tr><tr><td>CPU</td><td>控制器 + 运算器</td></tr><tr><td>存储器</td><td>内存 + 硬盘</td></tr><tr><td>谁能直接执行</td><td><b>只有机器语言</b></td></tr><tr><td>计算机里存的是</td><td><b>补码</b></td></tr><tr><td>地址 =</td><td>内存单元的唯「一编号</td></tr><tr><td>RAM / ROM</td><td>断电丢 / 不丢</td></tr><tr><td>网络的作用</td><td>传输数据</td></tr><tr><td>TCP/IP 四层</td><td>应用 / 传输 / 网络 / 链路</td></tr><tr><td>OS 的功能</td><td>管理软硬件资源</td></tr><tr><td>冯·诺依曼的核心</td><td>存储程序</td></tr><tr><td>三大基本结构</td><td>顺序 / 选择 / 循环</td></tr></table>
+<h2 id="sec3">四、自测 20 题（都是真题或其同型）</h2>
+<ol><li>十六进制 2025 → 十进制 = ______</li><li>二进制 11111110 → 十进制 = ______</li><li>二进制 1011 → 十进制 = ______</li><li>内存 8 byte = ______ bit</li><li>1 KB = ______ B</li><li>bit 的中文含义 = ______</li><li>计算机能直接执行的程序是用 ______ 语言编写的</li><li>内存中每个基本单位的唯一序号叫 ______</li><li>操作系统的主要功能 = ______</li><li>打印机属于 ______ 设备</li><li>扫描仪属于 ______ 设备</li><li>-1 的 8 位补码 = ______</li><li>计算机内部一切信息的存取/处理/传送形式 = ______</li><li>C 语言程序需要 ______ 程序翻译才能被识别</li><li>HTML 的中文意思 = ______</li><li>TCP/IP 模型的四层 = ______</li><li>显示器属于「既能输入又能输出」吗？______</li><li>里程表跳过数字 9，显示 338 时实际走过 ______ 公里</li><li>举一个算法例子 = ______</li><li>显卡包括五大部件中的哪几个？______</li></ol>
+<h2 id="sec4">五、答案</h2>
+<table><tr><th>题</th><th>答案</th></tr><tr><td>1</td><td>8229</td></tr><tr><td>2</td><td>254</td></tr><tr><td>3</td><td>11</td></tr><tr><td>4</td><td>64</td></tr><tr><td>5</td><td>1024</td></tr><tr><td>6</td><td>二进制位</td></tr><tr><td>7</td><td>机器</td></tr><tr><td>8</td><td>地址</td></tr><tr><td>9</td><td>控制和管理计算机的软硬件资源</td></tr><tr><td>10</td><td>输出</td></tr><tr><td>11</td><td>输入</td></tr><tr><td>12</td><td>1111 1111</td></tr><tr><td>13</td><td>二进制</td></tr><tr><td>14</td><td>编译</td></tr><tr><td>15</td><td>超文本标记语言</td></tr><tr><td>16</td><td>应用层、传输层、网络层、链路层</td></tr><tr><td>17</td><td>不是（纯输出设备）</td></tr><tr><td>18</td><td>278</td></tr><tr><td>19</td><td>冒泡排序（或任意合理算法）</td></tr><tr><td>20</td><td>控制器 + 运算器 + 存储器</td></tr></table>
+<footer>指针复习 · 生成于 2026/10/14 13:10:07</footer></body></html>

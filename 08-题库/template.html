@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12141a"><title>C 语言招新 · 刷题</title><style>
+:root{--bg:#12141a;--card:#1b1e26;--line:#2a2f3b;--fg:#e6e8ee;--dim:#98a0b3;--accent:#ffd479;--blue:#8ec7ff;--red:#ff8f8f;--green:#8fe6a0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 12px 90px}
+header{padding:12px 0 6px;border-bottom:1px solid var(--line);margin-bottom:10px}
+h1{font-size:17px;margin:0 0 3px}.sub{color:var(--dim);font-size:12px;margin:0}
+h3{font-size:15px;margin:0 0 8px;color:var(--blue)}
+h2{font-size:17px;margin:0 0 8px;color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.dim{color:var(--dim);font-size:12.5px}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.cat{padding:7px 12px;border-radius:999px;background:#232833;border:1px solid var(--line);color:var(--fg);font-size:13.5px;cursor:pointer}
+.cat.on{background:var(--accent);color:#12141a;border-color:var(--accent);font-weight:700}
+.btn{display:block;width:100%;padding:13px;margin:8px 0 0;border-radius:10px;border:none;background:var(--accent);color:#12141a;font-size:15.5px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--blue);font-weight:500}
+.btn:disabled{opacity:.45}
+.bar{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin:2px 2px 6px}
+#qtext{font-size:15.5px;margin-bottom:8px}
+pre{background:#0c0e13;border:1px solid #232833;border-radius:8px;padding:10px;overflow-x:auto;font:13px/1.6 ui-monospace,Consolas,monospace;color:#d6e6ff;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;padding:11px 13px;margin:7px 0;border-radius:9px;background:#232833;border:1px solid var(--line);color:var(--fg);font-size:15px;cursor:pointer;font-family:inherit}
+.opt.ok{background:#173a24;border-color:var(--green);color:var(--green);font-weight:700}
+.opt.no{background:#3a1b1b;border-color:var(--red);color:var(--red)}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;padding:10px 12px;border-radius:9px;background:#1f2530;border-left:4px solid var(--accent);font-size:14px;color:#e9edf5}
+.mi{margin:8px 0;padding:9px 11px;border-radius:9px;background:#1f2530;border-left:4px solid var(--red);font-size:13.5px}
+code{background:#0c0e13;color:var(--accent);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+</style></head><body>
+<header><h1>🎯 C 语言招新 · 刷题</h1><p class="sub" id="sub">点选项立即判分 · 错题会自动记住</p></header>
+<main>
+<section id="scr-start">
+  <div class="card"><h3>选择题库</h3><div class="cats" id="cats"></div>
+  <button class="btn" id="btn-go">开始答题</button>
+  <button class="btn ghost" id="btn-wrong">复习错题（<span id="wcount">0</span> 题）</button>
+  <button class="btn ghost" id="btn-clear">清空错题记录</button></div>
+  <div class="card dim">记录存在本机浏览器里，换设备/清缓存会丢。</div>
+</section>
+<section id="scr-quiz" hidden>
+  <div class="bar"><span id="prog"></span><span id="sc"></span></div>
+  <div class="card"><div id="qtext"></div><pre id="qcode" hidden></pre>
+  <div id="opts"></div><div class="why" id="why" hidden></div>
+  <button class="btn" id="btn-next" hidden>下一题</button></div>
+</section>
+<section id="scr-end" hidden>
+  <div class="card"><h2 id="result"></h2><div id="misl"></div>
+  <button class="btn" id="btn-again">再来一遍</button>
+  <button class="btn ghost" id="btn-redo">只重做错题</button></div>
+</section>
+</main>
+<script>window.ALL = /*__QUESTIONS__*/[];</script>
+<script>
+(function(){
+  var ALL = window.ALL || [];
+  for (var i = 0; i < ALL.length; i++) ALL[i].id = i;
+
+  var LS = 'cquiz_wrong_v1';
+  var cat = '全部', qs = [], idx = 0, right = 0, wrong = 0, missed = [], answered = false;
+
+  function $(id){ return document.getElementById(id); }
+  function loadWrong(){ try { return JSON.parse(localStorage.getItem(LS) || '[]'); } catch (e) { return []; } }
+  function saveWrong(a){ try { localStorage.setItem(LS, JSON.stringify(a)); } catch (e) {} }
+  function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function show(sec){ var all = ['scr-start','scr-quiz','scr-end']; for (var i = 0; i < all.length; i++) $(all[i]).hidden = (all[i] !== sec); }
+
+  function renderCats(){
+    var cats = ['全部'];
+    for (var i = 0; i < ALL.length; i++) if (cats.indexOf(ALL[i].cat) < 0) cats.push(ALL[i].cat);
+    var box = $('cats'); box.innerHTML = '';
+    cats.forEach(function(c){
+      var n = (c === '全部') ? ALL.length : ALL.filter(function(q){ return q.cat === c; }).length;
+      var b = document.createElement('button');
+      b.className = 'cat' + (c === cat ? ' on' : '');
+      b.textContent = c + '（' + n + '）';
+      b.onclick = function(){ cat = c; renderCats(); };
+      box.appendChild(b);
+    });
+    $('wcount').textContent = loadWrong().length;
+  }
+
+  function start(list){
+    qs = shuffle(list.slice());
+    idx = 0; right = 0; wrong = 0; missed = [];
+    show('scr-quiz');
+    render();
+  }
+
+  function render(){
+    answered = false;
+    var q = qs[idx];
+    $('prog').textContent = '第 ' + (idx + 1) + ' / ' + qs.length + ' 题　·　' + q.cat;
+    $('sc').textContent = '✓ ' + right + '　✗ ' + wrong;
+    $('qtext').textContent = q.q;
+    var pre = $('qcode');
+    if (q.code) { pre.hidden = false; pre.textContent = q.code; } else { pre.hidden = true; }
+    $('why').hidden = true;
+    $('btn-next').hidden = true;
+
+    var opts = q.opts.map(function(t, i){ return { t: t, ok: (i === q.a) }; });
+    shuffle(opts);
+    var box = $('opts'); box.innerHTML = '';
+    opts.forEach(function(o){
+      var b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = o.t;
+      b.onclick = function(){ pick(o.ok, this, box, opts, q); };
+      box.appendChild(b);
+    });
+  }
+
+  function pick(ok, btn, box, opts, q){
+    if (answered) return;
+    answered = true;
+    var kids = box.children;
+    for (var i = 0; i < kids.length; i++){
+      kids[i].disabled = true;
+      if (opts[i].ok) kids[i].className = 'opt ok';
+    }
+    if (!ok) btn.className = 'opt no';
+
+    var w = loadWrong();
+    if (ok){
+      right++;
+      w = w.filter(function(x){ return x !== q.id; });
+    } else {
+      wrong++; missed.push(q);
+      if (w.indexOf(q.id) < 0) w.push(q.id);
+    }
+    saveWrong(w);
+    $('wcount').textContent = w.length;
+    $('sc').textContent = '✓ ' + right + '　✗ ' + wrong;
+
+    var why = $('why');
+    why.hidden = false;
+    why.textContent = (ok ? '✅ 答对了！' : '❌ 答错了。') + ' ' + q.why;
+    $('btn-next').hidden = false;
+    $('btn-next').textContent = (idx === qs.length - 1) ? '看结果 →' : '下一题 →';
+  }
+
+  function finish(){
+    show('scr-end');
+    var total = qs.length;
+    var rate = total ? Math.round(right * 100 / total) : 0;
+    $('result').textContent = '答对 ' + right + ' / ' + total + '（正确率 ' + rate + '%）';
+    var box = $('misl'); box.innerHTML = '';
+    if (!missed.length){
+      box.innerHTML = '<div class="dim">这一轮没有错题 🎉</div>';
+      return;
+    }
+    var h = document.createElement('h3');
+    h.textContent = '这一轮错题（' + missed.length + ' 道）';
+    h.style.marginTop = '14px';
+    box.appendChild(h);
+    missed.forEach(function(q){
+      var d = document.createElement('div');
+      d.className = 'mi';
+      d.textContent = '【' + q.cat + '】' + q.q + '　→ 正确答案：' + q.opts[q.a];
+      box.appendChild(d);
+    });
+  }
+
+  $('btn-go').onclick = function(){
+    var list = (cat === '全部') ? ALL : ALL.filter(function(q){ return q.cat === cat; });
+    start(list);
+  };
+  $('btn-wrong').onclick = function(){
+    var w = loadWrong();
+    var list = ALL.filter(function(q){ return w.indexOf(q.id) >= 0; });
+    if (!list.length) { alert('错题本是空的——先做一轮吧'); return; }
+    start(list);
+  };
+  $('btn-redo').onclick = function(){ $('btn-wrong').onclick(); };
+  $('btn-again').onclick = function(){ show('scr-start'); renderCats(); };
+  $('btn-clear').onclick = function(){
+    if (confirm('确定清空错题记录？')) { saveWrong([]); renderCats(); }
+  };
+  $('btn-next').onclick = function(){
+    idx++;
+    if (idx >= qs.length) finish(); else render();
+  };
+
+  renderCats();
+  show('scr-start');
+})();
+</script></body></html>

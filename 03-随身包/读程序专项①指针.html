@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
+<title>🎯 读程序专项① · 指针</title><style>
+:root{--bg:#12141a;--card:#1b1e26;--line:#2a2f3b;--fg:#e6e8ee;--dim:#98a0b3;--accent:#ffd479;--blue:#8ec7ff;--red:#ff8f8f;--green:#8fe6a0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 12px 70px}
+header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,#12141a 72%,rgba(18,20,26,.9));padding:10px 0 6px;border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0 0 2px}.sub{color:var(--dim);font-size:12px;margin:0 0 7px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{font-size:12px;padding:4px 9px;border-radius:999px;background:#232833;color:var(--blue);text-decoration:none}
+h2{font-size:16px;margin:24px 0 8px;padding-left:9px;border-left:4px solid var(--accent);color:var(--accent)}
+h3{font-size:14.5px;margin:15px 0 5px;color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+pre{background:#0c0e13;border:1px solid #232833;border-radius:8px;padding:9px 10px;overflow-x:auto;font:13px/1.62 ui-monospace,Consolas,"Courier New",monospace;color:#d6e6ff;margin:6px 0}
+code{background:#0c0e13;color:var(--accent);padding:1px 5px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+pre code{background:none;color:inherit;padding:0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:7px 0;overflow:hidden}
+summary{padding:9px 12px;cursor:pointer;font-weight:600;font-size:14.5px;color:#ffdf9a;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"\25B8 ";color:var(--dim)}details[open]>summary:before{content:"\25BE "}
+.body{padding:2px 12px 11px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#232833;color:var(--blue)}
+.warn{color:var(--red)}.ok{color:var(--green)}.dim{color:var(--dim)}
+ul,ol{padding-left:20px;margin:6px 0}li{margin:3px 0}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+footer{color:var(--dim);font-size:12px;margin-top:26px;text-align:center}
+</style></head><body>
+<header><h1>🎯 读程序专项① · 指针</h1>
+<p class="sub">10 道 · 答案已实测 · 做完再看答案</p>
+<nav><a href="#sec0">做题提醒</a><a href="#sec1">✅ 答案与推演（做完再看）</a><a href="#sec2">做错了看这里</a></nav></header>
+<h2>读程序专项①：指针（10 道）</h2>
+<blockquote><b>用法</b>：每题在纸上算出输出，<b>10 题全做完再往下对答案</b>（答案在最后，已折叠）。 全部题目我都<b>实际编译运行过</b>，答案是真输出，不是手算。</blockquote>
+<h2 id="sec0">做题提醒</h2>
+<ul><li>先看<b>变量初值</b>，再看<b>哪句在动指针、哪句在动值</b></li><li><code>++</code> 贴着谁就改谁：<code>++*p</code>/<code>(*p)++</code> 改<b>值</b>；<code>*p++</code>/<code>*++p</code> 移动<b>指针</b></li><li>数组名 = 首地址；<code>*(p+i)</code> = <code>p[i]</code> = <code>a[i]</code></li></ul>
+<hr>
+<h3>第 1 题（真题第 5 题同型 · 改值）</h3>
+<pre>int a[5] = {6, 7, 8, 9, 10};
+int *p = a;
+*(p + 3) += 3;
+printf("%d,%d\n", *p, *(p + 3));</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 2 题（指针移动后取值）</h3>
+<pre>int a[4] = {1, 2, 3, 4};
+int *p = a;
+p = p + 2;
+printf("%d %d\n", *p, *(p - 1));</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 3 题（真题第 8 题同型 · *p++ 与 ++*p）</h3>
+<pre>int x[] = {10, 20, 30};
+int *p = x;
+printf("%d ", *p++);
+printf("%d ", *p);
+printf("%d ", ++*p);
+printf("%d\n", *p);</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 4 题（(*p)++ 与 ++*p）</h3>
+<pre>int a = 5;
+int *p = &amp;a;
+printf("%d ", (*p)++);
+printf("%d ", a);
+printf("%d\n", ++*p);</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 5 题（真题第 4 题同型 · 指针做参数）</h3>
+<pre>void f(int *p) { *p = *p + 10; }
+int main() {
+    int a = 1;
+    int *q = &amp;a;
+    f(q);
+    printf("%d\n", a);
+}</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 6 题（swap 传址）</h3>
+<pre>void swap(int *p, int *q) { int t = *p; *p = *q; *q = t; }
+int main() {
+    int x = 3, y = 8;
+    swap(&amp;x, &amp;y);
+    printf("%d %d\n", x, y);
+}</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 7 题（对照组 · 值传递）</h3>
+<pre>void f(int x) { x = 99; }
+int main() {
+    int a = 1;
+    f(a);
+    printf("%d\n", a);
+}</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 8 题（a + 1 与 p[2]）</h3>
+<pre>int a[5] = {1, 2, 3, 4, 5};
+int *p = a + 1;
+printf("%d %d\n", *p, p[2]);</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 9 题（循环 + 指针遍历）</h3>
+<pre>int a[5] = {1, 2, 3, 4, 5};
+int *p = a, sum = 0;
+for (int i = 0; i &lt; 5; i++)
+    sum += *(p + i);
+printf("%d\n", sum);</pre>
+<p><b>输出：</b> ____________________</p>
+<h3>第 10 题（真题第 6 题同型 · 指针数组）</h3>
+<pre>int x = 1, y = 2, z = 3;
+int *arr[3] = {&amp;x, &amp;y, &amp;z};
+printf("%d %d %d\n", *arr[0], *arr[1], *arr[2]);</pre>
+<p><b>输出：</b> ____________________</p>
+<hr>
+<h2 id="sec1">✅ 答案与推演（做完再看）</h2>
+<details><summary>点这里展开 10 题答案</summary>
+<table><tr><th>题</th><th>输出</th><th>推演</th></tr><tr><td>1</td><td><b>6,12</b></td><td><code>*(p+3)</code> 就是 <code>a[3]</code>（值 9），<code>+= 3</code> 后变 <b>12</b>；<code>*p</code> 还是 <code>a[0]</code> = <b>6</b>。只改了那一格，指针没动。</td></tr><tr><td>2</td><td><b>3 2</b></td><td><code>p = p + 2</code> 让 p 移到 <b>a[2]</b> → <code>*p</code> = 3；<code>*(p-1)</code> 往回一格 = a[1] = <b>2</b>。（改的是指针本身；若写 <code>*p + 2</code> 才是改值。）</td></tr><tr><td>3</td><td><b>10 20 21 21</b></td><td>① <code>*p++</code> = <code>*(p++)</code>：<b>先取旧位置的值 10，指针再后移</b>；② 此时 p 在 x[1]，<code>*p</code> = <b>20</b>；③ <code>++*p</code>：把 x[1] 从 20 加成 <b>21</b>（交新值）；④ <code>*p</code> 仍是 <b>21</b>。</td></tr><tr><td>4</td><td><b>5 6 7</b></td><td>① <code>(*p)++</code> 后置：<b>先交旧值 5</b>，再把 a 加到 6；② 打印 a = <b>6</b>；③ <code>++*p</code> 前缀：先加到 7，再交新值 → <b>7</b>。</td></tr><tr><td>5</td><td><b>11</b></td><td>传的是<b>地址</b>（<code>q</code> 就是 <code>&amp;a</code>），函数里 <code>*p = *p + 10</code> 顺着地址改到<b>原件</b> → 1+10 = <b>11</b>。（对照第 7 题）</td></tr><tr><td>6</td><td><b>8 3</b></td><td>经典传址 swap：<code>*p</code>/<code>*q</code> 直接操作 x、y <b>本体</b> → 交换成功。</td></tr><tr><td>7</td><td><b>1</b></td><td><b>值传递</b>：形参 x 只是实参的<b>拷贝</b>，改成 99 动不了 a → 仍是 <b>1</b>。（编译器还会警告 <code>parameter set but not used</code>，它就是在提醒你「改了没用」。）</td></tr><tr><td>8</td><td><b>2 4</b></td><td><code>p = a + 1</code> 指向 <b>a[1]</b> → <code>*p</code> = 2；<code>p[2]</code> = <code>*(p + 2)</code> = <b>a[3]</b> = 4。</td></tr><tr><td>9</td><td><b>15</b></td><td><code>*(p + i)</code> 依次取 a[0]~a[4]，1+2+3+4+5 = <b>15</b>。<code>*(p+i)</code> 与 <code>p[i]</code>、<code>a[i]</code> 完全等价。</td></tr><tr><td>10</td><td><b>1 2 3</b></td><td><code>arr</code> 是<b>指针数组</b>（装 3 个地址）；<code>*arr[0]</code> 顺地址取出 <b>1</b>，其余同理。口诀：星号在括号<b>外</b> = 数组。</td></tr></table>
+</details>
+<hr>
+<h2 id="sec2">做错了看这里</h2>
+<table><tr><th>错哪题</th><th>回看「指针复习包」哪一节</th></tr><tr><td>1、2、8、9</td><td>第 2 节 指针与数组</td></tr><tr><td>3、4</td><td>第 4 节 指针 + <code>++</code></td></tr><tr><td>5、6、7</td><td>第 3 节 指针与函数</td></tr><tr><td>10</td><td>第 5 节 指针数组 vs 数组指针</td></tr></table>
+<blockquote><b>错 0~1 题</b>：指针可以过了，接着做「<code>++</code> 与循环推演」。 <b>错 2~3 题</b>：把对应小节重读，这 10 题再做一遍。 <b>错 4 题以上</b>：回「指针复习包」从头过，别急。</blockquote>
+<footer>指针复习 · 生成于 2026/10/9 19:17:39</footer></body></html>
